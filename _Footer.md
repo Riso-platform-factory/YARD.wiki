@@ -1,0 +1,1 @@
+YARD is licensed GPL-3.0-or-later, and so is every app made from it (its UI crate uses Zed's GPL `ui` and `theme`). Source: [Riso-platform-factory/YARD](https://github.com/Riso-platform-factory/YARD).
