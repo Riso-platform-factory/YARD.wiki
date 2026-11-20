@@ -24,33 +24,37 @@ The eight build steps of `docs/roadmap.md` are done: an app made from YARD is co
 
 ## Platform gaps: what is planned
 
+The first nine rows are the slices of the release system, designed as a whole in `docs/platform/release-system.md`; macOS, Linux, and Windows are equal targets in each.
+
 Found by comparing YARD with Tauri, Electron, Flutter desktop, Wails, and Dioxus, and checked against the code. Built in this order, each with a contract first. Size: S (a day), M (a few days), L (weeks).
 
 | # | Slug | What it adds | Size |
 |---|---|---|---|
-| 1 | `ci-template` | `.github/workflows/ci.yml` in the template: fmt, clippy, tests with and without `dev`, the build without `dev`, on a macOS runner | S |
-| 2 | `new-app` | `script/new-app <name> <identifier>`: rename the sample app in one step | S |
-| 3 | `release-publish` | `script/release`: bundle, write `latest.json`, upload both (redirect-free hosting) | S |
-| 4 | `release-workflow` | `.github/workflows/release.yml` on a version tag | M |
-| 5 | `developer-id-signing` | Developer ID signing, hardened runtime, notarization, stapling; the installer then requires the Team ID | M |
-| 6 | `signed-updates` | An Ed25519 publisher signature on the release file, checked against a key in the product config | M |
-| 7 | `dmg` | A signed, notarized disk image | S |
-| 8 | `upstream-updates` | A way to take later YARD fixes into an app made from the template | M–L |
-| 9 | `file-dialogs` | Open and save dialogs through the extension handle | S |
-| 10 | `os-notifications` | Notification Center notifications through the handle | S–M |
-| 11 | `crash-reports` | Native crash dumps and an opt-in "send report" | M |
-| 12 | `api-docs` | Published rustdoc of the engine APIs | S |
-| 13 | `extension-toggle` | Turn a compiled-in extension off in the settings | S |
-| 14 | `secrets` | Secrets in the OS keychain through the handle | S |
-| 15 | `telemetry-consent` | An opt-in setting and first-run question for any reporting | M |
-| 16 | `tray` | A menu-bar item with a menu of actions | M |
-| 17 | `autostart` | Start at login | S |
-| 18 | `accessibility` | Roles and labels on `yard_ui` components via AccessKit, checked with VoiceOver | M |
-| 19 | `settings-ui` | A settings editor and a JSON schema of the sections | M |
-| 20 | `i18n` | A string catalog; UI kit and menus take keys | M–L |
-| 21 | `universal-binary` | arm64 + x86_64 bundles | S |
-| 22 | `linux-windows` | Run, bundle, and update on Linux and Windows | L |
-| 23 | `mac-app-store` | A sandboxed build with entitlements and a `.pkg` | L |
+| 1 | `packaging` | An installable app on macOS, Linux, and Windows from `product.toml` alone: `.app` and `.zip`, `.tar.gz`, an Inno Setup installer; window controls, URL scheme, and one instance on the three | L |
+| 2 | `ci` | Generated `ci.yml`, checked against the code, on macOS, Linux, and Windows runners | M |
+| 3 | `release-local` | `[release]` in `product.toml`; plan and build a release locally, with a dry run | M |
+| 4 | `release-workflow` | On a version tag: plan, CI, a build per system, a GitHub draft, announce | M |
+| 5 | `release-updates` | A signed `latest.json` on GitHub Pages, written last; installed copies update themselves on the three systems | L |
+| 6 | `channels` | A preview app derived from pre-release versions | M |
+| 7 | `code-signing` | Developer ID signing and notarization on macOS, Authenticode on Windows: the mechanism | M |
+| 8 | `dmg` | A signed, notarized disk image | S |
+| 9 | `release-hosts` | S3 and R2, SSH, and a custom command as release destinations | M |
+| 10 | `new-app` | `script/new-app <name> <identifier>`: rename the sample app in one step | S |
+| 11 | `upstream-updates` | A way to take later YARD fixes into an app made from the template | M–L |
+| 12 | `file-dialogs` | Open and save dialogs through the extension handle | S |
+| 13 | `os-notifications` | Notification Center notifications through the handle | S–M |
+| 14 | `crash-reports` | Native crash dumps and an opt-in "send report" | M |
+| 15 | `api-docs` | Published rustdoc of the engine APIs | S |
+| 16 | `extension-toggle` | Turn a compiled-in extension off in the settings | S |
+| 17 | `secrets` | Secrets in the OS keychain through the handle | S |
+| 18 | `telemetry-consent` | An opt-in setting and first-run question for any reporting | M |
+| 19 | `tray` | A menu-bar item with a menu of actions | M |
+| 20 | `autostart` | Start at login | S |
+| 21 | `accessibility` | Roles and labels on `yard_ui` components via AccessKit, checked with VoiceOver | M |
+| 22 | `settings-ui` | A settings editor and a JSON schema of the sections | M |
+| 23 | `i18n` | A string catalog; UI kit and menus take keys | M–L |
+| 24 | `universal-binary` | arm64 + x86_64 bundles | S |
+| 25 | `mac-app-store` | A sandboxed build with entitlements and a `.pkg` | L |
 
 Not planned: a webview, and loading extensions as WebAssembly at runtime.
 
