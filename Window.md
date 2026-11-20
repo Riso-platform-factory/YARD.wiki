@@ -9,11 +9,13 @@ Every window initializes four shell nodes that extensions cannot replace:
 | Node | Component | Extension slots | Behavior |
 |---|---|---|---|
 | `window` | `yard.window` | none | Root container |
-| `title_bar` | `yard.title_bar` | `left`, `center`, `right` | Transparent system title bar; displays product name while `left` is empty |
+| `title_bar` | `yard.title_bar` | `left`, `center`, `right` | Displays the product name while `left` is empty. macOS: the system's transparent title bar with its traffic lights. Linux: YARD draws minimize, maximize, and close in the desktop's button layout; drag moves, double-click maximizes, right-click opens the window menu |
 | `body` | `yard.body` | `children` | Holds the extension root (or the currently zoomed node) |
 | `status_bar` | `yard.status_bar` | `left`, `right` | Collapses to zero height when empty |
 
 ![Items placed in the title bar left and right slots](images/titlebar.png)
+
+**The frame on Linux.** Every window draws its own frame, as Zed's do: a shadow, rounded corners when not tiled, and edges that resize. On X11 this needs a compositing window manager that supports `_GTK_FRAME_EXTENTS` (GNOME, KDE, Xfce); otherwise the window manager's own frame is used. Each window action logs `window-control{action}`.
 
 ## Modals, toasts, and OS prompts
 
