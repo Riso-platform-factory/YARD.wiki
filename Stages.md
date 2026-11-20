@@ -29,4 +29,4 @@ Write in src/dev/ ─► List in UNDER_REVIEW (review.rs) ─► Verify with `ca
    YARD_PROMOTE=<crate>/<part> cargo test -p yard --test stages what_is_outside_dev_is_in_production
    ```
 
-`cargo check -p yard --no-default-features` and `script/bundle-macos` build production code only. See [[Test]] and [[Troubleshooting]].
+`cargo check -p yard --no-default-features` and `cargo xtask bundle macos` build production code only. See [[Test]] and [[Troubleshooting]].

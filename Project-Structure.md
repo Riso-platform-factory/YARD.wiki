@@ -19,11 +19,11 @@ This page maps the YARD workspace folders, crate dependency graph, and enforced 
 │       ├── src/startup.rs     startup sequence
 │       ├── src/menus.rs       native menu bar definition
 │       ├── src/dev/review.rs  dev entry point and `UNDER_REVIEW`
-│       └── tests/             `stages`, `gpl_boundary`, `product_config`, `product_names`
+│       └── tests/             `stages`, `gpl_boundary`, `product_names`
 ├── crates/                    platform engine crates (`yard_*`)
 ├── extensions/                bundled platform extensions (`command_palette`)
 ├── examples/                  unshipped test extensions (`*_tour`, `ui_gallery`, `layout_inspector`)
-├── script/bundle-macos        builds `<name>.app` and optional `.zip` on macOS
+├── tooling/xtask              `cargo xtask bundle macos`: `.app`, `.zip`, `.dmg`, signing
 └── docs/                      engine roadmaps and feature contracts
 ```
 
@@ -75,7 +75,7 @@ Arrows point from a dependency to the crate that uses it.
 |---|---|
 | `app/yard/product.toml` and `app/yard/icon.png` | `crates/` (platform engines) |
 | `app/yard/src/main.rs` (extension list) and `menus.rs` | `production.json` (updated only by `YARD_PROMOTE`) |
-| `app/yard/src/dev/review.rs` (part under review) | `script/bundle-macos` (unless renaming the `yard` package/binary) |
+| `app/yard/src/dev/review.rs` (part under review) | `tooling/xtask` (unless renaming the `yard` package/binary) |
 | `extensions/` (your app features) and `examples/` (test cases) | `app/yard/tests/gpl_boundary.rs` |
 
 ## Enforced architectural rules

@@ -28,7 +28,7 @@ Not supported. Sandboxed `.pkg` builds with entitlements are not implemented (`m
 
 ## Can I distribute bundles to end users today?
 
-Only for local use or testers willing to bypass Gatekeeper. `script/bundle-macos` applies ad hoc signing (`codesign --sign -`), and `latest.json` carries a SHA-256 digest without a publisher signature. Developer ID signing, notarization, DMG images, and signed manifests (`code-signing`, `dmg`, `release-updates`) are planned in [[Roadmap]].
+Only for local use or testers willing to bypass Gatekeeper. `cargo xtask bundle macos` signs with your Developer ID, notarizes, and makes a signed disk image when `product.toml` has `[release.macos.signing]` ([[Bundle for macOS|Bundle-for-macOS]]); without it the app is signed ad hoc. `latest.json` still carries a SHA-256 digest without a publisher signature; signed manifests come with `release-updates` ([[Roadmap]]).
 
 ## Is YARD a library on crates.io or a template?
 

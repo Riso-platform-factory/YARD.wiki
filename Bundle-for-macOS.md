@@ -1,46 +1,80 @@
 # Bundle for macOS
 
-This guide shows how to package a YARD application into a macOS `.app` bundle and release `.zip` using `script/bundle-macos`.
+This guide shows how to package a YARD application into a macOS `.app`, a release `.zip`, and a disk image, signed ad hoc or with your Developer ID, using `cargo xtask bundle macos`.
+
+`cargo xtask` is in `dev/`: it runs from the repository with the default `dev` feature.
 
 ## Prerequisites
 
-- macOS with Xcode, Rust 1.85+, and Python 3.11+ ([[Prerequisites]]).
-- Clean stage checks (`cargo test -p yard --test stages`) and a valid `app/yard/product.toml` with a relative square PNG `icon` (>= 512 × 512).
+- macOS with Xcode and Rust 1.85+ ([[Prerequisites]]).
+- A valid `product.toml` with a square PNG `icon` of at least 512 × 512 ([[Product Config|Product-Config]]).
 
 ## Steps
 
-1. Build a production `.app` bundle from `app/yard/product.toml`:
+1. Build a production `.app` from `app/yard/product.toml` into `dist/`:
 
    ```sh
-   script/bundle-macos
+   cargo xtask bundle macos
    ```
 
-   The script runs six steps (`config`, `stages`, `build`, `icon`, `bundle`, `sign`), builds `cargo build --release -p yard --bin yard --no-default-features`, generates `Contents/Resources/<name>.icns` via `sips` and `iconutil`, writes `Contents/Info.plist` (`LSMinimumSystemVersion` `12.0`), runs `plutil -lint`, signs ad hoc (`codesign --force --deep --sign -`), and prints `dist/<name>.app`.
+   It prints one line per step (`stages`, `build`, `icon`, `bundle`, `sign`), then the path of `dist/<name>.app`. Without signing settings the app is signed ad hoc, with the entitlements of the config if it names some.
 
-2. To also create a `.zip` archive and print its SHA-256 digest for `yard_update`, pass `--zip`:
+2. Add `--zip` to also make `dist/<name>-<version>.zip` and print `sha256 <hex>` for `yard_update`:
 
    ```sh
-   script/bundle-macos --zip
+   cargo xtask bundle macos --zip
    ```
 
-   Expect `dist/<name>.app`, `dist/<name>-<version>.zip`, and a `sha256 <hex>` line on stdout.
-
-3. To bundle with an alternate product config or output folder:
+3. Use another config or output folder:
 
    ```sh
-   script/bundle-macos --config path/to/other.toml --out /tmp/out --zip
+   cargo xtask bundle macos --config path/to/product.toml --out /tmp/out --zip
    ```
 
-4. Launch and inspect the bundle with a throwaway home:
+4. Sign with your Developer ID, notarize, and make a disk image. Add to `product.toml`:
+
+   ```toml
+   [release.macos]
+   dmg = true
+   entitlements = "entitlements.plist"   # relative to product.toml
+
+   [release.macos.signing]
+   identity = "Developer ID Application: Acme Co (AB12CD34EF)"
+   notarize = true                       # default
+   ```
+
+   Give the secrets through the environment, never in the config:
+
+   | Variable | Holds | Needed when |
+   |---|---|---|
+   | `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD` | the identity's `.p12`, base64 | the machine does not have the identity in its keychains, such as CI |
+   | `APPLE_NOTARIZATION_KEY`, `APPLE_NOTARIZATION_KEY_ID`, `APPLE_NOTARIZATION_ISSUER_ID` | an App Store Connect API key (`.p8`, base64) | `notarize = true` |
+
+   Then run `cargo xtask bundle macos --zip`. The steps are `stages`, `build`, `keychain`, `icon`, `bundle`, `sign`, `notarize`, `staple`, `zip`, `dmg`, and the last lines are `sha256 <hex>`, `dmg-sha256 <hex>`, and the app's path. You get `<name>.app`, `<name>-<version>.zip`, and `<name>-<version>.dmg`:
+   - The app is signed with `--options runtime`, `--timestamp`, and your entitlements, then notarized and stapled.
+   - The zip is made after stapling.
+   - The disk image holds the app and a link to `/Applications`. It is signed under `<identifier>.dmg`, notarized, and stapled.
+
+5. Check the result:
 
    ```sh
-   open --env YARD_HOME=$(mktemp -d) dist/<name>.app
+   codesign -dv --verbose=4 "dist/<name>.app"     # Authority=Developer ID Application: …, flags=0x10000(runtime)
+   spctl -a -vv -t exec "dist/<name>.app"         # accepted, once notarized
+   open --env YARD_HOME=$(mktemp -d) "dist/<name>.app"
    ```
 
-   Expect the app window to open with your app name and Dock icon. For a dev-only test bundle (URL schemes or updates before promotion), pass `--dev --env KEY=VALUE` with a config whose `name`, `identifier`, and `url_scheme` differ from `app/yard/product.toml`.
+   For a dev-only test bundle (URL schemes or updates before promotion), pass `--dev --env KEY=VALUE` with a config whose `name`, `identifier`, and `url_scheme` differ from `app/yard/product.toml`.
+
+## What xtask guarantees
+
+- **Your keychains.** With `MACOS_CERTIFICATE`, the certificate goes into a temporary keychain, first in your search list during the run. Afterwards, even after a failure, a panic, or Ctrl-C, that keychain is deleted and leaves the search list; your other keychains, the login keychain included, are not touched.
+- **`--out` is all or nothing.** The app, zip, and disk image are built in a staging folder and moved into `--out` together. After a failure or an interrupt, `--out` is exactly as it was.
+- **Ctrl-C.** SIGINT, SIGTERM, and SIGHUP stop xtask before its next step. It cleans up and exits with code 130.
+- **Secrets.** They are removed from the environment of the `cargo` commands xtask runs. `cargo xtask` itself compiles xtask with your environment, so in CI build xtask in an earlier step (`cargo build -p xtask`) and give the secrets only to the bundling step.
+- **Logs.** Warnings and errors go to `xtask.log` in `CARGO_TARGET_DIR` (or `target/`), never in `--out`. `XTASK_LIFECYCLE=debug` shows every step in the trace.
 
 ## Current limitations
 
-- **Host architecture only:** Bundles compile for the current Mac architecture (`arm64` or `x86_64`).
-- **Ad hoc signing only:** `script/bundle-macos` uses `codesign --sign -`. macOS Gatekeeper blocks downloaded ad-hoc-signed zips unless the user clears quarantine (`xattr -dr com.apple.quarantine <name>.app`) or Developer ID signing and notarization are added (see [[Roadmap]]).
-- **macOS only:** Linux and Windows packaging do not exist yet.
+- **Host architecture only:** bundles are built for the current Mac's architecture (`arm64` or `x86_64`).
+- **Gatekeeper needs notarization:** an ad hoc or un-notarized app downloaded from the internet is blocked unless the user clears quarantine (`xattr -dr com.apple.quarantine <name>.app`).
+- **macOS only:** Linux and Windows packaging are planned in the `packaging` slice ([[Roadmap]]).

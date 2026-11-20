@@ -30,7 +30,7 @@ This guide shows how an extension registers a URL handler for `<url_scheme>://<e
 2. Build a macOS bundle (`cargo run` is not a `.app` bundle, so macOS does not route URLs to it):
 
    ```sh
-   script/bundle-macos
+   cargo xtask bundle macos
    ```
 
    Expect `dist/<name>.app` with `CFBundleURLTypes` in `Contents/Info.plist`.
@@ -55,7 +55,7 @@ This guide shows how an extension registers a URL handler for `<url_scheme>://<e
    url_scheme = "yard-check"
    icon = "icon.png"
    EOF
-   script/bundle-macos --dev --env YARD_CHECK_HOME=/tmp/yard-urls --env YARD_CHECK_LIFECYCLE=info,yard_shell=debug --config /tmp/yard-check.toml
+   cargo xtask bundle macos --dev --env YARD_CHECK_HOME=/tmp/yard-urls --env YARD_CHECK_LIFECYCLE=info,yard_shell=debug --config /tmp/yard-check.toml
    open dist/yard-check.app
    open "yard-check://hello/open?token=secret"
    ```

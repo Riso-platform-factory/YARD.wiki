@@ -6,7 +6,7 @@ YARD provides platform capabilities as independent engine crates under `crates/`
 Identity & Files:   yard_product, yard_build_config, yard_log, yard_paths
 Look & Config:      yard_settings, yard_ui (theme + UI kit, GPL boundary)
 Window & State:     yard_layout, yard_keymap, yard_state, yard_shell
-Distribution:       yard_update, script/bundle-macos
+Distribution:       yard_update, tooling/xtask (`cargo xtask bundle macos`)
 ```
 
 ## Platform engines

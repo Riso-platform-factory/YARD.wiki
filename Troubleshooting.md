@@ -56,9 +56,9 @@ See [[Stages]] for details.
 
 | Symptom | Cause and fix |
 |---|---|
-| URL does nothing with `cargo run` | macOS routes schemes only to `.app` bundles; build and open via `script/bundle-macos` ([[Deep links|Deep-Links]]) |
+| URL does nothing with `cargo run` | macOS routes schemes only to `.app` bundles; build and open via `cargo xtask bundle macos` ([[Deep links|Deep-Links]]) |
 | `refused {reason=...}` in trace | Wrong scheme, missing host, unknown extension name, or missing `ext.on_open_url` |
-| Gatekeeper blocks downloaded `.app` | `script/bundle-macos` signs ad hoc (`code-signing` is planned in [[Roadmap]]); clear quarantine locally with `xattr -dr com.apple.quarantine <name>.app` |
+| Gatekeeper blocks downloaded `.app` | the app is ad hoc or not notarized; sign and notarize it with `[release.macos.signing]` ([[Bundle for macOS|Bundle-for-macOS]]), or clear quarantine locally with `xattr -dr com.apple.quarantine <name>.app` |
 | `no update address` in trace | `update_url` is not set in `product.toml` |
 | Redirect failure (`302`) on update check | `yard_update` refuses redirects; host `latest.json` and the `.zip` on a direct URL ([[Updates]]) |
 | `not installable` toast (`is available`) | Running via `cargo run` or from a read-only folder instead of a writable `<name>.app` |

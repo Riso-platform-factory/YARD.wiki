@@ -16,7 +16,7 @@ This guide explains how `yard_update` checks `update_url` for newer macOS releas
   {
     "version": "0.2.0",
     "url": "https://example.com/myapp/myapp-0.2.0.zip",
-    "sha256": "<hex-digest-from-bundle-macos>"
+    "sha256": "<hex digest printed by cargo xtask bundle macos --zip>"
   }
   ```
 
@@ -38,14 +38,14 @@ This guide explains how `yard_update` checks `update_url` for newer macOS releas
    icon = "icon.png"
    update_url = "http://127.0.0.1:8765/latest.json"
    EOF
-   script/bundle-macos --config /tmp/yard-check.toml --out /tmp/yard-apps
+   cargo xtask bundle macos --config /tmp/yard-check.toml --out /tmp/yard-apps
    ```
 
 2. Build version `0.2.0` as a `.zip` and record the printed `sha256` hex string:
 
    ```sh
    sed 's/^version = .*/version = "0.2.0"/' /tmp/yard-check.toml > /tmp/yard-check-2.toml
-   script/bundle-macos --config /tmp/yard-check-2.toml --out /tmp/upd-srv --zip
+   cargo xtask bundle macos --config /tmp/yard-check-2.toml --out /tmp/upd-srv --zip
    ```
 
 3. Write `/tmp/upd-srv/latest.json` with the printed `sha256` and start a local HTTP server:

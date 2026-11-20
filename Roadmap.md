@@ -16,22 +16,20 @@ This page summarizes what YARD ships today and what is planned next. Detailed co
 | Keymap and palette | `yard_keymap`, `yard_shell`, `command_palette` | Built |
 | Window frame and sessions | `yard_shell`, `yard_ui` | Built |
 | State and extension store | `yard_state`, `yard_shell` | Built |
-| Packaging and updates | `script/bundle-macos`, `yard_update` | Built (macOS, ad hoc signing) |
+| Packaging and updates | `cargo xtask bundle macos`, `yard_update` | Built for macOS: ad hoc or Developer ID signing, notarization, disk image (xtask in `dev/`) |
 
 ## Planned platform features (`docs/platform/roadmap.md`)
 
-The first nine items form the planned cross-platform release system (`docs/platform/release-system.md`):
+The first seven items form the planned cross-platform release system (`docs/platform/release-system.md`):
 
 | Slug | Summary |
 |---|---|
-| `packaging` | `yard_build_config` (currently in `dev/`) and `cargo xtask bundle` for macOS, Linux (`.tar.gz`), and Windows (Inno Setup + `.zip`), plus Linux/Windows window controls, single-instance routing, and deep links |
+| `packaging` | In progress. Done: `yard_build_config`, and `cargo xtask bundle macos` with Developer ID signing, notarization, and the disk image. Next: Linux (`.tar.gz`) and Windows (Inno Setup + `.zip`, Authenticode), with drawn window controls, single-instance routing, and deep links |
 | `ci` | Generated `.github/workflows/ci.yml` via `cargo xtask workflows` across macOS, Linux, and Windows runners |
 | `release-local` | `[release]` section in `product.toml` and local `cargo xtask release plan` / `build` (`--dry-run`, `manifest.json`) |
 | `release-workflow` | Generated tag-driven `.github/workflows/release.yml` building per OS and creating draft GitHub releases |
 | `release-updates` | `yard_feed`, Ed25519-signed `latest.json`, GitHub Pages feed updates, pruning, and Linux/Windows self-updates |
 | `channels` | Preview app identity and feeds derived from pre-release semver versions |
-| `code-signing` | macOS Developer ID signing/notarization and Windows Authenticode signing |
-| `dmg` | Signed and notarized macOS `.dmg` installer |
 | `release-hosts` | S3/R2, SSH (`rsync`), and custom command release publishers |
 | `new-app` | `script/new-app <name> <identifier>` to rename template artifacts in one command |
 | `upstream-updates` | Scripted/documented workflow to pull later YARD fixes into template forks |
