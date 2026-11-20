@@ -13,7 +13,7 @@ YARD (Yet Another Rust Desktop) is a Rust template platform for building native,
 
 ## Platform support and license
 
-- **macOS only today:** Builds, bundles (`.app` and `.zip`), handles custom URL schemes, and checks/installs updates on macOS. `gpui_platform` enables `wayland` and `x11` features, but Linux and Windows builds are untested and unbundled.
+- **Platforms:** macOS builds, bundles (`.app`, `.zip`, `.dmg`), handles custom URL schemes, and updates itself. Linux builds, passes its tests, and runs; its packaging, window controls, and URL handling are in progress. Windows is planned ([[Roadmap]]).
 - **Signing:** `cargo xtask bundle macos` signs ad hoc, or with your Developer ID and notarization when `product.toml` says so. Update manifests use SHA-256 checksums without publisher signatures. See [[Roadmap]] for planned distribution features.
 - **License (GPL-3.0-or-later):** `yard_ui` depends on Zed's GPL `ui` and `theme` crates and holds adapted Zed UI code. Every application built from the template links `yard_ui` and is licensed GPL-3.0-or-later (`LICENSE`). The `gpl_boundary` test enforces that no other workspace crate depends on Zed's GPL crates.
 

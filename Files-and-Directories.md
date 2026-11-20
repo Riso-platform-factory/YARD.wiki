@@ -4,14 +4,15 @@ This reference lists every directory and file resolved by `yard_paths`, along wi
 
 ## Base directories (`yard_paths::Paths::from_env`)
 
-| Directory | With `<NAME>_HOME` set (non-empty) | macOS default | Non-macOS default (in code) |
+| Directory | With `<NAME>_HOME` set (non-empty) | macOS default | Linux default |
 |---|---|---|---|
-| Config | `$<NAME>_HOME/config` | `$XDG_CONFIG_HOME/<name>` or `~/.config/<name>` | `$XDG_CONFIG_HOME/<name>` or `~/.config/<name>` |
-| Data | `$<NAME>_HOME/data` | `~/Library/Application Support/<name>` | `dirs::data_dir()/<name>` |
-| Logs | `$<NAME>_HOME/logs` | `~/Library/Logs/<name>` | `dirs::data_local_dir()/<name>/logs` |
+| Config | `$<NAME>_HOME/config` | `$XDG_CONFIG_HOME/<Name>` or `~/.config/<Name>` | `$XDG_CONFIG_HOME/<name>` or `~/.config/<name>` |
+| Data | `$<NAME>_HOME/data` | `~/Library/Application Support/<Name>` | `$XDG_DATA_HOME/<name>` or `~/.local/share/<name>` |
+| Logs | `$<NAME>_HOME/logs` | `~/Library/Logs/<Name>` | `<data>/logs` |
 
 - Relative `<NAME>_HOME` values resolve against the current working directory.
 - Relative `XDG_CONFIG_HOME` values are ignored per the XDG specification.
+- `<Name>` is the product name as written (`Lab Notes Pro`). `<name>` is the Linux file name: lower case, each run of other characters turned into one `-` (`lab-notes-pro`), as Zed's folders are named `zed`. Two names that give the same `<name>`, such as `Lab Notes` and `Lab-Notes`, share their Linux folders.
 - `<NAME>` is the uppercase environment prefix derived from `product.toml` (`YARD_HOME` for `name = "yard"`).
 
 ## Application files

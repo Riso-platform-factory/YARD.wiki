@@ -15,7 +15,7 @@ icon = "icon.png"
 
 | Key | Required | Rule (checked at build time by `yard_build_config`) |
 |---|---|---|
-| `name` | yes | Non-empty single-line string; single path component, since it names the bundle |
+| `name` | yes | Non-empty single-line string; single path component, since it names the bundle; must hold at least one ASCII letter or digit, which gives its Linux file name (`Lab Notes Pro` → `lab-notes-pro`) |
 | `version` | yes | Non-empty single-line string; must be valid `semver` when `update_url` is set |
 | `identifier` | yes | Reverse-DNS (`>= 2` dot-separated labels of ASCII letters, digits, `-`) |
 | `url_scheme` | yes | Starts with lowercase ASCII letter; contains only `[a-z0-9+.-]` |
@@ -50,7 +50,8 @@ Set `PRODUCT_CONFIG=/abs/path/to/other.toml` at build time to compile against a 
 ```text
 product.toml (name = "My App")
  ├── Env vars:    MY_APP_HOME, MY_APP_LIFECYCLE, MY_APP_LOG
- ├── Directories: ~/.config/My App, ~/Library/Application Support/My App, ~/Library/Logs/My App
+ ├── Directories: ~/.config/My App, ~/Library/Application Support/My App, ~/Library/Logs/My App  (macOS)
+ │                ~/.config/my-app, ~/.local/share/my-app, ~/.local/share/my-app/logs        (Linux)
  ├── Log file:    My App.log
  └── Bundle:      My App.app/Contents/MacOS/My App  (and My App-<version>.zip, My App-<version>.dmg)
 ```

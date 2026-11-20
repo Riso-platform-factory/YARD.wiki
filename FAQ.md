@@ -12,7 +12,7 @@ GPUI renders the UI on the GPU directly in Rust without shipping HTML, CSS, Java
 
 ## Does YARD run on Linux or Windows?
 
-Not today. Every build, bundle, deep-link handler, and self-update check runs on macOS only. `gpui_platform` includes `wayland` and `x11` features, but Linux and Windows window controls, packaging, single-instance handling, and updates are planned (`packaging` and `release-updates` in [[Roadmap]]).
+Linux: YARD builds, passes its tests, and runs on Ubuntu 22.04 (X11 and Wayland), checked on GitHub's runner. Drawn window controls, one instance, URLs from the command line, and `cargo xtask bundle linux` are being built in the `packaging` slice; self-updates on Linux come with `release-updates` ([[Roadmap]]). Windows: planned in the `packaging` slice.
 
 ## Can extensions load dynamically at runtime?
 
