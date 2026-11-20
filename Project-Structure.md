@@ -14,7 +14,7 @@ This page maps the YARD workspace folders, crate dependency graph, and enforced 
 │   └── yard/                  composition root binary (`yard`)
 │       ├── product.toml       product identity (name, version, identifier, url_scheme, icon)
 │       ├── icon.png           square PNG icon (1024 × 1024)
-│       ├── build.rs           reads product.toml (`yard_build_config` in dev, `build_support.rs` in prod)
+│       ├── build.rs           reads product.toml through `yard_build_config`
 │       ├── src/main.rs        production entry point and extension list
 │       ├── src/startup.rs     startup sequence
 │       ├── src/menus.rs       native menu bar definition
@@ -32,7 +32,7 @@ This page maps the YARD workspace folders, crate dependency graph, and enforced 
 | Crate | Uses GPUI | Responsibility |
 |---|---|---|
 | `yard_product` | no | `Product` identity struct, identifier validation, derived env variable names |
-| `yard_build_config` | no | Typed `product.toml` reader and validator (currently in `dev/`) |
+| `yard_build_config` | no | Reads and checks `product.toml` at build time |
 | `yard_paths` | no | Config, data, and logs directory resolution, file paths, `write_atomic`, `FileCheck` |
 | `yard_layout` | no | Component/node/slot IDs, tree model, layout operations, user layer JSON format |
 | `yard_state` | no | Versioned JSON formats for node state and extension stores |

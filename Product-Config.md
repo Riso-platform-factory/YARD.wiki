@@ -13,7 +13,7 @@ icon = "icon.png"
 # update_url = "https://example.com/myapp/latest.json"
 ```
 
-| Key | Required | Validation (`app/yard/build.rs`) |
+| Key | Required | Rule (checked at build time by `yard_build_config`) |
 |---|---|---|
 | `name` | yes | Non-empty single-line string; single path component for `script/bundle-macos` |
 | `version` | yes | Non-empty single-line string; must be valid `semver` when `update_url` is set |
@@ -22,7 +22,9 @@ icon = "icon.png"
 | `icon` | yes | Relative path to a valid square PNG, at least `512 × 512` pixels |
 | `update_url` | no | `https://` URL, or `http://` to `127.0.0.1` or `localhost` |
 
-Set `PRODUCT_CONFIG=/abs/path/to/other.toml` at build time to compile against a different config file.
+Any other key stops the build: `product config <file>: unknown key `<key>``. A broken rule stops it too, naming the file and the key.
+
+Set `PRODUCT_CONFIG=/abs/path/to/other.toml` at build time to compile against a different config file. The path must be absolute.
 
 ## Derived names
 

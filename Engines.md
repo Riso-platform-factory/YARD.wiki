@@ -3,7 +3,7 @@
 YARD provides platform capabilities as independent engine crates under `crates/`, while application features live in extensions.
 
 ```text
-Identity & Files:   yard_product, yard_build_config (dev), yard_log, yard_paths
+Identity & Files:   yard_product, yard_build_config, yard_log, yard_paths
 Look & Config:      yard_settings, yard_ui (theme + UI kit, GPL boundary)
 Window & State:     yard_layout, yard_keymap, yard_state, yard_shell
 Distribution:       yard_update, script/bundle-macos
@@ -14,7 +14,7 @@ Distribution:       yard_update, script/bundle-macos
 | Engine | Crate(s) | Responsibility | Details |
 |---|---|---|---|
 | Product | `yard_product` | `Product` identity and derived env variable names | [[Product config|Product-Config]] |
-| Build config | `yard_build_config` (dev) | Typed `product.toml` parsing (`build_support.rs` in production) | [[Product config|Product-Config]] |
+| Build config | `yard_build_config` | Reads and checks `product.toml` at build time; refuses unknown keys | [[Product config|Product-Config]] |
 | Log | `yard_log` | Rotating `<name>.log` and stderr/`lifecycle.jsonl` trace | [[Logging]] |
 | Paths | `yard_paths` | OS/home directories, file names, `write_atomic`, `FileCheck` | [[Files and directories|Files-and-Directories]] |
 | Settings | `yard_settings` | Typed sections, `settings.json`, 1 s live reload, atomic writes | [[Settings]] |
