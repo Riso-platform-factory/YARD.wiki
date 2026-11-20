@@ -1,49 +1,47 @@
 # FAQ
 
-This page answers the questions people ask first about YARD: the licence, platforms, plugins, and how it compares with other frameworks.
+This page answers common questions about YARD's license, architecture, platform support, and boundaries.
 
-## What licence will my app have?
+## What license applies to apps built from YARD?
 
-**GPL-3.0-or-later.** The workspace declares `license = "GPL-3.0-or-later"` in its root `Cargo.toml`, because `yard_ui` depends on Zed's `ui` and `theme` crates, which are GPL-3.0-or-later, and holds UI code adapted from Zed's GPL crates. Every app built from the template links `yard_ui`, so the combined program is GPL-3.0-or-later: if you distribute it, you must offer its complete source under the GPL. This is a summary, not legal advice.
+**GPL-3.0-or-later.** The root `Cargo.toml` sets `license = "GPL-3.0-or-later"` because `yard_ui` depends on Zed's GPL `ui` and `theme` crates and contains adapted Zed UI code. Every application built from the template links `yard_ui`, so distributing the combined binary requires offering its full source under GPL-3.0-or-later (`LICENSE`). The `gpl_boundary` test enforces that no other workspace crate depends on Zed's GPL crates.
 
-The GPL code is confined to `yard_ui` (a test enforces it), and `yard_ui` re-exports no Zed types. In principle, replacing the inside of `yard_ui` with permissively licensed code would free the rest; nobody has done that yet.
+## Why GPUI instead of a webview?
 
-## Why GPUI and not a webview?
+GPUI renders the UI on the GPU directly in Rust without shipping HTML, CSS, JavaScript, or a browser engine. If your application needs web technologies, webview frameworks such as Tauri fit better; a webview is not planned for YARD.
 
-GPUI draws the whole UI on the GPU in Rust, as Zed does: fast startup, low memory, native text rendering, and one language for UI and logic. There is no HTML, CSS, or JavaScript layer and no browser engine to ship. If you want web UI technology, Tauri or Electron fit better. A webview is explicitly not planned.
+## Does YARD run on Linux or Windows?
 
-## Does it run on Windows or Linux?
+Not today. Every build, bundle, deep-link handler, and self-update check runs on macOS only. `gpui_platform` includes `wayland` and `x11` features, but Linux and Windows window controls, packaging, single-instance handling, and updates are planned (`packaging` and `release-updates` in [[Roadmap]]).
 
-Not yet. Everything has been run on macOS only. GPUI supports Linux and Windows, and `gpui_platform` is built with its `wayland` and `x11` features, but window buttons, packaging (AppImage, deb, MSI), updates, and single-instance handling are missing there ([platform roadmap](Roadmap) #22).
+## Can extensions load dynamically at runtime?
 
-## Can extensions be loaded at runtime?
+No. Extensions are Rust crates compiled into the application and listed in `app/yard/src/main.rs`. Toggling compiled-in extensions via settings is planned (`extension-toggle`); WebAssembly or dynamic plugin loading is not planned.
 
-No. Extensions are Rust crates compiled into the app and listed in its composition root. Turning a compiled-in extension off through a setting is planned (#13). Loading extensions as WebAssembly, as Zed does, is not planned.
+## Can I depend on Zed's `editor`, terminal, or git crates?
 
-## Can I use Zed's editor (or terminal, project panel, git)?
+No. Those Zed crates are GPL and pull in most of Zed's workspace dependency graph (`editor` pulls roughly 96 crates). Build application features as extensions using GPUI, `yard_ui`, and permissively licensed crates.
 
-Not as dependencies. Those crates are GPL and pull in most of Zed (its `editor` crate alone needs about 96 of Zed's crates). An editor, file tree, terminal, or git view is an extension you build on GPUI and permissively licensed crates.
+## Can I distribute to the Mac App Store?
 
-## Can I ship to the Mac App Store?
+Not supported. Sandboxed `.pkg` builds with entitlements are not implemented (`mac-app-store` in [[Roadmap]]).
 
-Not supported. There are no sandbox entitlements or `.pkg`, and the updater and URL handling assume an unsandboxed app (#23).
+## Can I distribute bundles to end users today?
 
-## Can I ship to users today?
+Only for local use or testers willing to bypass Gatekeeper. `script/bundle-macos` applies ad hoc signing (`codesign --sign -`), and `latest.json` carries a SHA-256 digest without a publisher signature. Developer ID signing, notarization, DMG images, and signed manifests (`code-signing`, `dmg`, `release-updates`) are planned in [[Roadmap]].
 
-To yourself and testers, yes: `script/bundle-macos --zip` makes the app and a release zip, and the app updates itself. To the public, not comfortably: builds are signed ad hoc, so Gatekeeper blocks downloaded copies until Developer ID signing and notarization exist (#5), and update metadata carries a SHA-256 but no publisher signature (#6).
+## Is YARD a library on crates.io or a template?
 
-## Is YARD a library I add to `Cargo.toml`?
+YARD is a template repository (`publish = false` across all crates). You clone it with **Use this template** and own the workspace. There is no automated upgrade tool yet (`upstream-updates` in [[Roadmap]]).
 
-No. It is a template repository: you own the whole workspace. See [[Upgrade YARD|How-to-Upgrade-YARD]] for taking later fixes.
+## Why does `production.json` fingerprint files?
 
-## Why do I have to stamp files into `production.json`?
+`production.json` enforces that every file outside `src/dev/` matches what the project owner reviewed and stamped. See [[Stages]] for how to keep, simplify, or remove the ledger in your own fork.
 
-That is YARD's review workflow: production code is exactly what was approved. You can keep it, loosen it, or remove it: see [[Stages|Concepts-Stages]].
+## Where is the Rust API documentation?
 
-## Where is the API documentation?
+In crate doc comments and [[Extension API|Extension-API]]. Generate local HTML docs with `cargo doc -p yard_shell --open`. Published rustdoc (`api-docs`) is planned in [[Roadmap]].
 
-In the doc comments, and in this wiki's reference pages. Run `cargo doc -p yard_shell --open` locally. Published rustdoc is planned (#12).
+## Why avoid hardcoded colors and pixel font sizes?
 
-## Why does everything say "never write a color or pixel size"?
-
-So that every view follows the theme, the UI font size, and the density the user chooses, and looks like Zed. Use `yard_ui`'s components, `TextColor`, and `palette(cx)`.
+Hardcoded styles break theme switching, UI font scaling, and UI density settings. Use `yard_ui` widgets, `TextColor`, `palette(cx)`, and rem units.

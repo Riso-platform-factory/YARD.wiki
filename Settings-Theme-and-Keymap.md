@@ -1,0 +1,28 @@
+# Settings, Theme, and Keymap
+
+Users configure a YARD application through three JSON formats in the config directory, all loaded at startup and watched for live edits.
+
+## Settings (`config/settings.json`)
+
+Engines and extensions declare typed sections implementing `yard_settings::Settings` (with `Default` and `serde::Deserialize`) under their own key. Every second, `yard_settings` checks `settings.json` for byte changes:
+
+- Missing file or missing keys keep struct defaults.
+- Invalid JSON or a malformed section logs a `WARN` and keeps the last valid values.
+- `yard_settings::write::<T>` updates one field atomically while preserving unknown keys.
+
+## Theme (`theme` section and `config/themes/`)
+
+`yard_ui` registers the `theme` section (`mode`, `dark`, `light`, `ui_font_family`, `ui_font_size`, `ui_density`). By default, `mode` is `"system"`, following macOS light/dark appearance changes across Zed's bundled **One Dark** and **One Light** themes with **IBM Plex Sans** at `16` px (`clamped` to `6..100`). Extra Zed-format theme files in `config/themes/*.json` load at startup.
+
+## Keymap (`config/keymap.json`)
+
+Every command is a GPUI action. Default bindings come from `yard_shell` (`Shell`, `ModalLayer`, global `yard::Quit`) and extension `ext.bind_keys` calls. `yard_keymap` loads `config/keymap.json` (in Zed's JSON array format) afterward and reloads it every second when modified:
+
+```json
+[
+  { "context": "Shell", "bindings": { "cmd-shift-z": "yard::ToggleZoom", "shift-escape": null } },
+  { "bindings": { "cmd-alt-q": ["zed::Unbind", "yard::Quit"] } }
+]
+```
+
+Invalid bindings log a `WARN` and skip without breaking valid entries. See [[Settings]] and [[Actions and keys|Actions-and-Keys]].

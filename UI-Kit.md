@@ -1,0 +1,77 @@
+# UI Kit
+
+This reference lists the public components, variants, builders, and theme helpers exported by `yard_ui`, which wraps Zed's GPL `ui` and `theme` crates behind YARD types.
+
+Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded colors, font families, or pixel font sizes. Run `UI_GALLERY=all cargo run dev` (after wiring `examples/ui_gallery`) to preview every widget.
+
+## Layout and text
+
+| Item | Builders / Variants | Notes |
+|---|---|---|
+| `h_flex()`, `v_flex()` | Returns `gpui::Div` | `h_flex` centers children vertically in a row; `v_flex` stacks vertically |
+| `Label::new(text)` | `.size(LabelSize)`, `.color(TextColor)` | `LabelSize`: `Large`, `Default`, `Small`, `XSmall` |
+| `Headline::new(text)` | `.size(HeadlineSize)` | `HeadlineSize`: `XSmall`, `Small`, `Medium` (default), `Large`, `XLarge` |
+| `TextColor` | `.hsla(cx)` | `Default`, `Muted`, `Accent`, `Disabled`, `Placeholder`, `Error`, `Warning`, `Success` |
+
+![UI gallery text tab showing headlines and labels](images/gallery.png)
+
+## Icons and buttons
+
+| Item | Builders / Variants |
+|---|---|
+| `Icon::new(IconName)` | `.size(IconSize)`, `.color(TextColor)` |
+| `IconName` | `Check`, `ChevronDown`, `ChevronRight`, `Close`, `Info`, `Plus`, `Warning`, `XCircle` |
+| `IconSize` | `Indicator`, `XSmall`, `Small`, `Medium` (default), `XLarge` |
+| `Button::new(id, label)` | `.style(ButtonStyle)`, `.size(ButtonSize)`, `.layer(ElevationIndex)`, `.disabled(bool)`, `.toggle_state(bool)`, `.selected_style(ButtonStyle)`, `.start_icon(IconName)`, `.end_icon(IconName)`, `.tooltip(...)`, `.on_click(...)` |
+| `IconButton::new(id, IconName)` | Same as `Button`, plus `.icon_size(IconSize)`, `.icon_color(TextColor)`, `.shape(IconButtonShape)` |
+| `ButtonStyle` | `Filled`, `Tinted(TintColor)`, `Outlined`, `Subtle` (default), `Transparent` |
+| `TintColor` | `Accent` (default), `Error`, `Warning`, `Success` |
+| `ButtonSize` | `Large`, `Medium`, `Default` (default), `Compact`, `None` |
+| `IconButtonShape` | `Square`, `Wide` (default) |
+| `ElevationIndex` | `Background`, `Surface`, `ElevatedSurface`, `ModalSurface` |
+
+![UI gallery button tab showing styles, sizes, icons, and states](images/gallery-button.png)
+
+## Dividers, lists, inputs, and scrolling
+
+| Item | Builders / Methods |
+|---|---|
+| `Divider` | `Divider::horizontal()`, `vertical()`, `horizontal_dashed()`, `vertical_dashed()`, `.inset()`, `.color(DividerColor)` (`Border`, `BorderFaded`, `BorderVariant`) |
+| `List::new()` | `.header(ListHeader)`, `.empty_message(text)`, `.child(...)` |
+| `ListItem::new(id)` | `.toggle_state(bool)`, `.disabled(bool)`, `.selectable(bool)`, `.spacing(ListItemSpacing)` (`Dense`, `ExtraDense`, `Sparse`), `.inset(bool)`, `.indent_level(usize)`, `.start_slot(el)`, `.end_slot(el)`, `.on_click(...)` |
+| `ListHeader::new(label)` | `.start_slot(el)`, `.end_slot(el)`, `.inset(bool)` |
+| `ListSeparator` | Visual divider between list sections |
+| `TextInput::new(window, cx)` | Entity with `.placeholder(text)`, `.text()`, `.set_text(text, cx)`; emits `TextInputEvent::Changed` and `Confirmed` |
+| `ScrollArea::new(id, &ScrollHandle)` | Scrollable vertical container with Zed scrollbar |
+| `ScrollList::new(id, count, &UniformListScrollHandle, rows)` | Virtualized uniform-height list rendering visible ranges |
+
+![UI gallery list tab showing headers, items, and separators](images/gallery-list.png)
+
+## Key hints, tooltips, modals, and toasts
+
+| Item | Builders / Methods |
+|---|---|
+| `KeyHint` | `KeyHint::for_action(&action, cx)`, `for_action_in(&action, &focus, cx)`, `.style(KeyHintStyle::Default \| Label)`, `.disabled(bool)` |
+| `key_hint_text(&action, window, cx)` | Returns `Option<String>` formatted for the platform |
+| `Tooltip` | `Tooltip::text(title)`, `for_action(title, &action)`, `for_action_in(title, &action, &focus)`, `with_meta(title, Option<&action>, meta)` |
+| `Modal::new(id)` | `.width(rems)`, `.header(ModalHeader)`, `.section(Section)`, `.footer(ModalFooter)` |
+| `ModalHeader::new()` | `.headline(text)`, `.description(text)`, `.on_dismiss(...)` |
+| `Section::new()`, `SectionHeader::new(label)` | Content group inside `Modal` |
+| `ModalFooter::new()` | `.start_slot(el)`, `.end_slot(el)` |
+| `ModalSurface::new()` | Padding-free elevated modal surface |
+| `ModalView` (trait) | Implement on views opened via `ext.toggle_modal`; `dims_background(&self) -> bool` defaults to `false` |
+| `Toast::new(ToastKind, text)` | `.action(label, on_click)`; `ToastKind`: `Info`, `Warning`, `Error` |
+
+## Frame, container primitives, and theme helpers
+
+| Item | Purpose |
+|---|---|
+| `Tab::new(id, label)`, `TabBar::new(id)`, `tab_bar_height(cx)` | Tab strip primitives used by `yard.tabs` |
+| `TitleBar::new(id)`, `titlebar_options(title)`, `StatusBar::new(id)` | Window frame bars used by `yard.title_bar` and `yard.status_bar` |
+| `axis(...)`, `Axis`, `AxisChild`, `AxisSize`, `Resized` | Split pane axis layout used by `yard.row` and `yard.column` |
+| `palette(cx) -> Palette` | Theme colors: `background`, `text`, `border`, `drop_target` |
+| `ui_font(cx)`, `ui_font_size(cx)` | Active UI font and pixel size |
+| `active_theme(cx) -> String`, `theme_list(cx) -> Vec<ThemeEntry>`, `choose_theme(cx, name)` | Inspect registered themes (`ThemeAppearance::Dark \| Light`) and persist a theme selection |
+
+![Split pane beside a yard.tabs container](images/tabs.png)
+

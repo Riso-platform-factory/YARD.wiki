@@ -1,36 +1,36 @@
 **Start**
-- [[Home]]
-- [[Getting Started|Getting-Started]]
-- [[Project Structure|Project-Structure]]
+- [[What is YARD|Home]]
+- [[Prerequisites]]
+- [[Create an app|Create-an-App]]
+- [[Project structure|Project-Structure]]
 
 **Concepts**
-- [[Engines|Concepts-Engines]]
-- [[Extensions|Concepts-Extensions]]
-- [[Layout tree|Concepts-Layout-Tree]]
-- [[Window frame|Concepts-Window-Frame]]
-- [[Settings, theme, keymap|Concepts-Settings-Theme-Keymap]]
-- [[State|Concepts-State]]
-- [[Logging|Concepts-Logging]]
-- [[Stages|Concepts-Stages]]
-- [[Product config|Concepts-Product-Config]]
+- [[Engines]]
+- [[Extensions]]
+- [[Layout]]
+- [[Window]]
+- [[Settings, theme, and keymap|Settings-Theme-and-Keymap]]
+- [[State]]
+- [[Logging]]
+- [[Stages]]
+- [[Product config|Product-Config]]
+
+**Develop**
+- [[Write an extension|Write-an-Extension]]
+- [[Run and debug|Run-and-Debug]]
+- [[Test]]
+- [[Deep links|Deep-Links]]
+
+**Distribute**
+- [[Bundle for macOS|Bundle-for-macOS]]
+- [[Updates]]
 
 **Reference**
-- [[Extension API|Reference-Extension-API]]
-- [[UI kit|Reference-UI-Kit]]
-- [[Actions and keys|Reference-Actions-and-Keys]]
-- [[Settings|Reference-Settings]]
-- [[Files and directories|Reference-Files-and-Directories]]
-
-**How-tos**
-- [[Rebrand|How-to-Rebrand]]
-- [[Write an extension|How-to-Write-an-Extension]]
-- [[Test|How-to-Test]]
-- [[CI|How-to-CI]]
-- [[CD|How-to-CD]]
-- [[Release server|How-to-Release-Server]]
-- [[Release channels|How-to-Release-Channels]]
-- [[Deep links|How-to-Deep-Links]]
-- [[Upgrade YARD|How-to-Upgrade-YARD]]
+- [[Extension API|Extension-API]]
+- [[UI kit|UI-Kit]]
+- [[Actions and keys|Actions-and-Keys]]
+- [[Settings]]
+- [[Files and directories|Files-and-Directories]]
 
 **More**
 - [[Troubleshooting]]

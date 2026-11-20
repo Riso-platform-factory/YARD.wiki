@@ -1,87 +1,73 @@
 # Troubleshooting
 
-This page lists common problems, how to recognise them, and what to do. Start by finding the logs: [[Files and directories|Reference-Files-and-Directories]].
+This page lists common build, stage, configuration, deep-link, and update failures and how to fix them. Start by checking `logs/<name>.log` and `logs/lifecycle.jsonl` (see [[Files and directories|Files-and-Directories]]).
 
-## Where are the logs?
+## Where logs live
 
-| Run | Diagnostic log | Lifecycle trace |
+| Run mode | Diagnostic log | Lifecycle trace |
 |---|---|---|
-| `YARD_HOME=/tmp/x cargo run` | `/tmp/x/logs/yard.log` | The terminal, and `/tmp/x/logs/lifecycle.jsonl` |
-| `cargo run` without a home | `~/Library/Logs/yard/yard.log` | The terminal |
-| A bundle (release build) | `~/Library/Logs/<name>/<name>.log` | Off, unless started with `open --env <NAME>_LIFECYCLE=info dist/<name>.app` |
+| `YARD_HOME=/tmp/x cargo run` | `/tmp/x/logs/yard.log` | `stderr` and `/tmp/x/logs/lifecycle.jsonl` |
+| `cargo run` (no home set) | `~/Library/Logs/yard/yard.log` | `stderr` and `~/Library/Logs/yard/lifecycle.jsonl` |
+| Bundled `.app` (release) | `~/Library/Logs/<name>/<name>.log` | Off unless launched with `open --env <NAME>_LIFECYCLE=info dist/<name>.app` |
 
-## The build fails on Metal shaders
+## Metal shader build errors
 
-GPUI compiles Metal shaders with Xcode's tools while it builds. If the error mentions `metal`, `xcrun`, or a missing Metal toolchain:
+GPUI compiles Metal shaders during build. If `cargo` reports missing `metal`, `xcrun`, or Metal toolchain errors:
 
-- Install Xcode (not only the command-line tools) and select it: `sudo xcode-select -s /Applications/Xcode.app`.
-- Recent Xcode versions ship the Metal toolchain as a separate component: `xcodebuild -downloadComponent MetalToolchain`.
-- If several Metal toolchains are installed and the wrong one is picked, select one with the `TOOLCHAINS` environment variable (`export TOOLCHAINS=<toolchain identifier>`) before `cargo build`.
+1. Install full Xcode (not Command Line Tools alone) and select it:
 
-## `stages` fails: "fingerprint differs", "is new", "is gone"
+   ```sh
+   sudo xcode-select -s /Applications/Xcode.app
+   ```
 
-```text
-production code is not as the user approved it. ...
-  rule 8: yard_ui/theme_setting: crates/yard_ui/src/theme_setting.rs fingerprint differs
-```
+2. Download the Metal toolchain component:
 
-A production file changed, was added outside `dev/`, or was removed. If the change is intended and approved, stamp the part:
+   ```sh
+   xcodebuild -downloadComponent MetalToolchain
+   ```
 
-```sh
-YARD_PROMOTE=yard_ui/theme_setting cargo test -p yard --test stages what_is_outside_dev_is_in_production
-```
+3. If multiple toolchains exist, export `TOOLCHAINS=<identifier>` before building.
 
-and commit `production.json` with the change. If not, revert the file. See [[Stages|Concepts-Stages]]. `script/bundle-macos` runs this test first, so a red stages test also stops bundling.
+## `stages` test fails
 
-## `stages` fails: "rule 4" or "rule 5", or root files hold code
+- **`fingerprint differs`, `is new`, or `is gone`:** A file outside `src/dev/` changed without stamping `production.json`. Either revert the change or, once reviewed, stamp the part:
 
-- `rule 4`: `feature = "dev"` appears outside a root file (`src/<crate>.rs`, `lib.rs`, `main.rs`, `dev.rs`).
-- `rule 5`: a crate lacks a `dev` feature on by default, depends on a workspace crate without `default-features = false`, or does not pass `<dep>/dev` on.
-- A root file holds code: move the code into a part (a module of its own).
+  ```sh
+  YARD_PROMOTE=<crate>/<part> cargo test -p yard --test stages what_is_outside_dev_is_in_production
+  ```
 
-## `gpl_boundary` fails
+- **`rule 4`:** `feature = "dev"` appears outside a crate root or `dev.rs`.
+- **`rule 5`:** A crate lacks a default `dev` feature, omits `default-features = false` on a workspace dependency, or fails to forward `<dep>/dev`.
+- **`root holds code of its own`:** Move functions, structs, or enums out of `lib.rs`, `<crate>.rs`, `main.rs`, or `dev.rs` into a part module.
 
-A crate other than `yard_ui` depends, directly or through a dependency, on one of Zed's GPL crates (`ui`, `theme`, ...). Draw through `yard_ui` instead; if `yard_ui` lacks the piece, wrap it there.
+See [[Stages]] for details.
 
-## `cargo metadata --offline` fails inside a test
+## `gpl_boundary` or `cargo metadata --offline` fails
 
-The `stages` and `gpl_boundary` tests run `cargo metadata --offline`. Fetch the dependencies first: `cargo fetch` (or any build).
+- **`gpl_boundary`:** A workspace crate other than `yard_ui` depends on Zed's GPL crates. Route UI types through `yard_ui` instead.
+- **`cargo metadata --offline`:** Run `cargo fetch` or a normal `cargo build` first so Cargo caches git dependencies locally.
 
-## My `settings.json` (or `keymap.json`) is ignored
+## `settings.json` or `keymap.json` changes are ignored
 
-- Check you edit the file of the home in use: with `YARD_HOME=/tmp/x` it is `/tmp/x/config/settings.json`, not `~/.config/yard/...`.
-- Read the trace or `yard.log` for a `WARN`: `the settings file cannot be read: ...` (not valid JSON; comments are not allowed) or `section theme cannot be read: ...` (a value of the wrong type keeps the whole section at its defaults).
-- An unknown theme name: `theme <name> is not registered`.
+- Confirm you are editing the config directory for the active `<NAME>_HOME` (or `~/.config/<name>/` if unset).
+- Check `yard.log` or the trace for `WARN`: `settings.json` must be valid JSON without comments or trailing commas, and an invalid field causes that whole section to keep its defaults or previous valid values.
 
-## A URL does nothing
+## Deep links or updates fail
 
-- `cargo run` never receives URLs: build a bundle and open it once ([[Deep links|How-to-Deep-Links]]).
-- Read the trace for `refused {reason=...}`: wrong scheme, no host, no extension of that name, or no handler.
-- Another app may own the scheme (for example a dev bundle with the same scheme). Use distinct schemes per channel.
-
-## "App can't be opened" / "unidentified developer" after downloading
-
-Gatekeeper blocks downloaded apps that are not signed with a Developer ID and notarized. YARD signs ad hoc only (planned: [platform roadmap](Roadmap) #5). For testing only: `xattr -dr com.apple.quarantine /path/to/<name>.app`.
-
-## The update check never runs or never finds anything
-
-| Symptom in the trace | Cause |
+| Symptom | Cause and fix |
 |---|---|
-| `no update address` | No `update_url` in the product config used for the build |
-| Build error about `update_url` | It is `http://` to a host other than `127.0.0.1`/`localhost`, or not a URL |
-| Build error about `version` | `version` is not semver while `update_url` is set |
-| `WARN update check of <host> failed: the server answered 302 ..., a redirect, which is not followed` | The URL redirects (GitHub Releases links do). Host `latest.json` where it is served directly |
-| `up to date {version}` | The release file's version is not newer |
-| `not installable ...` and an "available" toast | Not running from a writable `<name>.app` (for example `cargo run`) |
-| `not downloaded: the bundle on disk is already version ...` | The bundle on disk was already replaced |
-| `WARN update install of ... failed: ...` | A check failed: digest, identifier, version, zip contents, or `codesign --verify`. The running bundle is unchanged |
+| URL does nothing with `cargo run` | macOS routes schemes only to `.app` bundles; build and open via `script/bundle-macos` ([[Deep links|Deep-Links]]) |
+| `refused {reason=...}` in trace | Wrong scheme, missing host, unknown extension name, or missing `ext.on_open_url` |
+| Gatekeeper blocks downloaded `.app` | `script/bundle-macos` signs ad hoc (`code-signing` is planned in [[Roadmap]]); clear quarantine locally with `xattr -dr com.apple.quarantine <name>.app` |
+| `no update address` in trace | `update_url` is not set in `product.toml` |
+| Redirect failure (`302`) on update check | `yard_update` refuses redirects; host `latest.json` and the `.zip` on a direct URL ([[Updates]]) |
+| `not installable` toast (`is available`) | Running via `cargo run` or from a read-only folder instead of a writable `<name>.app` |
+| `WARN update install ... failed` | Digest, zip path safety, `Info.plist` identifier/version, or `codesign --verify` check failed; bundle stays unchanged |
 
-The first check runs 5 s after start, then every 24 hours. See [[Release server|How-to-Release-Server]].
+## Window opens off-screen or in an old layout
 
-## The window opens off-screen or in an odd layout
+Quit the app and remove `data/window.json`, `data/session.json`, and `data/layout.json`, or run with a fresh `YARD_HOME=$(mktemp -d)`.
 
-The place, size, session, and layout are remembered. Quit and delete `data/window.json`, `data/session.json`, `data/layout.json` (or start with a fresh `YARD_HOME`). `reset layout` from code (`ext.reset_layout`) drops the user layer.
+## Panics
 
-## A panic
-
-It is in the diagnostic log with a backtrace, and in the trace every open group ends failed (`✗`). Run with `YARD_LIFECYCLE=info,<your_crate>=debug` to see the steps before it.
+Panics log a backtrace to `<name>.log`, and main-thread panics mark open trace groups with `✗`. Re-run with `<NAME>_LIFECYCLE=info,<crate>=debug` to inspect the preceding steps.

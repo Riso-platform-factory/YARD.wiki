@@ -1,0 +1,33 @@
+# Layout
+
+YARD organizes every window's UI as a tree of component nodes placed into named slots, separating the extension-defined default layout from user edits.
+
+## Components, nodes, and slots
+
+An extension registers **components** (an ID like `hello.card`, slot names, and a view factory) and places **nodes** (unique slug IDs) into a parent's slot under one root in `body.children`. The shell provides four built-in containers:
+
+| Component | Slots | Purpose |
+|---|---|---|
+| `yard.row`, `yard.column` | `children` | Draggable split panes (`sizes` prop sets fixed pixel widths/heights; `shares` stores flex ratios) |
+| `yard.tabs` | `children` | Tabbed container with tab dragging, closing, and scrolling |
+| `yard.toggle` | none | Button that hides/shows a target node via props (`node`, `icon`, `tooltip`, `alone`) |
+
+```text
+window (yard.window)
+├── title_bar (yard.title_bar)   [slots: left, center, right]
+├── body (yard.body)             [slot: children]
+│   └── root (yard.row)
+│       ├── side (hello.panel)   [slot: body] ──► info (hello.card)
+│       └── main (yard.tabs)     [slot: children] ──► doc_a, doc_b
+└── status_bar (yard.status_bar) [slots: left, right]
+```
+
+![Controls beside two tab groups in layout_tour](images/layout.png)
+
+## Default layout, named layouts, and user layer
+
+1. **Default layout:** Nodes placed during `init` before windows open.
+2. **Named layouts:** Optional overlays registered with `ext.named_layout` (`<extension>.<name>`) and switched with `ext.show_layout` (`yard.default` is the base).
+3. **User layer:** Runtime changes (`add`, `remove`, `move_to`, `set_hidden`, `set_props`, tab drags, split resizes) validated against tree rules (no cycles, required nodes stay shown) and saved atomically to `data/layout.json` (or `data/layouts/<name>.json`).
+
+At startup, the user layer replays over the default layout; operations targeting missing nodes skip with `INFO`. View selection and zoom live in [[State]]; tree methods are in [[Extension API|Extension-API]].
