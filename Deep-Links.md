@@ -1,12 +1,12 @@
 # Deep Links
 
-This guide shows how an extension registers a URL handler for `<url_scheme>://<extension>/...` links, and how to check it on macOS with a bundled app and on Linux from the command line.
+This guide shows how an extension registers a URL handler for `<url_scheme>://<extension>/...` links, and how to check it on macOS with a bundled app and on Linux and Windows from the command line.
 
 ## Prerequisites
 
 - `url_scheme` set in `app/yard/product.toml` (for example `url_scheme = "myapp"`).
 - macOS: URLs come through GPUI's `on_open_urls` and LaunchServices, from a `.app` bundle.
-- Linux: URLs come as command-line arguments. The app runs as one instance, so a second start hands its URLs to the running one and exits.
+- Linux and Windows: URLs come as command-line arguments. The app runs as one instance, so a second start hands its URLs to the running one and exits.
 
 ## Steps
 
@@ -81,4 +81,20 @@ The same handler runs on Linux. A URL is an argument whose scheme is the product
 
 3. A start with no arguments asks the running instance to bring its window to the front (`activation requested`). The window manager or compositor may refuse: X11 window managers prevent focus stealing, and on Wayland GNOME and KDE mark the window as demanding attention instead.
 
-URLs given to the first start wait until the extensions are loaded, as on macOS. Windows gets one instance in a later part of the `packaging` slice.
+URLs given to the first start wait until the extensions are loaded, as on macOS.
+
+## Windows
+
+Windows works the same way, over a named pipe instead of a socket. In PowerShell:
+
+```powershell
+$env:YARD_HOME = "$env:TEMP\yard-try"; $env:YARD_LIFECYCLE = "info,yard_shell=debug"
+Start-Process target\debug\yard.exe
+target\debug\yard.exe "yard://hello/open?token=secret"; $LASTEXITCODE
+```
+
+- The second start logs `instance-check{socket=\\.\pipe\<identifier>-instance-…}` and `sent to the running instance`, then exits with code 0.
+- The running instance logs `instance-receive` with `read {bytes}`, then the same `instance-request` and `url-open` lines as on Linux.
+- A start with no arguments restores the window if it is minimized and asks for the foreground; Windows may refuse the foreground.
+- The pipe is open only to the same user, in the same logon session. With `YARD_HOME` set, the names carry a hash of the data folder, so a dev run never meets the installed app.
+- Clicking a `yard://` link in a browser needs the scheme in the registry, which the installer writes (coming with `cargo xtask bundle windows`).
