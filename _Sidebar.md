@@ -23,6 +23,7 @@
 
 **Distribute**
 - [[Bundle for macOS|Bundle-for-macOS]]
+- [[Bundle for Linux|Bundle-for-Linux]]
 - [[Updates]]
 
 **Reference**

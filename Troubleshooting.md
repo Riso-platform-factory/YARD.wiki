@@ -59,6 +59,7 @@ See [[Stages]] for details.
 | URL does nothing with `cargo run` | macOS routes schemes only to `.app` bundles; build and open via `cargo xtask bundle macos` ([[Deep links|Deep-Links]]) |
 | Linux: a second start exits with code 1 | The running instance did not take the request within 2 seconds, or the message is over 64 KiB. The reason is printed |
 | Linux: `WARN` and the app runs as a second instance | The data folder or `<data>/instance` is not private to the user (owned by another user, or writable by others or by a group that is not the user's own), or a file that is not a socket sits at `instance.sock`. Fix the folder's owner or mode, or remove that file |
+| Linux: `xdg-open <scheme>://…` does nothing | Run `install.sh` so the menu entry is in `~/.local/share/applications`, and check `xdg-mime query default x-scheme-handler/<scheme>` names `<identifier>.desktop`. An install path with a space or `%` may not work with GIO and xdg-utils 1.1.3 ([[Bundle for Linux|Bundle-for-Linux]]) |
 | Linux: the window does not come to the front | The window manager or compositor refused focus (focus-stealing prevention). The request is logged as `activation requested` |
 | `refused {reason=...}` in trace | Wrong scheme, missing host, unknown extension name, or missing `ext.on_open_url` |
 | Gatekeeper blocks downloaded `.app` | the app is ad hoc or not notarized; sign and notarize it with `[release.macos.signing]` ([[Bundle for macOS|Bundle-for-macOS]]), or clear quarantine locally with `xattr -dr com.apple.quarantine <name>.app` |
