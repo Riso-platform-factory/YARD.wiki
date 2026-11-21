@@ -72,6 +72,18 @@ See [[Stages]] for details.
 
 Quit the app and remove `data/window.json`, `data/session.json`, and `data/layout.json`, or run with a fresh `YARD_HOME=$(mktemp -d)`.
 
+## `ERROR` lines marked `[known: …]`
+
+A few errors come from GPUI itself, not from YARD, and are marked as known in the trace (`⚠`):
+
+| Slug | When |
+|---|---|
+| `gpui-active-status-after-close` | macOS and Windows: a window is closed while it is losing focus |
+| `gpui-windows-redraw-after-destroy` | Windows: GPUI asks a window that was just closed to redraw (`Invalid window handle`, `0x80070578`) |
+| `gpui-x11-no-xinput-pointers` | Linux X11 without an xinput mouse pointer, such as a virtual display |
+
+Any other `ERROR` is a real failure.
+
 ## Panics
 
 Panics log a backtrace to `<name>.log`, and main-thread panics mark open trace groups with `✗`. Re-run with `<NAME>_LIFECYCLE=info,<crate>=debug` to inspect the preceding steps.
