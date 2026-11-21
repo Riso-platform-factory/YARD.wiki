@@ -1,11 +1,12 @@
 # Deep Links
 
-This guide shows how an extension registers a URL handler for `<url_scheme>://<extension>/...` links on macOS and how to verify it using a bundled app.
+This guide shows how an extension registers a URL handler for `<url_scheme>://<extension>/...` links, and how to check it on macOS with a bundled app and on Linux from the command line.
 
 ## Prerequisites
 
 - `url_scheme` set in `app/yard/product.toml` (for example `url_scheme = "myapp"`).
-- macOS (URL handling runs through GPUI's `on_open_urls` and macOS LaunchServices from a `.app` bundle).
+- macOS: URLs come through GPUI's `on_open_urls` and LaunchServices, from a `.app` bundle.
+- Linux: URLs come as command-line arguments. The app runs as one instance, so a second start hands its URLs to the running one and exits.
 
 ## Steps
 
@@ -61,3 +62,23 @@ This guide shows how an extension registers a URL handler for `<url_scheme>://<e
    ```
 
    Check `/tmp/yard-urls/logs/lifecycle.jsonl` for `url-open{scheme=yard-check, host=hello}` and `handled`, with no `secret` logged.
+
+## Linux
+
+The same handler runs on Linux. A URL is an argument whose scheme is the product's `url_scheme`; other arguments are ignored and never logged.
+
+1. Start the app, then start it again with a URL:
+
+   ```sh
+   export YARD_HOME=$(mktemp -d) YARD_LIFECYCLE=info,yard_shell=debug
+   cargo run &
+   cargo run -- "yard://hello/open?token=secret"
+   ```
+
+   The second start logs `instance-check{socket=…/instance/instance.sock}` and `sent to the running instance`, then exits with code 0 without opening a window.
+
+2. The running instance logs `instance-request` with `received {urls=1}`, then `url-open{scheme=yard, host=hello}` and `handled`, or `refused {reason=no such extension}` when no extension of that name is registered. The token is never logged.
+
+3. A start with no arguments asks the running instance to bring its window to the front (`activation requested`). The window manager or compositor may refuse: X11 window managers prevent focus stealing, and on Wayland GNOME and KDE mark the window as demanding attention instead.
+
+URLs given to the first start wait until the extensions are loaded, as on macOS. Windows gets one instance in a later part of the `packaging` slice.
