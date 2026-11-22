@@ -24,7 +24,7 @@ The first seven items form the planned cross-platform release system (`docs/plat
 
 | Slug | Summary |
 |---|---|
-| `packaging` | In progress. Done: `yard_build_config`, and `cargo xtask bundle macos` with Developer ID signing, notarization, and the disk image. Linux runs with drawn window controls and frame, as one instance, with URLs from the command line. `cargo xtask bundle linux` makes the `.tar.gz`. Windows builds, passes its tests, and runs, with drawn caption buttons, as one instance, with URLs from the command line. `cargo xtask bundle windows` makes the installer (Inno Setup) and the `.zip`, signed with Authenticode when configured. Next: runner checks of the three systems |
+| `packaging` | Done. `yard_build_config` reads `product.toml`. `cargo xtask bundle macos`, `linux`, and `windows` make the `.app` (with Developer ID signing, notarization, and the disk image), the `.tar.gz`, and the Inno Setup installer and `.zip` (with Authenticode signing). The app runs on Linux and Windows with drawn window controls, as one instance, with URLs. `tooling/runner-checks/` checks all three on GitHub's runners |
 | `ci` | Generated `.github/workflows/ci.yml` via `cargo xtask workflows` across macOS, Linux, and Windows runners |
 | `release-local` | `[release]` section in `product.toml` and local `cargo xtask release plan` / `build` (`--dry-run`, `manifest.json`) |
 | `release-workflow` | Generated tag-driven `.github/workflows/release.yml` building per OS and creating draft GitHub releases |

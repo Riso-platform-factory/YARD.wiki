@@ -65,6 +65,14 @@ A working workspace from [[Create an app|Create-an-App]].
 
    Expect all 20 runs to pass cleanly.
 
+## Packaging checks on GitHub's runners
+
+`tooling/runner-checks/` checks the packages on real macOS, Linux, and Windows runners: it bundles the test configs (`plain`, `spaced`, `other`, `signed`), installs them, opens URLs with the app closed and open, runs two apps side by side, checks signing, and uninstalls. Every certificate and password is made during the run; nothing is stored.
+
+1. In a throwaway repository with a copy of YARD, copy `tooling/runner-checks/checks.yml` to `.github/workflows/`, then push.
+2. Open the run's **Summary**: one table of `PASS` and `FAIL` lines per system, config, and check. The run fails on any `FAIL`, or when a report is missing or incomplete.
+3. Each system's artifact holds its report, logs, and screenshots.
+
 ## Platform invariant tests (`app/yard/tests/`)
 
 | Test | What it verifies |
