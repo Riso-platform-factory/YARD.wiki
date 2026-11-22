@@ -27,7 +27,7 @@ This guide shows how to package a YARD application for Windows with `cargo xtask
    dist\<Name>-<version>-windows-<arch>.zip      <Name>\<Name>.exe, to run without installing
    ```
 
-   The installer and the `.exe` carry the product name, version and icon. They are not signed yet.
+   The installer and the `.exe` carry the product name, version and icon. With signing configured, they are signed too ([Signing](#signing)).
 
 3. Install it. Double-click the installer, or install silently:
 
@@ -65,6 +65,42 @@ This guide shows how to package a YARD application for Windows with `cargo xtask
 
    It removes the app's folder, the shortcut, the uninstall entry, and the values it wrote under the scheme key. Other programs' values under that key stay. Your settings and data in `%APPDATA%\<Name>` and `%LOCALAPPDATA%\<Name>` stay too.
 
+## Signing
+
+With `[release.windows.signing]` in the config (`timestamp_url`, default `http://timestamp.digicert.com`), the app's `.exe`, the installer and the uninstaller are signed with Authenticode, with a timestamp.
+
+Set two variables, both required and not empty:
+
+- `WINDOWS_CERTIFICATE`: the code-signing certificate's `.pfx`, base64. It must hold exactly one certificate with a private key and the code-signing usage.
+- `WINDOWS_CERTIFICATE_PASSWORD`: its password.
+
+It also needs `signtool.exe` from the Windows SDK, on `PATH` or in `%ProgramFiles(x86)%\Windows Kits\10\bin\<version>\x64`, and a `TEMP` folder on NTFS. No certificate store is used: during the run the `.pfx` sits in a private `%TEMP%\xtask-signing-*` folder, removed before the outputs are published.
+
+The password is passed on signtool's command line, and in the environment of the PowerShell that reads the `.pfx` and of Inno Setup's compiler; xtask never writes it to a log or an error. Other processes of the same account can read it there, and so can Windows' process-creation auditing, when it records command lines. Sign on a machine or CI runner you control.
+
+Every signature must be `Valid`. A self-signed certificate is valid only on a machine that trusts it, so to try signing with a test certificate, trust it before bundling and remove it afterwards (PowerShell as administrator):
+
+```powershell
+$c = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Test Signing' -CertStoreLocation Cert:\CurrentUser\My
+Export-PfxCertificate -Cert $c -FilePath test.pfx -Password (Read-Host -AsSecureString 'pfx password')
+Export-Certificate -Cert $c -FilePath test.cer
+Remove-Item "Cert:\CurrentUser\My\$($c.Thumbprint)" -DeleteKey
+Import-Certificate -FilePath test.cer -CertStoreLocation Cert:\LocalMachine\Root
+Import-Certificate -FilePath test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPublisher
+$env:WINDOWS_CERTIFICATE = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\test.pfx"))
+$env:WINDOWS_CERTIFICATE_PASSWORD = '<the password>'
+# afterwards
+Remove-Item "Cert:\LocalMachine\Root\$($c.Thumbprint)", "Cert:\LocalMachine\TrustedPublisher\$($c.Thumbprint)"
+```
+
+Check a signature:
+
+```powershell
+Get-AuthenticodeSignature '<file>' | Format-List Status, SignatureType, SignerCertificate, TimeStamperCertificate
+```
+
+You should see `Status` `Valid`, `SignatureType` `Authenticode`, your certificate as signer, and a timestamper. A file changed after signing shows `HashMismatch`.
+
 ## Review bundles
 
 `--dev` builds a review bundle with a product other than production (its own name, identifier and scheme). Its shortcut and URL command run `"<Name>.exe" dev`. `--env` is refused on Windows, because a shortcut and a URL command cannot set environment values.
@@ -77,4 +113,4 @@ This guide shows how to package a YARD application for Windows with `cargo xtask
   - a name starting with `@` or `-`;
   - a reserved device name such as `CON`, `NUL` or `COM1`, with or without an extension;
   - a file name over 255 characters.
-- `[release.windows.signing]` is not used yet. The command warns "not signed: Windows signing comes with part 5e" and makes an unsigned installer, which SmartScreen may warn about.
+- Without `[release.windows.signing]`, the installer is not signed, and SmartScreen may warn about it.
