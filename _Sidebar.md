@@ -24,6 +24,7 @@
 **Distribute**
 - [[Bundle for macOS|Bundle-for-macOS]]
 - [[Bundle for Linux|Bundle-for-Linux]]
+- [[Bundle for Windows|Bundle-for-Windows]]
 - [[Updates]]
 
 **Reference**

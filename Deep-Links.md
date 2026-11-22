@@ -97,4 +97,4 @@ target\debug\yard.exe "yard://hello/open?token=secret"; $LASTEXITCODE
 - The running instance logs `instance-receive` with `read {bytes}`, then the same `instance-request` and `url-open` lines as on Linux.
 - A start with no arguments restores the window if it is minimized and asks for the foreground; Windows may refuse the foreground.
 - The pipe is open only to the same user, in the same logon session. With `YARD_HOME` set, the names carry a hash of the data folder, so a dev run never meets the installed app.
-- Clicking a `yard://` link in a browser needs the scheme in the registry, which the installer writes (coming with `cargo xtask bundle windows`).
+- Clicking a `yard://` link in a browser, or `Start-Process 'yard://…'`, needs the scheme in the registry, which the installer writes ([[Bundle for Windows|Bundle-for-Windows]]).
