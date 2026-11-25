@@ -47,6 +47,8 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `toggle_modal::<V: yard_ui::ModalView>(window, cx, build)` | Opens or closes modal `V` on `window` |
 | | `hide_modal(window, cx)` | Closes any open modal on `window` |
 | | `prompt(Prompt, window, cx, on_answer)` | Shows a native OS prompt and passes `Option<usize>` to `on_answer` |
+| File dialogs | `choose_paths(gpui::PathPromptOptions, cx, on_paths)` | Shows the system's open dialog and passes `Option<Vec<PathBuf>>` to `on_paths` |
+| | `choose_new_path(&directory, suggested_name, cx, on_path)` | Shows the system's save dialog in `directory` and passes `Option<PathBuf>` to `on_path`; nothing is written |
 | Settings, store, URLs | `register_settings::<T: yard_settings::Settings>(cx)` | Registers a settings section whose `KEY` equals the extension name |
 | | `stored(cx, key) -> Option<serde_json::Value>` | Reads a value from `store/<extension>.json` |
 | | `store(cx, key, value)` | Saves a value to `store/<extension>.json` |

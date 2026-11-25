@@ -33,8 +33,8 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 7 | `release-hosts` | S3, SSH, and custom command publishers | Deferred |
 | 8 | `new-app` | `cargo xtask new-app` makes your application in `app/<name>/` beside the sample ([[Create an app|Create-an-App]]) | Done |
 | 9 | `upstream-updates` | `cargo xtask update` brings a later YARD into a review branch, by ownership, also for repositories made from the template ([[Update from YARD|Update-from-YARD]]) | Done |
-| 10 | `file-dialogs` | Open and save file dialogs via `Extension` | Planned, next |
-| 11 | `os-notifications` | Native notification center alerts via `Extension` | Planned |
+| 10 | `file-dialogs` | `ext.choose_paths` and `ext.choose_new_path` show the system's open and save dialogs ([[Window]]) | Done |
+| 11 | `os-notifications` | Native notification center alerts via `Extension` | Planned, next |
 | 12 | `crash-reports` | Native crash dumps and opt-in crash reporting | Planned |
 | 13 | `api-docs` | Published `cargo doc` pages for engine APIs | Planned; waits for `ci` |
 | 14 | `extension-toggle` | Settings toggle to disable compiled-in extensions without rebuilding | Planned |
