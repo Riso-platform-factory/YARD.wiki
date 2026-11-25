@@ -12,11 +12,13 @@ This guide shows how to package a YARD application into a Linux `.tar.gz` with `
 
 ## Steps
 
-1. Build the package from a config:
+1. Build the package of the workspace's default member (your application after `cargo xtask new-app`):
 
    ```sh
-   cargo xtask bundle linux --config app/yard/product.toml --out dist
+   cargo xtask bundle linux --out dist
    ```
+
+   Pass `--package <name>` to choose another application (`--package yard` for the sample), and `--config <file>` to use another `product.toml`.
 
    It runs the stages check, builds the release binary without debug data, makes the icons, lays out the package, and archives it. Then it prints `sha256 <hex>` and, last, the archive's path.
 

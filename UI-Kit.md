@@ -2,7 +2,7 @@
 
 This reference lists the public components, variants, builders, and theme helpers exported by `yard_ui`, which wraps Zed's GPL `ui` and `theme` crates behind YARD types.
 
-Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded colors, font families, or pixel font sizes. Run `UI_GALLERY=all cargo run dev` (after wiring `examples/ui_gallery`) to preview every widget.
+Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded colors, font families, or pixel font sizes. Run `UI_GALLERY=all cargo run -p yard dev` (after wiring `examples/ui_gallery`) to preview every widget.
 
 ## Layout and text
 

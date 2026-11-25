@@ -26,6 +26,7 @@
 - [[Bundle for Linux|Bundle-for-Linux]]
 - [[Bundle for Windows|Bundle-for-Windows]]
 - [[Updates]]
+- [[Update from YARD|Update-from-YARD]]
 
 **Reference**
 - [[Extension API|Extension-API]]

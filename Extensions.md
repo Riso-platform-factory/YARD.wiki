@@ -4,7 +4,7 @@ Extensions are Rust crates compiled into the application that contribute views, 
 
 ## How extensions load
 
-The composition root (`app/yard/src/main.rs`) passes a slice of `(name, init)` pairs to `startup::run`. Each extension exposes `pub fn init(cx: &mut gpui::App, ext: &yard_shell::Extension)` and runs during startup before any window opens. There is no runtime plugin loading.
+Each application's composition root (`app/<name>/src/main.rs`, made by `cargo xtask new-app`) passes a slice of `(name, init)` pairs to `yard_app::run`. Your own extensions live in `app/<name>/extensions/`; YARD's bundled ones in `extensions/`. Each extension exposes `pub fn init(cx: &mut gpui::App, ext: &yard_shell::Extension)` and runs during startup before any window opens. There is no runtime plugin loading.
 
 ```text
 main.rs ─► yard_log::start ─► Paths::from_env ─► app-init (settings, theme, keys)

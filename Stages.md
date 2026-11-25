@@ -10,7 +10,7 @@ YARD separates code into **dev** (in progress) and **production** (reviewed and 
 - Every staged crate (all workspace crates except `examples/*`) defines `default = ["dev"]` and depends on workspace crates with `default-features = false`, forwarding `<dep>/dev` in `dev`.
 
 ```text
-Write in src/dev/ ─► List in UNDER_REVIEW (review.rs) ─► Verify with `cargo run dev`
+Write in src/dev/ ─► List in UNDER_REVIEW (review.rs) ─► Verify with `cargo run -p yard dev`
         │                                                         │
         └────────── revise ◄── rejected ─── Review ─── approved ──┘
                                                           │
@@ -29,4 +29,6 @@ Write in src/dev/ ─► List in UNDER_REVIEW (review.rs) ─► Verify with `ca
    YARD_PROMOTE=<crate>/<part> cargo test -p yard --test stages what_is_outside_dev_is_in_production
    ```
 
-`cargo check -p yard --no-default-features` and `cargo xtask bundle macos` build production code only. See [[Test]] and [[Troubleshooting]].
+Stages apply to YARD's own crates. Your application under `app/<name>/` has no `dev` feature, uses YARD's production code only, and is skipped by the stage checks (the GPL check still covers it).
+
+`cargo check -p yard --no-default-features` and `cargo xtask bundle` build production code only. See [[Test]] and [[Troubleshooting]].

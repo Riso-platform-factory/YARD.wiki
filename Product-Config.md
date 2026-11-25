@@ -1,6 +1,6 @@
 # Product Config
 
-`app/yard/product.toml` defines your application's compile-time identity, URL scheme, icon, and update feed address.
+`app/<name>/product.toml` (written by `cargo xtask new-app`) defines your application's compile-time identity, URL scheme, icon, and update feed address. The sample's is `app/yard/product.toml`.
 
 ## Config keys
 

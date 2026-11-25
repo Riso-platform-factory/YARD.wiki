@@ -16,7 +16,7 @@ Linux: YARD builds, passes its tests, and runs on Ubuntu 22.04 (X11 and Wayland)
 
 ## Can extensions load dynamically at runtime?
 
-No. Extensions are Rust crates compiled into the application and listed in `app/yard/src/main.rs`. Toggling compiled-in extensions via settings is planned (`extension-toggle`); WebAssembly or dynamic plugin loading is not planned.
+No. Extensions are Rust crates compiled into the application and listed in your application's `app/<name>/src/main.rs` (the sample's are in `app/yard/src/startup.rs`). Toggling compiled-in extensions via settings is planned (`extension-toggle`); WebAssembly or dynamic plugin loading is not planned.
 
 ## Can I depend on Zed's `editor`, terminal, or git crates?
 
@@ -32,7 +32,7 @@ Only for local use or testers willing to bypass Gatekeeper. `cargo xtask bundle 
 
 ## Is YARD a library on crates.io or a template?
 
-YARD is a template repository (`publish = false` across all crates). You clone it with **Use this template** and own the workspace. There is no automated upgrade tool yet (`upstream-updates` in [[Roadmap]]).
+YARD is a template repository (`publish = false` across all crates). You clone it with **Use this template** (or clone or fork it), make your application with `cargo xtask new-app`, and own the workspace. `cargo xtask update` brings later YARD fixes into a review branch by ownership: see [[Update from YARD|Update-from-YARD]].
 
 ## Why does `production.json` fingerprint files?
 

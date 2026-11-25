@@ -8,7 +8,7 @@ This page lists the tools required to build, run, test, and bundle a YARD applic
 |---|---|---|
 | macOS | macOS 12.0 or newer | Host and target; bundling is macOS-only today |
 | Linux | Ubuntu 22.04 or newer, x86_64 (X11 or Wayland) | Builds, runs, and bundles (`.tar.gz`) |
-| Windows | Windows 10 or newer, x86_64, with Visual Studio Build Tools ("Desktop development with C++": MSVC and the Windows SDK) | Builds and runs; packaging is in progress |
+| Windows | Windows 10 or newer, x86_64, with Visual Studio Build Tools ("Desktop development with C++": MSVC and the Windows SDK) | Builds, runs, and bundles (Inno Setup installer and `.zip`) |
 | Rust toolchain | Rust 1.85 or newer (`stable`) | Workspace uses Rust `edition = "2024"` |
 | Xcode | Full Xcode app with Metal toolchain | GPUI compiles Metal shaders during build |
 | Git | Any recent version | Fetches GPUI and Zed crates from git and manages your repository |

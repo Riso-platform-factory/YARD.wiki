@@ -8,31 +8,33 @@ A built workspace from [[Create an app|Create-an-App]].
 
 ## Steps
 
-1. Run the production composition root with an isolated home directory:
+1. Run your application with an isolated home directory:
 
    ```sh
-   YARD_HOME=$(mktemp -d) cargo run
+   MY_APP_HOME=$(mktemp -d) cargo run
    ```
 
-   Expect an empty window with your product title bar and `info`-level lifecycle trace lines on stderr. Using `YARD_HOME=$(mktemp -d)` keeps `~/.config/yard` and `~/Library/Application Support/yard` clean.
+   `cargo run` runs the workspace's default member: your application in `app/<name>/` after `cargo xtask new-app`, or the sample in a plain YARD checkout. Its variables use the prefix derived from its `name` (`My App` → `MY_APP_HOME`, `MY_APP_LIFECYCLE`); the sample's are `YARD_HOME` and `YARD_LIFECYCLE`. Expect an empty window with your product title bar and `info`-level lifecycle trace lines on stderr. A temporary home keeps your real config and data folders clean.
 
-2. Run the dev build when exercising a part in `src/dev/`:
+   Run the sample with `cargo run -p yard`.
+
+2. Run YARD's review mode when exercising a part in `src/dev/` (the sample's dev build; your application has no `dev` feature or review mode):
 
    ```sh
-   YARD_HOME=$(mktemp -d) cargo run dev
+   YARD_HOME=$(mktemp -d) cargo run -p yard dev
    ```
 
-   `cargo run dev` runs everything in `main.rs` plus the extensions wired into `app/yard/src/dev/review.rs`, automatically setting `<NAME>_LIFECYCLE` to `info,<crate>=debug` for crates listed in `UNDER_REVIEW` unless you override it.
+   `cargo run -p yard dev` runs the sample's extensions plus those wired into `app/yard/src/dev/review.rs`, automatically setting `<NAME>_LIFECYCLE` to `info,<crate>=debug` for crates listed in `UNDER_REVIEW` unless you override it.
 
 3. Filter the lifecycle trace or diagnostic log for specific crates:
 
    ```sh
-   YARD_HOME=$(mktemp -d) YARD_LIFECYCLE=info,yard_shell=debug cargo run
-   YARD_HOME=$(mktemp -d) YARD_LIFECYCLE=trace cargo run
-   YARD_HOME=$(mktemp -d) YARD_LOG=yard_update=debug cargo run
+   MY_APP_HOME=$(mktemp -d) MY_APP_LIFECYCLE=info,yard_shell=debug cargo run
+   MY_APP_HOME=$(mktemp -d) MY_APP_LIFECYCLE=trace cargo run
+   MY_APP_HOME=$(mktemp -d) MY_APP_LOG=yard_update=debug cargo run
    ```
 
-   Expect `stderr` and `$YARD_HOME/logs/lifecycle.jsonl` to record matching spans and events, and `$YARD_HOME/logs/<name>.log` to hold persistent diagnostic lines.
+   Expect `stderr` and `$MY_APP_HOME/logs/lifecycle.jsonl` to record matching spans and events, and `$MY_APP_HOME/logs/<name>.log` to hold persistent diagnostic lines.
 
 4. Inspect the live layout tree or UI components by temporarily wiring an example from `examples/` into `app/yard/Cargo.toml` and `app/yard/src/dev/review.rs`:
 
@@ -53,10 +55,10 @@ A built workspace from [[Create an app|Create-an-App]].
    Run with the example's trigger environment variable:
 
    ```sh
-   YARD_HOME=$(mktemp -d) UI_GALLERY=all cargo run dev
+   YARD_HOME=$(mktemp -d) UI_GALLERY=all cargo run -p yard dev
    ```
 
-   Expect the gallery tabs to fill the window. Remove the temporary dependency and entry from `review.rs` when finished so plain `cargo run dev` stays clean.
+   Expect the gallery tabs to fill the window. Remove the temporary dependency and entry from `review.rs` when finished so plain `cargo run -p yard dev` stays clean.
 
 ## Available examples
 

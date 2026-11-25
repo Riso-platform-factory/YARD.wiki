@@ -4,7 +4,7 @@ This guide shows how an extension registers a URL handler for `<url_scheme>://<e
 
 ## Prerequisites
 
-- `url_scheme` set in `app/yard/product.toml` (for example `url_scheme = "myapp"`).
+- `url_scheme` set in your application's `app/<name>/product.toml` (for example `url_scheme = "myapp"`; `cargo xtask new-app --scheme` sets it).
 - macOS: URLs come through GPUI's `on_open_urls` and LaunchServices, from a `.app` bundle.
 - Linux and Windows: URLs come as command-line arguments. The app runs as one instance, so a second start hands its URLs to the running one and exits.
 
@@ -56,7 +56,7 @@ This guide shows how an extension registers a URL handler for `<url_scheme>://<e
    url_scheme = "yard-check"
    icon = "icon.png"
    EOF
-   cargo xtask bundle macos --dev --env YARD_CHECK_HOME=/tmp/yard-urls --env YARD_CHECK_LIFECYCLE=info,yard_shell=debug --config /tmp/yard-check.toml
+   cargo xtask bundle macos --package yard --dev --env YARD_CHECK_HOME=/tmp/yard-urls --env YARD_CHECK_LIFECYCLE=info,yard_shell=debug --config /tmp/yard-check.toml
    open dist/yard-check.app
    open "yard-check://hello/open?token=secret"
    ```

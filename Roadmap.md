@@ -1,51 +1,51 @@
 # Roadmap
 
-This page summarizes what YARD ships today and what is planned next. Detailed contracts and per-engine tables live in the repository under `docs/roadmap.md`, `docs/<engine>/roadmap.md`, `docs/platform/roadmap.md`, and `docs/platform/release-system.md`.
+This page summarizes what YARD ships today and what is planned next. The detailed roadmaps and feature contracts live in the repository's book: `docs/src/development/roadmap.md`, `docs/src/development/platform-roadmap.md`, and one contract per feature in `docs/src/development/`.
 
 ## Built engines
 
 | Engine | Crates | Status |
 |---|---|---|
-| Product identity | `yard_product`, `app/yard/build.rs` | Built (`yard_build_config` in `dev`) |
+| Product build config | `yard_build_config`, `yard_product` | Built |
 | Logging | `yard_log` | Built |
 | Paths and atomic writes | `yard_paths` | Built |
-| Startup | `app/yard` | Built |
+| Startup | `yard_app` | Built; each application keeps only its composition (application value, extensions, menus) |
 | Layout | `yard_layout`, `yard_shell` | Built |
 | Settings | `yard_settings` | Built |
 | Theme and UI kit | `yard_ui` | Built (additional widgets added by need) |
 | Keymap and palette | `yard_keymap`, `yard_shell`, `command_palette` | Built |
 | Window frame and sessions | `yard_shell`, `yard_ui` | Built |
 | State and extension store | `yard_state`, `yard_shell` | Built |
-| Packaging and updates | `cargo xtask bundle macos`, `yard_update` | Built for macOS: ad hoc or Developer ID signing, notarization, disk image (xtask in `dev/`) |
+| Packaging, scaffolding, and updates | `tooling/xtask`, `yard_update`, `yard_shell` | `yard_update` and URLs built; `cargo xtask new-app`, `bundle` (macOS, Linux, Windows, signing), and `update` are dev tooling in `xtask`'s `dev/` |
 
-## Planned platform features (`docs/platform/roadmap.md`)
+## Platform features (`docs/src/development/platform-roadmap.md`)
 
-The first seven items form the planned cross-platform release system (`docs/platform/release-system.md`):
+Status is done, planned, or deferred (its turn is skipped until taken up again). The release slices after `packaging` are deferred while the release direction is redone.
 
-| Slug | Summary |
-|---|---|
-| `packaging` | Done. `yard_build_config` reads `product.toml`. `cargo xtask bundle macos`, `linux`, and `windows` make the `.app` (with Developer ID signing, notarization, and the disk image), the `.tar.gz`, and the Inno Setup installer and `.zip` (with Authenticode signing). The app runs on Linux and Windows with drawn window controls, as one instance, with URLs. `tooling/runner-checks/` checks all three on GitHub's runners |
-| `ci` | Generated `.github/workflows/ci.yml` via `cargo xtask workflows` across macOS, Linux, and Windows runners |
-| `release-local` | `[release]` section in `product.toml` and local `cargo xtask release plan` / `build` (`--dry-run`, `manifest.json`) |
-| `release-workflow` | Generated tag-driven `.github/workflows/release.yml` building per OS and creating draft GitHub releases |
-| `release-updates` | `yard_feed`, Ed25519-signed `latest.json`, GitHub Pages feed updates, pruning, and Linux/Windows self-updates |
-| `channels` | Preview app identity and feeds derived from pre-release semver versions |
-| `release-hosts` | S3/R2, SSH (`rsync`), and custom command release publishers |
-| `new-app` | `script/new-app <name> <identifier>` to rename template artifacts in one command |
-| `upstream-updates` | Scripted/documented workflow to pull later YARD fixes into template forks |
-| `file-dialogs` | Open and save file dialogs via `Extension` |
-| `os-notifications` | Native OS notification center alerts via `Extension` |
-| `crash-reports` | Native crash dumps and opt-in crash reporting |
-| `api-docs` | Published `cargo doc` pages for engine APIs |
-| `extension-toggle` | Settings toggle to disable compiled-in extensions without rebuilding |
-| `secrets` | OS keychain credential storage via `Extension` |
-| `telemetry-consent` | Opt-in telemetry consent setting and prompt |
-| `tray` | System tray / menu-bar icon with action menus |
-| `autostart` | Launch-at-login support via `Extension` |
-| `accessibility` | AccessKit roles and labels on `yard_ui` widgets |
-| `settings-ui` | Graphical settings editor and JSON schema for sections |
-| `i18n` | String catalog for UI kit and menus |
-| `universal-binary` | `arm64` + `x86_64` macOS universal bundle via `lipo` |
-| `mac-app-store` | Sandboxed `.pkg` build with entitlements (without self-updater) |
+| # | Slug | Summary | Status |
+|---|---|---|---|
+| 1 | `packaging` | `cargo xtask bundle macos`, `linux`, and `windows` make the `.app` (Developer ID signing, notarization, disk image), the `.tar.gz`, and the Inno Setup installer and `.zip` (Authenticode signing); the app runs on all three with drawn window controls, one instance, and URLs | Done |
+| 2 | `ci` | Generated `ci.yml` via `cargo xtask workflows` across macOS, Linux, and Windows runners | Deferred |
+| 3 | `release-local` | `[release]` targets and local `cargo xtask release plan` / `build` (`--dry-run`, `manifest.json`) | Deferred |
+| 4 | `release-workflow` | Generated `release.yml` building per OS and creating draft GitHub releases | Deferred |
+| 5 | `release-updates` | Signed `latest.json`, pruning, and self-updates on the three systems | Deferred |
+| 6 | `channels` | Preview identity and feeds derived from pre-release versions | Deferred |
+| 7 | `release-hosts` | S3, SSH, and custom command publishers | Deferred |
+| 8 | `new-app` | `cargo xtask new-app` makes your application in `app/<name>/` beside the sample ([[Create an app|Create-an-App]]) | Done |
+| 9 | `upstream-updates` | `cargo xtask update` brings a later YARD into a review branch, by ownership, also for repositories made from the template ([[Update from YARD|Update-from-YARD]]) | Done |
+| 10 | `file-dialogs` | Open and save file dialogs via `Extension` | Planned, next |
+| 11 | `os-notifications` | Native notification center alerts via `Extension` | Planned |
+| 12 | `crash-reports` | Native crash dumps and opt-in crash reporting | Planned |
+| 13 | `api-docs` | Published `cargo doc` pages for engine APIs | Planned; waits for `ci` |
+| 14 | `extension-toggle` | Settings toggle to disable compiled-in extensions without rebuilding | Planned |
+| 15 | `secrets` | OS keychain credential storage via `Extension` | Planned |
+| 16 | `telemetry-consent` | Opt-in telemetry consent setting and prompt | Planned |
+| 17 | `tray` | Menu-bar item with action menus | Planned |
+| 18 | `autostart` | Launch at login via `Extension` | Planned |
+| 19 | `accessibility` | AccessKit roles and labels on `yard_ui` widgets | Planned |
+| 20 | `settings-ui` | Graphical settings editor and JSON schema for sections | Planned |
+| 21 | `i18n` | String catalog for the UI kit and menus | Planned |
+| 22 | `universal-binary` | `arm64` + `x86_64` macOS universal bundle via `lipo` | Planned |
+| 23 | `mac-app-store` | Sandboxed `.pkg` build with entitlements (without self-updater) | Planned |
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.

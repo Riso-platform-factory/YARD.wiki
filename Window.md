@@ -31,6 +31,6 @@ Every window initializes four shell nodes that extensions cannot replace:
 
 ## Menus and sessions
 
-`app/yard/src/menus.rs` defines the menu bar (`<product.name>`, `File`, `View`) using GPUI actions, displaying active keybindings from `keymap.json`. Pressing `cmd-shift-n` (`yard::NewWindow`) opens a new window with the default layout; closing the last window or triggering `yard::Quit` (`cmd-q`) exits.
+Each application's `src/menus.rs` (`app/<name>/src/menus.rs`, or `app/yard/src/menus.rs` for the sample) defines the menu bar (`<product.name>`, `File`, `View`) using GPUI actions, displaying active keybindings from `keymap.json`. Pressing `cmd-shift-n` (`yard::NewWindow`) opens a new window with the default layout; closing the last window or triggering `yard::Quit` (`cmd-q`) exits.
 
 The main window saves its bounds and display to `data/window.json`, and all open windows save their bounds, named layout, and user layers to `data/session.json` for restoration on launch. See [[Extension API|Extension-API]].

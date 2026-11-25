@@ -1,6 +1,6 @@
 # Create an App
 
-This guide walks you through creating a repository from the YARD template, setting your app's identity, and running it for the first time.
+This guide walks you through creating a repository from the YARD template, making your own application with `cargo xtask new-app`, and running it for the first time.
 
 ## Prerequisites
 
@@ -15,34 +15,56 @@ Complete the setup in [[Prerequisites]].
    cd <your-app>
    ```
 
-2. Edit `app/yard/product.toml` to give the app your name, version, reverse-domain identifier, and URL scheme:
+   Cloning or forking YARD instead works too; [[Update from YARD|Update-from-YARD]] handles both.
 
-   ```toml
-   name = "myapp"
-   version = "0.1.0"
-   identifier = "com.example.myapp"
-   url_scheme = "myapp"
-   icon = "icon.png"
-   ```
-
-   See [[Product config|Product-Config]] for key validation rules and every name derived from `name`.
-
-3. Replace `app/yard/icon.png` (currently a placeholder square) with your own square PNG of at least 512 × 512 pixels (1024 × 1024 recommended).
-
-   ![The placeholder icon in app/yard/icon.png](images/icon.png)
-
-4. Run the production app with a throwaway home directory so your personal config and logs stay untouched:
+2. Make your application. It goes in `app/<name>/`, beside the sample in `app/yard/`, which stays YARD's own:
 
    ```sh
-   MYAPP_HOME=$(mktemp -d) cargo run
+   cargo xtask new-app --name "My App" --identifier com.example.myapp --icon path/to/icon.png
    ```
 
-   The first build fetches GPUI and Zed crates from git. Once compiled, a window opens with a custom title bar showing `myapp`, an empty body, and a lifecycle trace in the terminal.
+   | Flag | Required | Default |
+   |---|---|---|
+   | `--name` | yes | Display name; its Linux name (`My App` → `my-app`) names the folder, the package, and the binary |
+   | `--identifier` | yes | Reverse-domain identifier |
+   | `--scheme` | no | Linux name without `-` (`myapp`) |
+   | `--version` | no | `0.1.0` |
+   | `--icon` | no | A neutral grey placeholder; give a square PNG of at least 512 × 512 (1024 × 1024 recommended) |
+
+   `new-app` checks every value against the build config and the packaging rules of macOS, Linux, and Windows before writing anything. It refuses a name, identifier, or scheme that matches the sample's. It creates:
+
+   ```text
+   app/my-app/
+     Cargo.toml     package and binary my-app, depending on YARD's crates
+     build.rs       yard_build_config::build_script::run()
+     product.toml   name, version, identifier, url_scheme, icon
+     icon.png
+     src/main.rs    yard_app::run(...) with your extension list (command_palette to start)
+     src/menus.rs   the menu bar under your product's name
+     README.md
+     extensions/    your application's own extensions
+   ```
+
+   It sets `default-members = ["app/my-app"]` in the root `Cargo.toml` and adds your package to `Cargo.lock`. See [[Product config|Product-Config]] for every name derived from `name`.
+
+3. Commit the application, `Cargo.toml`, and `Cargo.lock` together:
+
+   ```sh
+   git add -A && git commit -m "Create My App"
+   ```
+
+4. Run it with a throwaway home directory so your personal config and logs stay untouched:
+
+   ```sh
+   MY_APP_HOME=$(mktemp -d) cargo run
+   ```
+
+   `cargo run` runs your application, because it is now the default member. The first build fetches GPUI and Zed crates from git. A window opens with a custom title bar showing `My App`, an empty body, and a lifecycle trace in the terminal. `cargo run -p yard` still runs the sample.
 
 5. Try the built-in shell actions in the running window:
    - Press `cmd-shift-p` to open the command palette (`command_palette::Toggle`).
    - Press `cmd-shift-n` (`File > New Window`) to open a second window.
-   - Press `cmd-q` to quit, then re-run with the same `MYAPP_HOME` path to confirm windows restore.
+   - Press `cmd-q` to quit, then re-run with the same `MY_APP_HOME` path to confirm windows restore.
 
    ![The command palette listing shell actions](images/palette.png)
 
@@ -61,3 +83,5 @@ Complete the setup in [[Prerequisites]].
 
 - Inspect the workspace layout in [[Project structure|Project-Structure]].
 - Build a feature in [[Write an extension|Write-an-Extension]].
+- Package it with `cargo xtask bundle` ([[Bundle for macOS|Bundle-for-macOS]], [[Linux|Bundle-for-Linux]], [[Windows|Bundle-for-Windows]]).
+- Take later YARD fixes with [[Update from YARD|Update-from-YARD]].

@@ -11,11 +11,13 @@ This guide shows how to package a YARD application into a macOS `.app`, a releas
 
 ## Steps
 
-1. Build a production `.app` from `app/yard/product.toml` into `dist/`:
+1. Build a production `.app` of the workspace's default member (your application after `cargo xtask new-app`, from `app/<name>/product.toml`) into `dist/`:
 
    ```sh
    cargo xtask bundle macos
    ```
+
+   Pass `--package <name>` to bundle another application, for example `--package yard` for the sample.
 
    It prints one line per step (`stages`, `build`, `icon`, `bundle`, `sign`), then the path of `dist/<name>.app`. Without signing settings the app is signed ad hoc, with the entitlements of the config if it names some.
 
@@ -63,7 +65,7 @@ This guide shows how to package a YARD application into a macOS `.app`, a releas
    open --env YARD_HOME=$(mktemp -d) "dist/<name>.app"
    ```
 
-   For a dev-only test bundle (URL schemes or updates before promotion), pass `--dev --env KEY=VALUE` with a config whose `name`, `identifier`, and `url_scheme` differ from `app/yard/product.toml`.
+   For a dev-only test bundle (URL schemes or updates before promotion), pass `--dev --env KEY=VALUE` with `--package yard` and a config whose `name`, `identifier`, and `url_scheme` differ from `app/yard/product.toml`.
 
 ## What xtask guarantees
 

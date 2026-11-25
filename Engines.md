@@ -6,7 +6,8 @@ YARD provides platform capabilities as independent engine crates under `crates/`
 Identity & Files:   yard_product, yard_build_config, yard_log, yard_paths
 Look & Config:      yard_settings, yard_ui (theme + UI kit, GPL boundary)
 Window & State:     yard_layout, yard_keymap, yard_state, yard_shell
-Distribution:       yard_update, tooling/xtask (`cargo xtask bundle macos`)
+Startup:            yard_app (`yard_app::run`)
+Distribution:       yard_update, tooling/xtask (`cargo xtask new-app`, `bundle`, `update`)
 ```
 
 ## Platform engines
@@ -24,6 +25,7 @@ Distribution:       yard_update, tooling/xtask (`cargo xtask bundle macos`)
 | Window | `yard_shell`, `yard_ui` | Title bar, status bar, modals, toasts, OS prompts, multi-window sessions | [[Window]] |
 | State | `yard_state`, `yard_shell` | Node state (`state.json`), view state, extension store | [[State]] |
 | Update | `yard_update` | `latest.json` check, `.zip` verify, atomic macOS bundle swap | [[Updates]] |
+| Startup | `yard_app` | The startup every application runs: logs, single instance, engines, extensions, session restore, updates | [[Create an app|Create-an-App]] |
 
 ## Product independence and Zed reuse
 

@@ -1,6 +1,8 @@
 # Write an Extension
 
-This guide shows how to create a new extension crate under `extensions/`, register components, actions, settings, state, and title/status bar items, and wire it into `app/yard`.
+This guide shows how to create a new extension crate under `extensions/`, register components, actions, settings, state, and title/status bar items, and wire it into `app/yard` through YARD's dev and production stages.
+
+> **Your own application's extensions** use the same API with no stages. Put the crate in `app/<name>/extensions/hello/`, add that path (or `"app/<name>/extensions/*"`) to `workspace.members` in the root `Cargo.toml`, depend on it from `app/<name>/Cargo.toml`, and list `("hello", hello::init)` in `EXTENSIONS` in `app/<name>/src/main.rs`. [[Update from YARD|Update-from-YARD]] keeps those files and members as yours.
 
 ## Prerequisites
 
@@ -171,27 +173,22 @@ This guide shows how to create a new extension crate under `extensions/`, regist
    ```rust
    // app/yard/src/dev/review.rs
    pub(crate) const UNDER_REVIEW: &[&str] = &["hello/card"];
-   // In run():
-   crate::startup::run(
-       product,
-       &[
-           ("review", announce),
-           ("command_palette", command_palette::init),
-           ("hello", hello::dev::init),
-       ],
-       crate::menus::menus,
-   );
+   // In run(), after the sample's own extensions:
+   let mut extensions: Vec<(&'static str, yard_app::Init)> = vec![("review", announce)];
+   extensions.extend_from_slice(crate::startup::EXTENSIONS);
+   extensions.push(("hello", hello::dev::init));
+   yard_app::run(app, &extensions, crate::menus::menus);
    ```
 
 4. Run the dev build with a throwaway home:
 
    ```sh
-   YARD_HOME=$(mktemp -d) cargo run dev
+   YARD_HOME=$(mktemp -d) cargo run -p yard dev
    ```
 
    You should see two counter cards side by side, a toggle icon in the status bar, and `hello-init` debug lines in the terminal. Clicking a card and pressing `ctrl-alt-i` increments only that card, and `cmd-shift-p` lists `hello: greet`.
 
-5. To promote `hello/card` to production: move `src/dev/card.rs` to `src/card.rs`, export it from `src/hello.rs`, move `("hello", hello::init)` into `app/yard/src/main.rs`, clear `UNDER_REVIEW`, and stamp with `YARD_PROMOTE=hello/card cargo test -p yard --test stages what_is_outside_dev_is_in_production`.
+5. To promote `hello/card` to production: move `src/dev/card.rs` to `src/card.rs`, export it from `src/hello.rs`, move `("hello", hello::init)` into `EXTENSIONS` in `app/yard/src/startup.rs`, clear `UNDER_REVIEW`, and stamp with `YARD_PROMOTE=hello/card cargo test -p yard --test stages what_is_outside_dev_is_in_production`.
 
 ## Reference
 

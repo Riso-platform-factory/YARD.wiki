@@ -12,11 +12,13 @@ This guide shows how to package a YARD application for Windows with `cargo xtask
 
 ## Steps
 
-1. Build the installer and the zip from a config:
+1. Build the installer and the zip of the workspace's default member (your application after `cargo xtask new-app`):
 
    ```powershell
-   cargo xtask bundle windows --config app/yard/product.toml --out dist
+   cargo xtask bundle windows --out dist
    ```
+
+   Pass `--package <name>` to choose another application (`--package yard` for the sample), and `--config <file>` to use another `product.toml`.
 
    It runs the stages check, builds the release binary, makes the icon, writes the Inno Setup script and compiles it, then makes the zip. For each output it prints `sha256 <hex>` and then the path.
 
