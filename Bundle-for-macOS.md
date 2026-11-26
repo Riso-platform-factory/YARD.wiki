@@ -65,7 +65,7 @@ This guide shows how to package a YARD application into a macOS `.app`, a releas
    open --env YARD_HOME=$(mktemp -d) "dist/<name>.app"
    ```
 
-   For a dev-only test bundle (URL schemes or updates before promotion), pass `--dev --env KEY=VALUE` with `--package yard` and a config whose `name`, `identifier`, and `url_scheme` differ from `app/yard/product.toml`.
+   For a dev-only test bundle (URL schemes or updates before promotion), pass `--dev --env KEY=VALUE` with `--package yard` and a config whose `name`, `identifier`, and `url_scheme` differ from `app/yard/product.toml`. In such a bundle `<name>-bin` is the process that runs, so it is signed under the config's `identifier`; macOS notifications need that. Keep the bundle out of `/tmp`: macOS refuses notifications to an app there.
 
 ## What xtask guarantees
 

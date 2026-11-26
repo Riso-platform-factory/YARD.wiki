@@ -49,6 +49,9 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `prompt(Prompt, window, cx, on_answer)` | Shows a native OS prompt and passes `Option<usize>` to `on_answer` |
 | File dialogs | `choose_paths(gpui::PathPromptOptions, cx, on_paths)` | Shows the system's open dialog and passes `Option<Vec<PathBuf>>` to `on_paths` |
 | | `choose_new_path(&directory, suggested_name, cx, on_path)` | Shows the system's save dialog in `directory` and passes `Option<PathBuf>` to `on_path`; nothing is written |
+| Notifications | `show_notification(gpui::SystemNotification, cx)` | Posts to the system's notification centre, or replaces this extension's notification with the same tag |
+| | `dismiss_notification(tag, cx)` | Takes back this extension's notification with that tag |
+| | `on_notification_response(cx, \|gpui::SystemNotificationResponse, &mut App\| ...)` | Registers the single handler for clicks on this extension's notifications (body: `action_id` is `None`; a button: its id) |
 | Settings, store, URLs | `register_settings::<T: yard_settings::Settings>(cx)` | Registers a settings section whose `KEY` equals the extension name |
 | | `stored(cx, key) -> Option<serde_json::Value>` | Reads a value from `store/<extension>.json` |
 | | `store(cx, key, value)` | Saves a value to `store/<extension>.json` |

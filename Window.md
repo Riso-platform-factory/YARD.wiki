@@ -19,12 +19,13 @@ Every window initializes four shell nodes that extensions cannot replace:
 
 **Closing a window.** A close request from the system (the red button on macOS, the close button on Windows, the window manager on Linux) logs `window-close-request{window}`, and YARD removes the window itself, after the current frame. The last window closing quits the app, and the session keeps it for the next launch.
 
-## Modals, toasts, and OS prompts
+## Modals, toasts, OS prompts, and notifications
 
 - **Modals:** `ext.toggle_modal::<V>` opens one `yard_ui::ModalView` at a time in the modal layer, moves focus into it, restores focus on close, and dismisses on `escape` (`yard::Dismiss`), outside click, or `DismissEvent`.
 - **Toasts:** `ext.show_toast` shows one `yard_ui::Toast` (`Info`, `Warning`, or `Error`, with an optional single action button) for 10 seconds, pausing on hover without stealing focus.
 - **OS prompts:** `ext.prompt` displays a native GPUI alert (`PromptLevel`, message, detail, buttons) and returns `Option<usize>` asynchronously.
 - **File dialogs:** `ext.choose_paths` shows the system's open dialog for files, folders, or both (GPUI's `PathPromptOptions`; Linux and Windows cannot mix the two and show a folder chooser), and `ext.choose_new_path` shows the save dialog in a directory with a suggested name. The callback runs once, later, with the paths or `None` (cancelled, dismissed, nothing asked for, or the system could not show the dialog). Each runs in a `file-dialog{extension, kind}` trace group; a chosen path never reaches the diagnostic log. File type filters and a starting folder for the open dialog wait for GPUI.
+- **Notifications:** `ext.show_notification` posts a `gpui::SystemNotification` (tag, title, body, optional buttons) to the system's notification centre: `UNUserNotificationCenter` on macOS, the session's notification service on Linux, toasts on Windows. Tags are the extension's own (posted as `<extension>/<tag>`), so the same tag replaces only that extension's notification (not on Linux), and `ext.dismiss_notification` takes it back (not on Linux). `ext.on_notification_response` receives the user's click on the body or a button, only for that extension's notifications. Posting is the extension's decision: to notify only when the user is elsewhere, check `window.is_window_active()` on its windows first. On macOS notifications need an app bundle (under `cargo run` GPUI turns them off and logs it), the first one asks permission, and a bundle under `/tmp` is refused. Trace groups: `notification`, `notification-response`, `notification-handler-register`.
 
 ![Status bar items and an information toast](images/toast.png)
 
