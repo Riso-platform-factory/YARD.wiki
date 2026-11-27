@@ -1,6 +1,6 @@
 # Settings
 
-This reference lists the built-in `theme` settings section, JSON file location, and `yard_settings` API.
+This reference lists the built-in `theme` and `extensions` settings sections, JSON file location, and `yard_settings` API.
 
 ## File location
 
@@ -20,6 +20,26 @@ This reference lists the built-in `theme` settings section, JSON file location, 
 Invalid field types cause that section to fall back to defaults (or its last valid state while running) with a `WARN`. Extra Zed theme files in `config/themes/*.json` load at startup. `command_palette` defines no settings section.
 
 ![theme_tour showing One Dark palette colors and UI font](images/theme.png)
+
+## Section `extensions` (`yard_app`)
+
+Turns off an extension the application was built with, without a rebuild:
+
+```json
+{ "extensions": { "command_palette": false } }
+```
+
+| Value | Behavior |
+|---|---|
+| `false` | The extension's `init` does not run at the **next start**: none of its views, actions, key bindings, or URL handling exist. The trace logs `turned off` (`INFO`) in its `extension-init` group, and `extensions-load` counts it in `off` |
+| `true`, or no entry | The extension loads |
+| Anything else, or an unknown name | Ignored with a `WARN`; the other entries still apply. A section that is not an object leaves every extension on |
+
+- Changing the section while the application runs changes nothing until the next start; the trace logs `extensions-setting-changed` with `applies at the next start`.
+- The user's layout around a turned-off extension is kept and comes back when it is turned on again (see [[Layout]]). Its settings section, store, and key bindings are left untouched; a URL that names it is refused with `no such extension`.
+- An extension that places nodes in another one's slots, needs its context, or reads its settings section is not protected when that one is off; such an application documents which extensions cannot be turned off alone.
+
+![The toggle tour with toggle_tour turned off: its card is gone, and the host's note is back at its startup place](images/extension-toggle-off.jpg)
 
 ## `yard_settings` API
 

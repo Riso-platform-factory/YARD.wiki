@@ -30,4 +30,4 @@ window (yard.window)
 2. **Named layouts:** Optional overlays registered with `ext.named_layout` (`<extension>.<name>`) and switched with `ext.show_layout` (`yard.default` is the base).
 3. **User layer:** Runtime changes (`add`, `remove`, `move_to`, `set_hidden`, `set_props`, tab drags, split resizes) validated against tree rules (no cycles, required nodes stay shown) and saved atomically to `data/layout.json` (or `data/layouts/<name>.json`).
 
-At startup, the user layer replays over the default layout; operations targeting missing nodes skip with `INFO`. View selection and zoom live in [[State]]; tree methods are in [[Extension API|Extension-API]].
+At startup, the user layer replays over the default layout; operations targeting missing nodes skip with `INFO` and drop out on the next save. While an extension is turned off in [[Settings]] (`extensions`), skipped operations are kept in their place instead and written back, so turning it on again restores the layout; the restore line counts them as `kept`. View selection and zoom live in [[State]]; tree methods are in [[Extension API|Extension-API]].

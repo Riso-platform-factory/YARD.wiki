@@ -18,7 +18,7 @@ The name assigned in `main.rs` (for example `"command_palette"`) acts as the ext
 
 | Contribution | Rule |
 |---|---|
-| Extension name | Lowercase ASCII slug (`yard` is reserved for the shell); duplicates are refused |
+| Extension name | Lowercase ASCII slug (`yard` is reserved for the shell, `extensions` for the settings section that turns extensions off); duplicates are refused |
 | Component IDs | `<extension>.<component>`; extensions only register their own, and may place shell containers (`yard.*`) |
 | Window-wide actions | `ext.on_action` only accepts actions in `<extension>::*` |
 | Settings & store | `Settings::KEY` must equal `<extension>`; `ext.store` writes only to `store/<extension>.json` |

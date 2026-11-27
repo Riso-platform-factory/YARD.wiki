@@ -8,7 +8,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 
 | Group | Method | Purpose |
 |---|---|---|
-| Lifecycle | `Extension::new(cx, name) -> Option<Extension>` | Creates a handle (startup only); rejects `yard`, invalid slugs, or duplicates |
+| Lifecycle | `Extension::new(cx, name) -> Option<Extension>` | Creates a handle (startup only); rejects `yard`, `extensions`, invalid slugs, or duplicates |
 | Components | `register(cx, component, slots, create)` | Registers a component with slot names and a view factory |
 | | `register_with_props::<P, V>(cx, component, slots, create)` | Registers a component whose view receives typed `P: Default + DeserializeOwned + Serialize` |
 | | `register_title::<V: Titled>(cx, component)` | Uses view `title` and `icon` on `yard.tabs` tabs |
