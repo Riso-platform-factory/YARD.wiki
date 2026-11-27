@@ -37,7 +37,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 11 | `os-notifications` | `ext.show_notification`, `dismiss_notification`, and `on_notification_response` post to the system's notification centre ([[Window]]) | Done |
 | 12 | `crash-reports` | Native crash dumps and opt-in crash reporting | Planned, next; needs `telemetry-consent` |
 | 13 | `api-docs` | Published `cargo doc` pages for engine APIs | Planned; waits for `ci` |
-| 14 | `extension-toggle` | `"extensions": {"<name>": false}` in [[Settings]] turns a compiled-in extension off at the next start, keeping the user's layout around it | In production; Linux and Windows runs pending |
+| 14 | `extension-toggle` | `"extensions": {"<name>": false}` in [[Settings]] turns a compiled-in extension off at the next start, keeping the user's layout around it | In production; passes on the Linux and Windows runners; hand runs on Linux and Windows pending |
 | 15 | `secrets` | OS keychain credential storage via `Extension` | Planned |
 | 16 | `telemetry-consent` | Opt-in telemetry consent setting and prompt | Planned |
 | 17 | `tray` | Menu-bar item with action menus | Planned |
