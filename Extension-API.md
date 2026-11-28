@@ -106,6 +106,23 @@ Screen readers read YARD through GPUI's AccessKit tree, built only while an assi
 - **Focus:** an element that takes focus needs an id and a role (`Group` will do). A modal view puts its focus on the dialog with `Modal::track_focus(&handle)`. A component that handles its own actions takes its node's handle with `yard_shell::focus_handle(cx, node)` when it is created or in its render, and tracks it on an element with an id and a role; `yard_shell::node_focus_handle(cx, node)` reads it without taking it.
 - **Not yet:** the disabled state, plain `Label` text, the palette's highlighted command while typing, and on Linux a text input's text ([YARD#25](https://github.com/Riso-platform-factory/YARD/issues/25)). See the contract, `docs/src/development/accessibility.md`.
 
+## Strings in the user's language
+
+YARD shows its own text in the user's language, from the `language` setting (`"language": {"locale": "vi"}` in `settings.json`), or else the system's language, or else English. Changing the setting applies at once: windows redraw and the menus are rebuilt.
+
+- **Your strings:** put `locales/en.json` and `locales/vi.json` (one JSON object per language) in your crate, and register them in `init`:
+  ```rust
+  ext.register_strings(cx, "en", include_str!("../locales/en.json"))?;
+  ext.register_strings(cx, "vi", include_str!("../locales/vi.json"))?;
+  ```
+  They live under your extension's name, so the key `greeting` is `"<extension>.greeting"`. `app` and `yard_*` are reserved.
+- **Looking up:** call these in `render`, so a language change redraws them. Each returns a `SharedString`, which every `yard_ui` component takes:
+  - `yard_i18n::t(cx, "notes.greeting")`;
+  - `t_with(cx, "notes.welcome", &[("name", name)])` for `{name}`;
+  - `t_count(cx, "notes.items", n)` for a plural: `{"one": "{count} note", "other": "{count} notes"}`, chosen with CLDR rules.
+- **A missing key** shows the English string, then the key itself, and logs a warning.
+- **Not yet:** right-to-left layout, number and date formatting, and translating doc comments in the settings schema.
+
 ## Traits and helper types
 
 | Item | Methods / Fields | Used with |
