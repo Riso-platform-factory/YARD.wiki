@@ -42,7 +42,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 16 | `telemetry-consent` | Opt-in telemetry consent setting and prompt | Planned |
 | 17 | `tray` | `ext.set_tray`, `remove_tray`, `on_tray_activate`: one icon in the menu bar or notification area, with a menu of actions; a menu action reaches the active or most recently active window ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
 | 18 | `autostart` | `ext.launch_at_login`, `set_launch_at_login`: start the application at login, through Login Items on macOS, the `Run` key on Windows, and XDG autostart on Linux ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
-| 19 | `accessibility` | Roles and names for screen readers on the UI kit, the shell, and the command palette, through GPUI's AccessKit; extensions label their own elements with `.role(..)` and `.aria_label(..)` | Approved, in `cargo run dev`; macOS tree checked through the Accessibility API, Linux and Windows runners next |
+| 19 | `accessibility` | Roles and names for screen readers on the UI kit, the shell, and the command palette, through GPUI's AccessKit; extensions label their own elements ([[Extension API|Extension-API]]) | In production; passes on the Windows runner, and on Linux except setting a text input's value ([YARD#25](https://github.com/Riso-platform-factory/YARD/issues/25)) |
 | 20 | `settings-ui` | Graphical settings editor and JSON schema for sections | Planned |
 | 21 | `i18n` | String catalog for the UI kit and menus | Planned |
 | 22 | `universal-binary` | `arm64` + `x86_64` macOS universal bundle via `lipo` | Planned |
@@ -65,6 +65,6 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | Planned |
 | 40 | `bidi-rtl` | Bidirectional text editing and right-to-left layout | Planned |
 
-Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, `tray`, and `autostart` are done; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
+Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, `tray`, `autostart`, and `accessibility` are done; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
