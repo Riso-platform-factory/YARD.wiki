@@ -33,7 +33,14 @@ This guide shows how to package a YARD application into a macOS `.app`, a releas
    cargo xtask bundle macos --config path/to/product.toml --out /tmp/out --zip
    ```
 
-4. Sign with your Developer ID, notarize, and make a disk image. Add to `product.toml`:
+4. Build one app for Apple silicon and Intel (a universal binary): add `universal = true` under `[release.macos]`, or pass `--universal` for one run. Install the second Rust target first: `rustup target add x86_64-apple-darwin` (or `aarch64-apple-darwin` on an Intel Mac). The bundle builds both, joins them with `lipo`, and checks the result with `lipo -archs` before signing.
+
+   ```sh
+   cargo xtask bundle macos --universal
+   lipo -archs dist/<Name>.app/Contents/MacOS/<binary>   # x86_64 arm64
+   ```
+
+5. Sign with your Developer ID, notarize, and make a disk image. Add to `product.toml`:
 
    ```toml
    [release.macos]
