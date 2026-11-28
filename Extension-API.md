@@ -70,6 +70,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Autostart | `launch_at_login(cx) -> Result<AutostartStatus, AutostartError>` | Whether the application starts at login: Login Items on macOS 13+ (from its `.app`), the `Run` key on Windows, XDG autostart on Linux |
 | | `set_launch_at_login(enabled, cx) -> Result<AutostartStatus, AutostartError>` | Turns it on or off and returns the state after; one setting per application, named after the product |
 | Settings, store, URLs | `register_settings::<T: yard_settings::Settings>(cx)` | Registers a settings section whose `KEY` equals the extension name |
+| | `register_editable_settings::<T>(cx)` | The same, plus the settings editor and the schema; `T` also derives `Serialize` and `JsonSchema` ([[Settings]]) |
 | | `stored(cx, key) -> Option<serde_json::Value>` | Reads a value from `store/<extension>.json` |
 | | `store(cx, key, value)` | Saves a value to `store/<extension>.json` |
 | | `unstore(cx, key)` | Deletes a key from `store/<extension>.json` |

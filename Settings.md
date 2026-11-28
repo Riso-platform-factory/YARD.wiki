@@ -41,6 +41,12 @@ Turns off an extension the application was built with, without a rebuild:
 
 ![The toggle tour with toggle_tour turned off: its card is gone, and the host's note is back at its startup place](images/extension-toggle-off.jpg)
 
+## The settings editor and the schema
+
+- **cmd-, (ctrl-, on Linux and Windows)** opens the settings editor: each described section, with a switch, a choice, a number, or a text field per setting, a Modified mark, and Reset. Anything else offers "Edit in settings.json".
+- **`settings.schema.json`** is written beside `settings.json` at startup. Add `"$schema": "./settings.schema.json"` at the top of `settings.json` for completion and checks in VS Code or Zed. YARD keeps that line and never adds it itself.
+- **`settings.json` stays plain JSON** (no comments). A file that is not valid JSON is never overwritten by the editor; a change made on disk while YARD writes is kept.
+
 ## `yard_settings` API
 
 | Item | Purpose |
@@ -51,3 +57,6 @@ Turns off an extension the application was built with, without a rebuild:
 | `yard_settings::get::<T>(cx) -> &T` | Reads current published section values (panics if unregistered) |
 | `yard_settings::observe::<T>(cx, f) -> Subscription` | Runs `f(&mut App)` whenever `T` changes |
 | `yard_settings::write::<T>(cx, field, value)` | Atomically updates one field of `T` in `settings.json` and applies it |
+| `ext.register_editable_settings::<T>(cx)` | `register_settings` plus a description, so the section is in the settings editor (cmd-,) and in `settings.schema.json`. `T` also derives `serde::Serialize` and `schemars::JsonSchema`; doc comments become titles and help |
+| `yard_settings::reset::<T>(cx, field)` | Removes one field from `settings.json` so its default applies (and an empty section) |
+| `yard_settings::json_schema(cx)`, `write_schema_file(cx, path)` | The Draft 07 schema of every described section; the application writes it beside `settings.json` at startup |
