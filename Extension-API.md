@@ -67,6 +67,8 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Tray | `set_tray(Tray, cx) -> Result<(), TrayError>` | Puts up the application's one menu-bar or notification-area icon, with a tooltip and a menu of `gpui::MenuItem` actions |
 | | `remove_tray(cx)` | Takes this extension's icon down |
 | | `on_tray_activate(cx, \|&mut App\| ...)` | Runs when the user activates the icon |
+| Autostart | `launch_at_login(cx) -> Result<AutostartStatus, AutostartError>` | Whether the application starts at login: Login Items on macOS 13+ (from its `.app`), the `Run` key on Windows, XDG autostart on Linux |
+| | `set_launch_at_login(enabled, cx) -> Result<AutostartStatus, AutostartError>` | Turns it on or off and returns the state after; one setting per application, named after the product |
 | Settings, store, URLs | `register_settings::<T: yard_settings::Settings>(cx)` | Registers a settings section whose `KEY` equals the extension name |
 | | `stored(cx, key) -> Option<serde_json::Value>` | Reads a value from `store/<extension>.json` |
 | | `store(cx, key, value)` | Saves a value to `store/<extension>.json` |
@@ -92,7 +94,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | `inspect(cx) -> Vec<NodeInfo>`, `observe_layout(cx, f)` | Inspects the body layout tree and subscribes to layout changes |
 | `is_window_edited(window, cx) -> bool` | Whether any extension marked `window` as edited |
 | `set_data_file(cx, path)`, `set_http_client(cx, client)`, `set_secret_store(cx, store)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp` instead |
-| `set_tray_backend(cx, backend)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp`, which installs memory backends |
+| `set_tray_backend(cx, backend)`, `set_autostart_backend(cx, backend)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp`, which installs memory backends |
 
 ## Traits and helper types
 
@@ -113,3 +115,4 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | `ExternalOpenError` | `InvalidUrl`, `UrlTooLong`, `SchemeNotAllowed`, `InvalidPath`, `NotFound`, `NotAFile`, `Executable` | `open_url`, `reveal_path`, `open_path` |
 | `Secret`, `SecretError`, `SecretStore` | `expose()`, `expose_str()`; `InvalidKey`, `TooLarge`, `Unavailable`, `Denied`, `Failed`; `system(identifier, name)`, `memory()` | the secrets methods |
 | `Tray`, `TrayIcon`, `TrayError`, `TrayBackend` | `Tray::new(TrayIcon::png(bytes).template(true)).tooltip(..).menu(..)`; `AlreadyOwned`, `InvalidIcon`, `Unavailable`, `Failed`; `system(name)`, `memory()` | the tray methods |
+| `AutostartStatus`, `AutostartError`, `AutostartBackend` | `Enabled`, `Disabled`, `NeedsApproval` (the user must allow it in System Settings or Task Manager), `NotSupported` (an unbundled macOS build); errors `NotSupported`, `NeedsApproval`, `Failed`; `system(identifier, name)`, `memory()` | the autostart methods |

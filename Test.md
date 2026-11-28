@@ -21,7 +21,7 @@ A working workspace from [[Create an app|Create-an-App]].
 
    Expect every check to pass, including `app/yard/tests/`: `stages`, `gpl_boundary`, and `product_names`. Plain `cargo test` at the root tests the default member, your application after `new-app`.
 
-2. Test an extension with the kit, `yard_test`, as a dev-dependency (`yard_test = { workspace = true, default-features = false }`, with `gpui` and its `test-support` feature). `TestApp` boots your extensions as the real application starts, in a temporary home, with a memory secret store, and deletes the home after:
+2. Test an extension with the kit, `yard_test`, as a dev-dependency (`yard_test = { workspace = true, default-features = false }`, with `gpui` and its `test-support` feature). `TestApp` boots your extensions as the real application starts, in a temporary home, with memory backends for secrets, the tray, and launch at login, and deletes the home after:
 
    ```rust
    use gpui::TestAppContext;
