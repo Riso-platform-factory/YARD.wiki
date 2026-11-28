@@ -64,7 +64,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Secrets | `set_secret(key, &[u8], cx) -> Task<Result<(), SecretError>>` | Keeps a value (≤ 2560 bytes) in the system's credential store: Keychain, Secret Service, Credential Manager |
 | | `get_secret(key, cx) -> Task<Result<Option<Secret>, SecretError>>` | Reads it back; `Secret` wipes its bytes when dropped |
 | | `delete_secret(key, cx) -> Task<Result<(), SecretError>>` | Deletes it; a missing entry is `Ok` |
-| Tray (dev, under review) | `set_tray(Tray, cx) -> Result<(), TrayError>` | Puts up the application's one menu-bar or notification-area icon, with a tooltip and a menu of `gpui::MenuItem` actions |
+| Tray | `set_tray(Tray, cx) -> Result<(), TrayError>` | Puts up the application's one menu-bar or notification-area icon, with a tooltip and a menu of `gpui::MenuItem` actions |
 | | `remove_tray(cx)` | Takes this extension's icon down |
 | | `on_tray_activate(cx, \|&mut App\| ...)` | Runs when the user activates the icon |
 | Settings, store, URLs | `register_settings::<T: yard_settings::Settings>(cx)` | Registers a settings section whose `KEY` equals the extension name |
@@ -92,7 +92,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | `inspect(cx) -> Vec<NodeInfo>`, `observe_layout(cx, f)` | Inspects the body layout tree and subscribes to layout changes |
 | `is_window_edited(window, cx) -> bool` | Whether any extension marked `window` as edited |
 | `set_data_file(cx, path)`, `set_http_client(cx, client)`, `set_secret_store(cx, store)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp` instead |
-| `set_tray_backend(cx, backend)` | Called once at startup (dev: by `review.rs`) |
+| `set_tray_backend(cx, backend)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp`, which installs memory backends |
 
 ## Traits and helper types
 

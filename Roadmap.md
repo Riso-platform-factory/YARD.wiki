@@ -40,7 +40,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 14 | `extension-toggle` | `"extensions": {"<name>": false}` in [[Settings]] turns a compiled-in extension off at the next start, keeping the user's layout around it | In production; passes on the Linux and Windows runners; hand runs on Linux and Windows pending |
 | 15 | `secrets` | `ext.set_secret`, `get_secret`, `delete_secret` keep a password or token in the system's credential store ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
 | 16 | `telemetry-consent` | Opt-in telemetry consent setting and prompt | Planned |
-| 17 | `tray` | `ext.set_tray`, `remove_tray`, `on_tray_activate`: one icon in the menu bar or notification area, with a menu of actions ([[Extension API|Extension-API]]) | Approved, being promoted; macOS run, Linux runner passes, Windows routing fix pending ([YARD#22](https://github.com/Riso-platform-factory/YARD/issues/22)) |
+| 17 | `tray` | `ext.set_tray`, `remove_tray`, `on_tray_activate`: one icon in the menu bar or notification area, with a menu of actions ([[Extension API|Extension-API]]) | In production; Linux runner passes; on Windows a menu action reaches the first window ([YARD#22](https://github.com/Riso-platform-factory/YARD/issues/22), being fixed) |
 | 18 | `autostart` | Launch at login via `Extension` | Planned |
 | 19 | `accessibility` | AccessKit roles and labels on `yard_ui` widgets | Planned |
 | 20 | `settings-ui` | Graphical settings editor and JSON schema for sections | Planned |
@@ -65,6 +65,6 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | Planned |
 | 40 | `bidi-rtl` | Bidirectional text editing and right-to-left layout | Planned |
 
-Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, and `tray` are done or being promoted; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
+Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, and `tray` are done; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
