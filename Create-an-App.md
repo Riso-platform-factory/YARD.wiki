@@ -79,6 +79,14 @@ Complete the setup in [[Prerequisites]].
 
    Expect all four commands to exit with status `0`.
 
+7. Run your application's starter test:
+
+   ```sh
+   cargo test -p my-app
+   ```
+
+   `new-app` writes `tests/startup.rs`. It boots your application headless with `yard_test::TestApp`: its real product, every extension in `src/startup.rs` (`EXTENSIONS`), and its menus. It checks that one window opens and that nothing logged an error, captured with `yard_test::capture_logs`. It is your starting point: see [[Test]]. Register your own extensions in `src/startup.rs`; `src/main.rs` only calls `yard_app::run`.
+
 ## Next steps
 
 - Inspect the workspace layout in [[Project structure|Project-Structure]].

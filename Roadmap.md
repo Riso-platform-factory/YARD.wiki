@@ -38,20 +38,20 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 12 | `crash-reports` | Native crash dumps and opt-in crash reporting | Planned; needs `telemetry-consent` |
 | 13 | `api-docs` | Published `cargo doc` pages for engine APIs | Planned; waits for `ci` |
 | 14 | `extension-toggle` | `"extensions": {"<name>": false}` in [[Settings]] turns a compiled-in extension off at the next start, keeping the user's layout around it | In production; passes on the Linux and Windows runners; hand runs on Linux and Windows pending |
-| 15 | `secrets` | OS keychain credential storage via `Extension` | Planned |
+| 15 | `secrets` | `ext.set_secret`, `get_secret`, `delete_secret` keep a password or token in the system's credential store ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
 | 16 | `telemetry-consent` | Opt-in telemetry consent setting and prompt | Planned |
-| 17 | `tray` | Menu-bar item with action menus | Planned |
+| 17 | `tray` | `ext.set_tray`, `remove_tray`, `on_tray_activate`: one icon in the menu bar or notification area, with a menu of actions ([[Extension API|Extension-API]]) | Approved, being promoted; macOS run, Linux runner passes, Windows routing fix pending ([YARD#22](https://github.com/Riso-platform-factory/YARD/issues/22)) |
 | 18 | `autostart` | Launch at login via `Extension` | Planned |
 | 19 | `accessibility` | AccessKit roles and labels on `yard_ui` widgets | Planned |
 | 20 | `settings-ui` | Graphical settings editor and JSON schema for sections | Planned |
 | 21 | `i18n` | String catalog for the UI kit and menus | Planned |
 | 22 | `universal-binary` | `arm64` + `x86_64` macOS universal bundle via `lipo` | Planned |
 | 23 | `mac-app-store` | Sandboxed `.pkg` build with entitlements (without self-updater) | Planned |
-| 24 | `data-store` | An SQLite database per application through `Extension`: each extension's own tables and migrations, off the UI thread, the user's data never discarded | Contract approved; in development |
-| 25 | `close-guard` | An extension marks a window as having unsaved work and can ask before it closes or the application quits | Planned, next after data-store |
-| 26 | `http-client` | A shared, logged HTTP client using the OS root certificates and the proxy settings | Planned |
-| 27 | `external-open` | `ext.open_url`, reveal a file in the file manager, open it with its application | Planned |
-| 28 | `extension-test-kit` | A documented headless test helper for an application's extensions | Planned |
+| 24 | `data-store` | An SQLite database per application through `Extension`: each extension's own tables and migrations, off the UI thread, the user's data never discarded ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
+| 25 | `close-guard` | `ext.on_close_request` and `set_window_edited`: ask before a window closes or the application quits ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
+| 26 | `http-client` | `ext.http_client`: one shared, logged HTTP client with the system certificates and the proxy settings ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
+| 27 | `external-open` | `ext.open_url`, `reveal_path`, `open_path`, checked before the system sees them ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
+| 28 | `extension-test-kit` | `yard_test`: `TestApp`, `capture_trace`, `capture_logs`, and a starter test from `cargo xtask new-app` ([[Test]]) | Done: in production; passes on the Linux and Windows runners |
 | 29 | `file-associations` | File types in `product.toml`; files opened from the OS or the command line reach the extensions | Planned |
 | 30 | `app-lifecycle` | Dock click reopens a window on macOS; an application may stay running with no window | Planned |
 | 31 | `data-migrations` | Versioned migration with a backup for the settings, layout, state, and store files | Planned |
@@ -65,6 +65,6 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | Planned |
 | 40 | `bidi-rtl` | Bidirectional text editing and right-to-left layout | Planned |
 
-Order: `data-store`, then `close-guard`, `http-client`, `external-open`, and `extension-test-kit`, then the rest in table order.
+Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, and `tray` are done or being promoted; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.

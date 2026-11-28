@@ -52,6 +52,21 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Notifications | `show_notification(gpui::SystemNotification, cx)` | Posts to the system's notification centre, or replaces this extension's notification with the same tag |
 | | `dismiss_notification(tag, cx)` | Takes back this extension's notification with that tag |
 | | `on_notification_response(cx, \|gpui::SystemNotificationResponse, &mut App\| ...)` | Registers the single handler for clicks on this extension's notifications (body: `action_id` is `None`; a button: its id) |
+| Data store | `migrate_data(cx, &'static [&'static str])` | Runs this extension's schema steps on the application's SQLite file, once each, in order |
+| | `read_data(cx, \|&Db\| -> rusqlite::Result<T>) -> Task<Result<T, DataError>>` | Reads on the database thread; only this extension's tables (`<extension>__*`) |
+| | `write_data(cx, \|&Db\| -> rusqlite::Result<T>) -> Task<Result<T, DataError>>` | Writes in one transaction on the database thread |
+| Close guard | `on_close_request(cx, \|CloseIntent, &mut Window, &mut App\| -> CloseDecision)` | One guard per extension, asked before a window closes or the application quits: `Allow`, `Cancel`, `Wait(Task<bool>)`, or a `Prompt` |
+| | `set_window_edited(window, edited, cx)` | Marks a window as having this extension's unsaved work (the macOS close-button dot) |
+| HTTP | `http_client(cx) -> yard_http::HttpClient` | The shared client: system certificates, the `network.proxy` setting, logged per request with this extension as the caller |
+| External open | `open_url(url, cx) -> Result<(), ExternalOpenError>` | Opens an `https`, `http`, or `mailto` URL in its system handler, after strict checks |
+| | `reveal_path(path, cx) -> Result<(), ExternalOpenError>` | Shows an existing file or folder in the file manager |
+| | `open_path(path, cx) -> Result<(), ExternalOpenError>` | Opens a regular, non-executable file with its application |
+| Secrets | `set_secret(key, &[u8], cx) -> Task<Result<(), SecretError>>` | Keeps a value (≤ 2560 bytes) in the system's credential store: Keychain, Secret Service, Credential Manager |
+| | `get_secret(key, cx) -> Task<Result<Option<Secret>, SecretError>>` | Reads it back; `Secret` wipes its bytes when dropped |
+| | `delete_secret(key, cx) -> Task<Result<(), SecretError>>` | Deletes it; a missing entry is `Ok` |
+| Tray (dev, under review) | `set_tray(Tray, cx) -> Result<(), TrayError>` | Puts up the application's one menu-bar or notification-area icon, with a tooltip and a menu of `gpui::MenuItem` actions |
+| | `remove_tray(cx)` | Takes this extension's icon down |
+| | `on_tray_activate(cx, \|&mut App\| ...)` | Runs when the user activates the icon |
 | Settings, store, URLs | `register_settings::<T: yard_settings::Settings>(cx)` | Registers a settings section whose `KEY` equals the extension name |
 | | `stored(cx, key) -> Option<serde_json::Value>` | Reads a value from `store/<extension>.json` |
 | | `store(cx, key, value)` | Saves a value to `store/<extension>.json` |
@@ -75,6 +90,9 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | `user_layer_len(cx)`, `window_user_layer_len(window, cx)` | Number of recorded user-layer operations |
 | `has_toast(window, cx)`, `has_modal(window, cx)` | Whether `window` displays a toast or modal |
 | `inspect(cx) -> Vec<NodeInfo>`, `observe_layout(cx, f)` | Inspects the body layout tree and subscribes to layout changes |
+| `is_window_edited(window, cx) -> bool` | Whether any extension marked `window` as edited |
+| `set_data_file(cx, path)`, `set_http_client(cx, client)`, `set_secret_store(cx, store)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp` instead |
+| `set_tray_backend(cx, backend)` | Called once at startup (dev: by `review.rs`) |
 
 ## Traits and helper types
 
@@ -90,3 +108,8 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | `Prompt` | `Prompt::new(level, message, &[buttons])`, `.detail(text)` | `ext.prompt` |
 | `SizeHints` | `min: Size<Rems>`, `preferred: Size<Option<Rems>>` | `ext.size_hints` |
 | `yard_layout::Position` | `Last`, `First`, `Index(usize)`, `Before(NodeId)`, `After(NodeId)` | `place_at`, `add_at`, `move_to`, `Placement` |
+| `CloseIntent`, `CloseDecision`, `CloseOutcome` | `CloseWindow` / `Quit`; `Allow`, `Cancel`, `Wait(Task<bool>)`, `CloseDecision::prompt(Prompt, on_answer)` | `on_close_request` |
+| `Db`, `DataError` | the allowed SQL on this extension's tables; fixed-text errors | `read_data`, `write_data` |
+| `ExternalOpenError` | `InvalidUrl`, `UrlTooLong`, `SchemeNotAllowed`, `InvalidPath`, `NotFound`, `NotAFile`, `Executable` | `open_url`, `reveal_path`, `open_path` |
+| `Secret`, `SecretError`, `SecretStore` | `expose()`, `expose_str()`; `InvalidKey`, `TooLarge`, `Unavailable`, `Denied`, `Failed`; `system(identifier, name)`, `memory()` | the secrets methods |
+| `Tray`, `TrayIcon`, `TrayError`, `TrayBackend` | `Tray::new(TrayIcon::png(bytes).template(true)).tooltip(..).menu(..)`; `AlreadyOwned`, `InvalidIcon`, `Unavailable`, `Failed`; `system(name)`, `memory()` | the tray methods |

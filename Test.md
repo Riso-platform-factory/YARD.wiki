@@ -21,41 +21,42 @@ A working workspace from [[Create an app|Create-an-App]].
 
    Expect every check to pass, including `app/yard/tests/`: `stages`, `gpl_boundary`, and `product_names`. Plain `cargo test` at the root tests the default member, your application after `new-app`.
 
-2. Add a headless GPUI integration test in `extensions/<your_ext>/tests/<name>.rs` (prefix with `#![cfg(feature = "dev")]` while the tested part lives in `src/dev/`):
+2. Test an extension with the kit, `yard_test`, as a dev-dependency (`yard_test = { workspace = true, default-features = false }`, with `gpui` and its `test-support` feature). `TestApp` boots your extensions as the real application starts, in a temporary home, with a memory secret store, and deletes the home after:
 
    ```rust
    use gpui::TestAppContext;
-   use yard_shell::Extension;
-
-   fn open_app(cx: &mut TestAppContext) -> gpui::WindowHandle<yard_shell::Shell> {
-       cx.update(yard_ui::init);
-       cx.update(|cx| {
-           yard_shell::bind_default_keys(cx);
-           yard_ui::bind_text_input_keys(cx);
-           let ext = Extension::new(cx, "hello").unwrap();
-           hello::init(cx, &ext);
-       });
-       let window = cx.update(|cx| {
-           cx.open_window(gpui::WindowOptions::default(), yard_shell::new_shell).unwrap()
-       });
-       cx.simulate_window_resize(window.into(), gpui::size(gpui::px(800.), gpui::px(600.)));
-       window
-   }
+   use serde_json::json;
+   use yard_test::{TestApp, capture_trace};
 
    #[gpui::test]
-   fn action_updates_focused_node(cx: &mut TestAppContext) {
-       let window = open_app(cx);
-       let mut visual = gpui::VisualTestContext::from_window(window.into(), cx);
-       visual.simulate_keystrokes("ctrl-alt-g");
+   fn the_card_shows_the_saved_name(cx: &mut TestAppContext) {
+       let app = TestApp::builder()
+           .extension("notes", notes::init)
+           .settings(json!({ "notes": { "title": "Inbox" } }))
+           .boot(cx);
+       let mut window = app.visual(cx);
+       window.simulate_keystrokes("cmd-shift-p");
+       app.write_settings(cx, json!({ "notes": { "title": "Later" } })); // observers have run when it returns
    }
    ```
 
-   Run it with `cargo test -p hello`. Tests using `TestAppContext` run headless without opening OS windows.
+   One `TestApp` per test, on a fresh `TestAppContext`. GPUI's `simulate_*`, notifications, file dialogs, and prompts stay available on `cx`. Run it with `cargo test -p notes`. `extensions/command_palette/tests/palette_kit.rs` is a complete example.
 
-3. Test `tracing` and `log` output in a dedicated integration test file (`tests/<name>_logging.rs`):
-   - Use `tracing::subscriber::with_default` inside a single-purpose binary (`tests/<name>_logging.rs`), or guard all tests in that binary with one shared mutex, because `tracing` caches callsite interest globally per process.
-   - Put any test calling `log::set_logger` in its own `tests/<name>.rs` binary.
-   - See `extensions/command_palette/tests/palette_logging.rs` for the pattern.
+3. Check what your code logs with `capture_trace` (the lifecycle trace) or `capture_logs` (also the diagnostic log):
+
+   ```rust
+   yard_test::capture_trace(|trace| {
+       // run the operation
+       let group = trace.group("notes-save").expect("the save group");
+       assert_eq!(group.fields["count"], "1");
+       trace.assert_no_errors();
+   });
+   ```
+
+   - Captures take one shared lock, so tests that capture can share a binary. The kit installs one inert router and logger per binary: such a binary installs no global subscriber or logger of its own.
+   - A capture sees only its own thread, which is where GPUI's test dispatcher runs the app.
+   - Boot outside the capture when you check one operation; boot inside it when you check startup as a whole.
+   - Without the kit, follow the rules in `AGENTS.md` ("Testing logs"): `tracing::subscriber::with_default`, and a `log::set_logger` test alone in its own `tests/<name>.rs` binary.
 
 4. Repeat new logging tests 20 times to catch parallel callsite caching races:
 
