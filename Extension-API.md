@@ -96,6 +96,15 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | `set_data_file(cx, path)`, `set_http_client(cx, client)`, `set_secret_store(cx, store)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp` instead |
 | `set_tray_backend(cx, backend)`, `set_autostart_backend(cx, backend)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp`, which installs memory backends |
 
+## Accessibility
+
+Screen readers read YARD through GPUI's AccessKit tree, built only while an assistive technology is running. YARD's UI kit, shell, and command palette already carry roles and names; label what your extension draws:
+
+- **UI kit components:** `IconButton::new("refresh", IconName::Refresh).aria_label("Refresh")` (an icon button has no visible text, so always name it); `Button` and `IconButton` also take `aria_description` and `aria_expanded`. `TextInput::new(window, cx).label("Search")`. `ListItem::new(id).aria_role(Role::ListBoxOption).aria_label(name).aria_selected(selected)`. `List::new().id("results")` and `ModalSurface::id(..)` take a role only with an id. `Modal::aria_label(..)` names a modal without a headline.
+- **Your own elements:** GPUI's API, `div().id("meter").role(gpui::Role::Meter).aria_label("Upload")`. An element enters the tree only with an id and a role, and ids must be unique among siblings: in a loop, take the id from the item.
+- **Focus:** an element that takes focus needs an id and a role (`Group` will do). A modal view puts its focus on the dialog with `Modal::track_focus(&handle)`. A component that handles its own actions takes its node's handle with `yard_shell::focus_handle(cx, node)` when it is created or in its render, and tracks it on an element with an id and a role; `yard_shell::node_focus_handle(cx, node)` reads it without taking it.
+- **Not yet:** the disabled state, plain `Label` text, and the palette's highlighted command while typing. See the contract, `docs/src/development/accessibility.md`.
+
 ## Traits and helper types
 
 | Item | Methods / Fields | Used with |
