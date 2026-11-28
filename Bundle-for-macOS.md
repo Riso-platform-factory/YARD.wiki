@@ -64,7 +64,7 @@ This guide shows how to package a YARD application into a macOS `.app`, a releas
    - The zip is made after stapling.
    - The disk image holds the app and a link to `/Applications`. It is signed under `<identifier>.dmg`, notarized, and stapled.
 
-5. Check the result:
+6. Check the result:
 
    ```sh
    codesign -dv --verbose=4 "dist/<name>.app"     # Authority=Developer ID Application: …, flags=0x10000(runtime)
