@@ -41,7 +41,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 15 | `secrets` | `ext.set_secret`, `get_secret`, `delete_secret` keep a password or token in the system's credential store ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
 | 16 | `telemetry-consent` | Opt-in telemetry consent setting and prompt | Planned |
 | 17 | `tray` | `ext.set_tray`, `remove_tray`, `on_tray_activate`: one icon in the menu bar or notification area, with a menu of actions; a menu action reaches the active or most recently active window ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
-| 18 | `autostart` | Launch at login via `Extension` | Planned |
+| 18 | `autostart` | `ext.launch_at_login`, `set_launch_at_login`: start the application at login, through Login Items on macOS, the `Run` key on Windows, and XDG autostart on Linux | Approved, in `cargo run dev`; macOS run with a signed review bundle, Linux and Windows runners next |
 | 19 | `accessibility` | AccessKit roles and labels on `yard_ui` widgets | Planned |
 | 20 | `settings-ui` | Graphical settings editor and JSON schema for sections | Planned |
 | 21 | `i18n` | String catalog for the UI kit and menus | Planned |
