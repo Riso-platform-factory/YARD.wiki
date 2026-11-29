@@ -20,6 +20,7 @@
 - [[Run and debug|Run-and-Debug]]
 - [[Test]]
 - [[Deep links|Deep-Links]]
+- [[Open files|Open-Files]]
 
 **Distribute**
 - [[Bundle for macOS|Bundle-for-macOS]]

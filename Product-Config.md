@@ -21,6 +21,7 @@ icon = "icon.png"
 | `url_scheme` | yes | Starts with lowercase ASCII letter; contains only `[a-z0-9+.-]` |
 | `icon` | yes | Relative path to a valid square PNG, at least `512 × 512` pixels |
 | `update_url` | no | `https://` URL, or `http://` to `127.0.0.1` or `localhost` |
+| `[[file_types]]` | no | File types the app opens: `name`, `extensions` (lowercase, no dot, unique), `mime_type` (`type/subtype`, unique), optional `role` (`editor`, `viewer`) and `rank` (`owner`, `default`, `alternate`); see [[Open files|Open-Files]] |
 
 Optional `[release]` tables say how the app is signed and packaged:
 

@@ -75,6 +75,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `store(cx, key, value)` | Saves a value to `store/<extension>.json` |
 | | `unstore(cx, key)` | Deletes a key from `store/<extension>.json` |
 | | `on_open_url(cx, \|url: &str, &mut App\| ...)` | Registers the single deep-link handler for `<scheme>://<extension>/...` |
+| | `on_open_files(cx, &["labnote"], \|paths: &[PathBuf], &mut App\| ...)` | Claims file extensions; receives the files opened from the system or the command line, after the first window opens ([[Open files|Open-Files]]) |
 
 ## Free functions in `yard_shell`
 
