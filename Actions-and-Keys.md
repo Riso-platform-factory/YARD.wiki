@@ -19,6 +19,10 @@ This reference lists every built-in GPUI action, default keybinding, key context
 | `yard::NewWindow` | `cmd-shift-n` | `ctrl-shift-n` | `Shell` | Opens a new window with the default layout |
 | `yard::Dismiss` | `escape` | `escape` | `ModalLayer` | Closes the active modal |
 | `yard::Quit` | `cmd-q` | `ctrl-q` | global (`None`) | Quits the application |
+| `yard::CloseWindow` | `cmd-shift-w` | `ctrl-shift-w` | `Shell` | Closes the window, through its close guards |
+| `yard::Minimize` | `cmd-m` | none | `Shell` | Minimizes the window |
+| `yard::Zoom` | none | none | `Shell` | Zooms the window |
+| `yard::HideApp`, `yard::HideOthers`, `yard::ShowAll` | `cmd-h`, `alt-cmd-h`, none | macOS only | global | Hide this app, hide the others, show all |
 | `command_palette::Toggle` | `cmd-shift-p` | `ctrl-shift-p` | `Shell` | Opens or closes the command palette |
 | `command_palette::SelectNext` | `down` | `down` | `CommandPalette` | Moves selection down in the palette |
 | `command_palette::SelectPrevious` | `up` | `up` | `CommandPalette` | Moves selection up in the palette |

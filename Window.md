@@ -33,6 +33,32 @@ Every window initializes four shell nodes that extensions cannot replace:
 
 ## Menus and sessions
 
-Each application's `src/menus.rs` (`app/<name>/src/menus.rs`, or `app/yard/src/menus.rs` for the sample) defines the menu bar (`<product.name>`, `File`, `View`) using GPUI actions, displaying active keybindings from `keymap.json`. Pressing `cmd-shift-n` (`yard::NewWindow`) opens a new window with the default layout; closing the last window or triggering `yard::Quit` (`cmd-q`) exits.
+Each application's `src/menus.rs` (`app/<name>/src/menus.rs`, or `app/yard/src/menus.rs` for the sample) defines the menu bar using GPUI actions, displaying active keybindings from `keymap.json`. New apps get the standard menus:
+
+| Menu | Items |
+|---|---|
+| `<product.name>` | macOS: Hide (`cmd-h`), Hide Others (`alt-cmd-h`), Show All; then Quit (`cmd-q`) |
+| File | New Window (`cmd-shift-n`), Close Window (`cmd-shift-w`, `ctrl-shift-w` elsewhere) |
+| Edit | Undo, Redo, Cut, Copy, Paste, Select All, as macOS `os_action`s; they act on the focused text input |
+| View | Zoom, Hide Node, tabs and focus moves |
+| Window | Minimize (`cmd-m`), Zoom; named `"Window"` on macOS so it stays the system's Window menu |
+
+Linux and Windows draw no menu bar yet (roadmap #49); the actions work from their keys and the command palette.
+
+## Closing the last window
+
+`yard_shell::set_last_window_policy(cx, LastWindowPolicy::…)` decides what closing the last window does:
+
+| Policy | macOS | Linux and Windows |
+|---|---|---|
+| `PlatformDefault` (default) | stays alive with no window | quits |
+| `Quit` | quits | quits |
+| `KeepAlive` | stays alive | stays alive |
+
+- **Keep-alive:** an extension can keep the app alive whatever the policy with `ext.set_keep_alive(true, cx)`, for example after `set_tray` succeeds.
+- **Reopening:** with no window open, a click on the Dock icon, or a second launch on Linux and Windows, reopens the last closed window with its layout, bounds, and state, or a fresh one.
+- **No window open:** `yard::NewWindow`, `yard::Quit`, and menu and tray actions still work. An app dispatching its own action while it may have no window uses `yard_shell::dispatch_action`.
+
+## Saved windows
 
 The main window saves its bounds and display to `data/window.json`, and all open windows save their bounds, named layout, and user layers to `data/session.json` for restoration on launch. See [[Extension API|Extension-API]].
