@@ -14,12 +14,26 @@ This reference lists every built-in GPUI action, default keybinding, key context
 | `yard::FocusRight` | `cmd-k cmd-right` | `ctrl-k ctrl-right` | `Shell` | Focuses nearest shown node to the right |
 | `yard::FocusUp` | `cmd-k cmd-up` | `ctrl-k ctrl-up` | `Shell` | Focuses nearest shown node above |
 | `yard::FocusDown` | `cmd-k cmd-down` | `ctrl-k ctrl-down` | `Shell` | Focuses nearest shown node below |
+| `yard::FocusNext` | `tab` | `tab` | `Shell` | Moves the focus to the next control, in screen order; inside a modal, wraps within it |
+| `yard::FocusPrevious` | `shift-tab` | `shift-tab` | `Shell` | Moves the focus to the previous control |
 | `yard::NewWindow` | `cmd-shift-n` | `ctrl-shift-n` | `Shell` | Opens a new window with the default layout |
 | `yard::Dismiss` | `escape` | `escape` | `ModalLayer` | Closes the active modal |
 | `yard::Quit` | `cmd-q` | `ctrl-q` | global (`None`) | Quits the application |
 | `command_palette::Toggle` | `cmd-shift-p` | `ctrl-shift-p` | `Shell` | Opens or closes the command palette |
 | `command_palette::SelectNext` | `down` | `down` | `CommandPalette` | Moves selection down in the palette |
 | `command_palette::SelectPrevious` | `up` | `up` | `CommandPalette` | Moves selection up in the palette |
+
+## Keyboard navigation
+
+- **Tab and Shift+Tab** reach every enabled control on every system: buttons, icon buttons, switches, dropdowns, and text inputs. Disabled controls are skipped, and the order is the order on screen.
+- **A focus ring** in the theme's `border_focused` color shows after keyboard use only, and never changes a control's size.
+- **Space and Enter** activate the focused control.
+- **Modals** keep the focus inside them, and give it back to what had it when they close.
+- **An open dropdown menu:** Space chooses, Home and End jump, and Tab, Shift+Tab, or Escape close it.
+- **Tab bars and lists** (with an id) are one stop each. The arrows, Home, and End move inside them, and a tab bar selects as it moves.
+- **In a `Toolbar`** (and the status bar), each control is a stop, and Left and Right also move between them.
+
+See `docs/src/development/keyboard-navigation.md`.
 
 `yard_ui::bind_text_input_keys` binds standard single-line editing, selection, clipboard, and undo/redo shortcuts in the `TextInput` context.
 

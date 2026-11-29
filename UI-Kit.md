@@ -68,6 +68,7 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 |---|---|
 | `Tab::new(id, label)`, `TabBar::new(id)`, `tab_bar_height(cx)` | Tab strip primitives used by `yard.tabs` |
 | `TitleBar::new(id)`, `titlebar_options(title)`, `StatusBar::new(id)` | Window frame bars used by `yard.title_bar` and `yard.status_bar` |
+| `Toolbar::new(id).label(..)` | A group of controls with the accessibility role `Toolbar`: each control is a tab stop, and Left and Right move between them; `StatusBar` is built on it ([[Actions and keys|Actions-and-Keys]]) |
 | `WindowButtons::new(id, buttons)`, `parse_button_layout(..)`, `WindowControlAction` | Window buttons drawn on Linux, and the window actions they perform |
 | `client_decorations(element, window, cx)`, `window_background(cx)` | The drawn frame around a window's root on Linux: shadow, corners, resize edges |
 | `axis(...)`, `Axis`, `AxisChild`, `AxisSize`, `Resized` | Split pane axis layout used by `yard.row` and `yard.column` |
