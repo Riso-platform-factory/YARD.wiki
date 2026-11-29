@@ -57,7 +57,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 31 | `data-migrations` | Saved layout, session, window, state, and store files are upgraded with a backup, and a file from a newer version is never overwritten ([[Files and directories|Files-and-Directories]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused. `settings.json` and `keymap.json` wait for the first real rename |
 | 32 | `cache-dir` | `Paths::cache_dir()` in the OS cache folder | Planned |
 | 33 | `keyboard-navigation` | Tab and Shift+Tab through controls, focus rings, Space and Enter, focus kept in modals, arrows in tab bars, lists, and toolbars ([[Actions and keys|Actions-and-Keys]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
-| 34 | `a11y-preferences` | High contrast, reduced motion, and text scaling from the OS | Planned |
+| 34 | `a11y-preferences` | High contrast, reduced motion, and text scaling from the OS ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 35 | `keyboard-layouts` | Key bindings that work on non-US keyboard layouts | Planned |
 | 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | Planned |
 | 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | Planned |
@@ -75,8 +75,9 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 49 | `title-bar-workbench` | A drawn menu bar on Windows and Linux, a Command Center, and layout toggles | Planned |
 | 50 | `quick-pick` | A Quick Pick and Input Box overlay for extensions | Planned |
 | 51 | `keymap-editor-tab` | A Keyboard Shortcuts editor as a tab | Planned |
+| 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors | Planned |
 
-Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, `tray`, `autostart`, `accessibility`, `settings-ui`, `i18n`, and `universal-binary` are done; `mac-app-store` is skipped for now; `file-associations`, `data-migrations`, `keyboard-navigation`, `app-lifecycle`, `theme-color-registry`, and `vscode-themes` are done; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
+Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, `tray`, `autostart`, `accessibility`, `settings-ui`, `i18n`, and `universal-binary` are done; `mac-app-store` is skipped for now; `file-associations`, `data-migrations`, `keyboard-navigation`, `app-lifecycle`, `theme-color-registry`, `vscode-themes`, and `a11y-preferences` are done; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
 
 Rows 41–51 make YARD's workbench follow VS Code's: a theme engine where extensions add colors and themes, an Activity Bar whose side bar holds tabs registered by extensions, and almost everything as a tab, the settings editor first. They build on `yard_layout`'s splits and tabs rather than replace them. The frame is opt-in, so an application with its own layout keeps working. They come first: after `file-associations`, the order is `data-migrations`, `keyboard-navigation`, `app-lifecycle`; then rows 41–42, `a11y-preferences`, 43; then 44–47 (the frame, side bar views, editor tabs, settings as a tab); then 48–50; then `cache-dir`, `keyboard-layouts`, 51, and rows 36–40.
 

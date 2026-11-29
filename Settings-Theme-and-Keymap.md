@@ -41,6 +41,18 @@ Engines and extensions declare typed sections implementing `yard_settings::Setti
 - **Values** are `#rgb`, `#rrggbb`, or `#rrggbbaa`. A bad entry or an unknown key is ignored with one warning, and the rest still apply.
 - **The settings editor** shows this setting as "Edit in settings.json"; the schema suggests the keys.
 
+## Accessibility (`accessibility` section)
+
+YARD follows the system's accessibility preferences, and each can be overridden:
+
+| Key | Values | What it does |
+|---|---|---|
+| `high_contrast` | `system` (default), `on`, `off` | Shows the bundled "Dark High Contrast" or "Light High Contrast" by the chosen theme's appearance (tuned to WCAG AA on YARD's surfaces), and the high-contrast defaults of registered colors. The chosen theme stays in settings and comes back when high contrast ends. |
+| `reduce_motion` | `system` (default), `on`, `off` | Stops animations: toasts appear in place, the text caret does not blink. Extensions ask `yard_ui::reduced_motion(cx)`. |
+| `text_scale` | `system` (default), `off` | On Windows, multiplies `ui_font_size` by the system's text size (100–225%); macOS and Linux have no such setting. |
+
+System preferences come from macOS's Accessibility › Display settings, Windows' high contrast, animation, and text size settings, and the XDG appearance portal on Linux. On macOS, an explicit theme `mode` also sets the native title bar's appearance.
+
 ## Keymap (`config/keymap.json`)
 
 Every command is a GPUI action. Default bindings come from `yard_shell` (`Shell`, `ModalLayer`, global `yard::Quit`) and extension `ext.bind_keys` calls. `yard_keymap` loads `config/keymap.json` (in Zed's JSON array format) afterward and reloads it every second when modified:
