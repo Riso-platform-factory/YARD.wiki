@@ -64,7 +64,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | Planned |
 | 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | Planned |
 | 40 | `bidi-rtl` | Bidirectional text editing and right-to-left layout | Planned |
-| 41 | `theme-color-registry` | Extensions register their own colors with light, dark, and high-contrast defaults; users override single colors in settings | Planned |
+| 41 | `theme-color-registry` | Extensions register their own colors with light, dark, and high-contrast defaults; users override single colors in settings ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 42 | `vscode-themes` | VS Code color themes load beside Zed's; extensions ship themes; VS Code's MIT default themes are bundled | Planned |
 | 43 | `icon-registry` | Extensions register their own SVG icons | Planned |
 | 44 | `workbench-frame` | An opt-in VS Code-style frame: Activity Bar, side bars, editor area, and bottom panel | Planned |
@@ -76,7 +76,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 50 | `quick-pick` | A Quick Pick and Input Box overlay for extensions | Planned |
 | 51 | `keymap-editor-tab` | A Keyboard Shortcuts editor as a tab | Planned |
 
-Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, `tray`, `autostart`, `accessibility`, `settings-ui`, `i18n`, and `universal-binary` are done; `mac-app-store` is skipped for now; `file-associations`, `data-migrations`, `keyboard-navigation`, and `app-lifecycle` are done; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
+Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, `tray`, `autostart`, `accessibility`, `settings-ui`, `i18n`, and `universal-binary` are done; `mac-app-store` is skipped for now; `file-associations`, `data-migrations`, `keyboard-navigation`, `app-lifecycle`, and `theme-color-registry` are done; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
 
 Rows 41–51 make YARD's workbench follow VS Code's: a theme engine where extensions add colors and themes, an Activity Bar whose side bar holds tabs registered by extensions, and almost everything as a tab, the settings editor first. They build on `yard_layout`'s splits and tabs rather than replace them. The frame is opt-in, so an application with its own layout keeps working. They come first: after `file-associations`, the order is `data-migrations`, `keyboard-navigation`, `app-lifecycle`; then rows 41–42, `a11y-preferences`, 43; then 44–47 (the frame, side bar views, editor tabs, settings as a tab); then 48–50; then `cache-dir`, `keyboard-layouts`, 51, and rows 36–40.
 

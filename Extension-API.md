@@ -76,6 +76,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `unstore(cx, key)` | Deletes a key from `store/<extension>.json` |
 | | `on_open_url(cx, \|url: &str, &mut App\| ...)` | Registers the single deep-link handler for `<scheme>://<extension>/...` |
 | | `on_open_files(cx, &["labnote"], \|paths: &[PathBuf], &mut App\| ...)` | Claims file extensions; receives the files opened from the system or the command line, after the first window opens ([[Open files|Open-Files]]) |
+| | `register_colors(cx, &[ColorDefinition])` | Registers `<extension>.<name>` colors with light, dark, and optional high-contrast defaults, each a color or a reference to another color; read them with `yard_ui::color("<extension>.<name>", cx) -> Option<Hsla>` ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) |
 
 ## Free functions in `yard_shell`
 

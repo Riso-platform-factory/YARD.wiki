@@ -14,6 +14,27 @@ Engines and extensions declare typed sections implementing `yard_settings::Setti
 
 `yard_ui` registers the `theme` section (`mode`, `dark`, `light`, `ui_font_family`, `ui_font_size`, `ui_density`). By default, `mode` is `"system"`, following macOS light/dark appearance changes across Zed's bundled **One Dark** and **One Light** themes with **IBM Plex Sans** at `16` px (`clamped` to `6..100`). Extra Zed-format theme files in `config/themes/*.json` load at startup.
 
+### Changing single colors
+
+`theme.color_customizations` overrides colors without writing a theme, live:
+
+```json
+{
+  "theme": {
+    "color_customizations": {
+      "border_focused": "#f97316",
+      "my_extension.badge": "#abcdef",
+      "[One Dark]": { "background": "#1e1e2e" }
+    }
+  }
+}
+```
+
+- **Keys** are Zed's `ThemeColors` names in snake_case (all 144 are listed in `docs/src/development/theme-color-registry.md`), or colors extensions registered as `<extension>.<name>`.
+- **`"[Theme Name]"`** holds overrides for that theme only.
+- **Values** are `#rgb`, `#rrggbb`, or `#rrggbbaa`. A bad entry or an unknown key is ignored with one warning, and the rest still apply.
+- **The settings editor** shows this setting as "Edit in settings.json"; the schema suggests the keys.
+
 ## Keymap (`config/keymap.json`)
 
 Every command is a GPUI action. Default bindings come from `yard_shell` (`Shell`, `ModalLayer`, global `yard::Quit`) and extension `ext.bind_keys` calls. `yard_keymap` loads `config/keymap.json` (in Zed's JSON array format) afterward and reloads it every second when modified:
