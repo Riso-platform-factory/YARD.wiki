@@ -32,6 +32,18 @@ This reference lists every directory and file resolved by `yard_paths`, along wi
 | `<name>.log.old` | logs | `yard_log` | Previous diagnostic log after rotation |
 | `lifecycle.jsonl` | logs | `yard_log` | Current run's structured lifecycle trace (present when trace is active) |
 
+## Saved files across versions
+
+Every data file above with a `version` loads through `yard_migrate`:
+
+| What is found | What YARD does |
+|---|---|
+| An older version | Upgrades it in memory, keeps the original as `<file>.v<n>.bak`, then writes the upgraded file |
+| A corrupt file (not JSON, or no valid `version`) | Moves it to `<file>.corrupt.bak` and saves fresh state |
+| A newer version (an older build was installed), or a file that cannot be read or upgraded | Never writes it during that run; logs one `save skipped` per file; shows one warning toast with **Show folder** |
+
+`settings.json` and `keymap.json` are written by the user and are not versioned.
+
 ## File helpers (`yard_paths`)
 
 | Helper | Behavior |
