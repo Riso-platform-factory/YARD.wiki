@@ -27,6 +27,18 @@ This reference lists every built-in GPUI action, default keybinding, key context
 | `command_palette::SelectNext` | `down` | `down` | `CommandPalette` | Moves selection down in the palette |
 | `command_palette::SelectPrevious` | `up` | `up` | `CommandPalette` | Moves selection up in the palette |
 
+## Workbench actions
+
+Only in an application that turns on the workbench ([[Layout]]):
+
+| Action | macOS | Windows and Linux |
+|---|---|---|
+| `yard::TogglePrimarySideBar` | `cmd-b` | `ctrl-b` |
+| `yard::ToggleSecondarySideBar` | `cmd-alt-b` | `ctrl-alt-b` |
+| `yard::TogglePanel` | `cmd-j` | `ctrl-j` |
+| `yard::FocusNextPart` / `FocusPreviousPart` | `f6` / `shift-f6` | `f6` / `shift-f6` |
+| `yard::ToggleActivityBar`, `FocusActivityBar`, `FocusPrimarySideBar`, `FocusEditorArea`, `FocusPanel`, `FocusSecondarySideBar` | command palette | command palette |
+
 ## Keyboard navigation
 
 - **Tab and Shift+Tab** reach every enabled control on every system: buttons, icon buttons, switches, dropdowns, and text inputs. Disabled controls are skipped, and the order is the order on screen.
