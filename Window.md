@@ -11,7 +11,7 @@ Every window initializes four shell nodes that extensions cannot replace:
 | `window` | `yard.window` | none | Root container |
 | `title_bar` | `yard.title_bar` | `left`, `center`, `right` | Displays the product name while `left` is empty. macOS: the system's transparent title bar with its traffic lights. Linux: YARD draws minimize, maximize, and close in the desktop's button layout; drag moves, double-click maximizes, right-click opens the window menu. Windows: YARD draws minimize, maximize, and close at the right, 36 px wide, with Segoe Fluent Icons (Segoe MDL2 Assets before Windows 11); Windows itself acts on each button, on drag, double-click, and edge resize; right-click opens no menu, as in Zed, because GPUI does not open one |
 | `body` | `yard.body` | `children` | Holds the extension root (or the currently zoomed node) |
-| `status_bar` | `yard.status_bar` | `left`, `right` | Collapses to zero height when empty |
+| `status_bar` | `yard.status_bar` | `left`, `center`, `right` | Collapses to zero height when empty; `center` items sit in the middle of the bar when they fit |
 
 ![Items placed in the title bar left and right slots](images/titlebar.png)
 

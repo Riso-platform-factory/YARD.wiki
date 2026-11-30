@@ -19,7 +19,7 @@ window (yard.window)
 │   └── root (yard.row)
 │       ├── side (hello.panel)   [slot: body] ──► info (hello.card)
 │       └── main (yard.tabs)     [slot: children] ──► doc_a, doc_b
-└── status_bar (yard.status_bar) [slots: left, right]
+└── status_bar (yard.status_bar) [slots: left, center, right]
 ```
 
 ![Controls beside two tab groups in layout_tour](images/layout.png)
@@ -34,32 +34,4 @@ At startup, the user layer replays over the default layout; operations targeting
 
 ## The workbench
 
-An application can turn on the workbench: anchors in every window's body that extensions put their content in. It is the mechanism VS Code uses, not its look.
-
-```rust
-// app/<name>/src/startup.rs
-pub fn application() -> yard_app::Application {
-    yard_app::application!().workbench()
-}
-```
-
-Applications made with `cargo xtask new-app` turn it on. Without it, the body is the root the application places, as before.
-
-| Anchor | Node | Holds |
-|---|---|---|
-| Activity Bar | `yard-activity-bar` | nothing yet |
-| Primary Side Bar | `yard-primary-side-bar` | what extensions place in it |
-| Editor area | `yard-editor-area` | the application's root (`place_root`) |
-| Panel | `yard-panel` | what extensions place in it, under the editor area |
-| Secondary Side Bar | `yard-secondary-side-bar` | what extensions place in it |
-
-- **Contributing:** `ext.place(cx, "my-node", "my_ext.files", "yard-primary-side-bar", "children")`.
-- **An empty anchor draws nothing:** no rail, no tab bar, no text, and no sash until something is placed in it.
-- **Keys:** `cmd-b` / `ctrl-b` toggles the Primary Side Bar, `cmd-alt-b` / `ctrl-alt-b` the Secondary Side Bar, and `cmd-j` / `ctrl-j` the Panel. Sizes and visibility are remembered per window.
-- **The anchors are reserved:** an extension cannot use their ids, remove them, or move them.
-- **Colors:** `yard.activity-bar-*`, `yard.side-bar-*`, and `yard.panel-*` ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]).
-
-- **Focus:** `f6` and `shift-f6` move between the anchors with content; `tab` stays inside one anchor and wraps around. Focusing an anchor from the command palette shows it and returns to the node that last had the focus. Hiding the focused anchor moves the focus to the editor area.
-- **Accessibility:** each anchor with content is a named region (groups for the side bars and the panel, the main region "Editor").
-
-Which bars span the window is the developer's choice: see [[Arrange the layout|Arrange-the-Layout]].
+An application can turn on the workbench with `.workbench()`: anchors in every window (Activity Bar, side bars, editor area, Panel) that extensions place their content in, with toggles, sizes, focus moves, and accessibility. See [[Workbench]].

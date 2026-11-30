@@ -8,6 +8,7 @@
 - [[Engines]]
 - [[Extensions]]
 - [[Layout]]
+- [[Workbench]]
 - [[Window]]
 - [[Settings, theme, and keymap|Settings-Theme-and-Keymap]]
 - [[State]]

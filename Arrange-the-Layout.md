@@ -2,7 +2,7 @@
 
 *Optional.* Do this first if the default arrangement of the bars does not suit your application. You can skip it and come back later.
 
-An application that turns on the workbench ([[Layout]]) gets anchors that extensions fill: an Activity Bar and a Primary Side Bar on the left, a Secondary Side Bar on the right, an editor area, a panel under it, a title bar at the top, and a status bar at the bottom. You, the developer, decide which bars span the window. Your users cannot change this: it is part of your application's design, not a setting.
+An application that turns on the [[Workbench]] gets anchors that extensions fill: an Activity Bar and a Primary Side Bar on the left, a Secondary Side Bar on the right, an editor area, a panel under it, a title bar at the top, and a status bar at the bottom. You, the developer, decide which bars span the window. Your users cannot change this: it is part of your application's design, not a setting.
 
 ## The default: no bar runs over another
 
