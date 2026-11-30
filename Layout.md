@@ -31,3 +31,32 @@ window (yard.window)
 3. **User layer:** Runtime changes (`add`, `remove`, `move_to`, `set_hidden`, `set_props`, tab drags, split resizes) validated against tree rules (no cycles, required nodes stay shown) and saved atomically to `data/layout.json` (or `data/layouts/<name>.json`).
 
 At startup, the user layer replays over the default layout; operations targeting missing nodes skip with `INFO` and drop out on the next save. While an extension is turned off in [[Settings]] (`extensions`), skipped operations are kept in their place instead and written back, so turning it on again restores the layout; the restore line counts them as `kept`. View selection and zoom live in [[State]]; tree methods are in [[Extension API|Extension-API]].
+
+## The workbench
+
+An application can turn on the workbench: anchors in every window's body that extensions put their content in. It is the mechanism VS Code uses, not its look.
+
+```rust
+// app/<name>/src/startup.rs
+pub fn application() -> yard_app::Application {
+    yard_app::application!().workbench()
+}
+```
+
+Applications made with `cargo xtask new-app` turn it on. Without it, the body is the root the application places, as before.
+
+| Anchor | Node | Holds |
+|---|---|---|
+| Activity Bar | `yard-activity-bar` | nothing yet |
+| Primary Side Bar | `yard-primary-side-bar` | what extensions place in it |
+| Editor area | `yard-editor-area` | the application's root (`place_root`) |
+| Panel | `yard-panel` | what extensions place in it, under the editor area |
+| Secondary Side Bar | `yard-secondary-side-bar` | what extensions place in it |
+
+- **Contributing:** `ext.place(cx, "my-node", "my_ext.files", "yard-primary-side-bar", "children")`.
+- **An empty anchor draws nothing:** no rail, no tab bar, no text, and no sash until something is placed in it.
+- **Keys:** `cmd-b` / `ctrl-b` toggles the Primary Side Bar, `cmd-alt-b` / `ctrl-alt-b` the Secondary Side Bar, and `cmd-j` / `ctrl-j` the Panel. Sizes and visibility are remembered per window.
+- **The anchors are reserved:** an extension cannot use their ids, remove them, or move them.
+- **Colors:** `yard.activity-bar-*`, `yard.side-bar-*`, and `yard.panel-*` ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]).
+
+Focus between anchors (`f6`) comes next, and the developer will choose which bars span the window (`workbench-arrangement`, [[Roadmap]]).

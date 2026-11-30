@@ -67,7 +67,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 41 | `theme-color-registry` | Extensions register their own colors with light, dark, and high-contrast defaults; users override single colors in settings ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 42 | `vscode-themes` | VS Code color themes load beside Zed's; extensions ship themes; VS Code's MIT default themes are bundled; themes reload live ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 43 | `icon-registry` | Extensions register their own SVG icons; product icon themes replace icons by id, chosen with `theme.product_icon_theme` ([[UI kit|UI-Kit]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
-| 44 | `workbench-frame` | Opt-in anchors in the window body that extensions contribute to: Activity Bar, side bars, editor area, and bottom panel; an empty anchor draws nothing | In progress |
+| 44 | `workbench-frame` | Opt-in anchors in the window body that extensions contribute to: Activity Bar, side bars, editor area, and bottom panel; an empty anchor draws nothing ([[Layout]]) | Part A done (anchors, toggles, sizes); part B (focus, `f6`) in progress |
 | 45 | `sidebar-views` | Extensions add containers to the Activity Bar and views shown as tabs in a side bar or the panel | Planned |
 | 46 | `editor-tabs` | Tabs opened by id, one per input, preview tabs, unsaved marks, and tabs restored after a restart | Planned |
 | 47 | `settings-tab` | The settings editor opens as a tab instead of a modal, with search across sections | Planned |
