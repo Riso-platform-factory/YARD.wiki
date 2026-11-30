@@ -43,7 +43,7 @@ Each application's `src/menus.rs` (`app/<name>/src/menus.rs`, or `app/yard/src/m
 | View | Zoom, Hide Node, tabs and focus moves |
 | Window | Minimize (`cmd-m`), Zoom; named `"Window"` on macOS so it stays the system's Window menu |
 
-Linux and Windows draw no menu bar yet (roadmap #49); the actions work from their keys and the command palette.
+Linux and Windows draw no menu bar; the actions work from their keys and the command palette.
 
 ## Closing the last window
 

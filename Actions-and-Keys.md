@@ -29,7 +29,7 @@ This reference lists every built-in GPUI action, default keybinding, key context
 
 ## Workbench actions
 
-Only in an application that turns on the workbench ([[Layout]]):
+Only in an application that turns on the [[Workbench]] (being replaced by #54 `window-bars`):
 
 | Action | macOS | Windows and Linux |
 |---|---|---|

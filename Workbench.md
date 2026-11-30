@@ -1,5 +1,7 @@
 # Workbench
 
+> **Being replaced by #54 `window-bars`** ([[Roadmap]]): YARD drops the workbench layer. The window's regions (title bar, Activity Bar, left and right side bars, body, status bar) will always be there, show only when an extension contributes, and take only YARD's components. This page describes what is in production until then.
+
 The workbench is a frame of named places, called **anchors**, in every window. Extensions put their content into the anchors, and the shell lays the anchors out, shows and hides them, sizes them, and moves the focus between them.
 
 It is the mechanism VS Code uses to let extensions contribute to its window. It is not VS Code's look:
@@ -41,7 +43,7 @@ window (yard.window)
 | Anchor | Node | What goes in it today | Shown at first |
 |---|---|---|---|
 | Title bar | `title_bar`, slots `left`, `center`, `right` | any node; with nothing in `left`, the window's title | always |
-| Activity Bar | `yard-activity-bar` | nothing yet ([[Roadmap]] #45) | yes, but empty, so it takes no space |
+| Activity Bar | `yard-activity-bar` | nothing yet | yes, but empty, so it takes no space |
 | Primary Side Bar | `yard-primary-side-bar` | any node, as a tab | yes |
 | Editor area | `yard-editor-area` | the application's root (`place_root`) | always |
 | Panel | `yard-panel` | any node, as a tab, under the editor area | no |
@@ -129,19 +131,5 @@ The developer can let a bar take more room. For example, the side bars can run t
 | `workbench-reset-size` | double-clicking a sash |
 
 Drawing logs only at `trace`. See [[Logging]].
-
-## What comes next
-
-These rows of the [[Roadmap]] add contributions on top of the anchors:
-
-| Row | Adds |
-|---|---|
-| #45 | view containers in the Activity Bar (icon, title, badge), and views inside them, shown as tabs in the side bar |
-| #46 | the editor area's tabs: one tab per input id, preview tabs, a dirty mark, tabs restored |
-| #47 | the settings editor as the tab `yard://settings` |
-| #48 | status bar items from extensions, by priority, with icon, text, tooltip, and action |
-| #49 | a drawn menu bar in the title bar on Windows and Linux, a Command Center, and layout toggles |
-| #50 | a Quick Pick and Input Box overlay for extensions |
-| #51 | the keyboard shortcuts editor as the tab `yard://keybindings` |
 
 See also: [[Layout]], [[Window]], [[Extension API|Extension-API]], [[Actions and keys|Actions-and-Keys]].

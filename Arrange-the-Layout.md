@@ -2,6 +2,8 @@
 
 *Optional.* Do this first if the default arrangement of the bars does not suit your application. You can skip it and come back later.
 
+> **Changing with #54 `window-bars`** ([[Roadmap]]): the per-side spans below are replaced by one choice per bar, `Plain` (the default) or `Joined` (the bar's part above an open side bar takes the side bar's width and color, so the side bar reads as one column, as in Orca). This page describes what is in production until then.
+
 An application that turns on the [[Workbench]] gets anchors that extensions fill: an Activity Bar and a Primary Side Bar on the left, a Secondary Side Bar on the right, an editor area, a panel under it, a title bar at the top, and a status bar at the bottom. You, the developer, decide which bars span the window. Your users cannot change this: it is part of your application's design, not a setting.
 
 ## The default: no bar runs over another
@@ -56,7 +58,7 @@ pub fn application() -> yard_app::Application {
 Arrangement::default().title_bar(BarSpan::both(Span::Inset))
 ```
 
-A side bar that runs to the top keeps a strip as tall as the title bar. The strip drags the window, and a double-click maximizes or restores it. It holds the window controls: the traffic lights on macOS on the left, and the caption buttons on Windows. The side bar's own content starts below the strip. When that side bar is hidden or empty, the title bar reaches the edge again, controls included. In a window too narrow for the controls, the title bar spans that side until the window is wide enough.
+A side bar that runs to the top has its tab bar at the top of the window, in line with the title bar. The window controls have their room in it: the traffic lights at the start on macOS, the caption buttons at the end on Windows. Its blank space drags the window, and a double-click maximizes or restores it; its tabs still select, drag, and take drops. When that side bar is hidden or empty, the title bar reaches the edge again, controls included. In a window too narrow for the controls, the title bar spans that side until the window is wide enough.
 
 **A panel under both side bars:**
 
