@@ -20,6 +20,8 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Startup placement | `place_root(cx, node, component)` | Places the single root inside `body.children` |
 | | `place_root_with_props(cx, node, component, props)` | Places the root with initial serialized props |
 | | `place(cx, node, component, parent, slot)` | Places a node at the end of `parent.slot` |
+| Side bars | `register_view(cx, View::new(id).at(SideBar::Left / Right).icon(..).title(..).order(..), factory)` | Adds a view to a side bar; the shell adds its toggle and icon ([[Window regions\|Window-Regions]]) |
+| | `set_view_badge(cx, id, Option<u32>)` | Shows a number on the view's icon |
 | | `place_at(cx, node, component, parent, slot, at: Position)` | Places a node at `First`, `Last`, `Index(n)`, `Before(id)`, or `After(id)` |
 | | `place_with_props(cx, node, component, parent, slot, props)` | Places a node with props |
 | | `place_with(cx, node, component, parent, slot, Placement)` | Places a node with both `Placement { props, at }` |

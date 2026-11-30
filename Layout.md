@@ -32,6 +32,6 @@ window (yard.window)
 
 At startup, the user layer replays over the default layout; operations targeting missing nodes skip with `INFO` and drop out on the next save. While an extension is turned off in [[Settings]] (`extensions`), skipped operations are kept in their place instead and written back, so turning it on again restores the layout; the restore line counts them as `kept`. View selection and zoom live in [[State]]; tree methods are in [[Extension API|Extension-API]].
 
-## The workbench
+## The window's regions
 
-An application can turn on the workbench with `.workbench()`: anchors in every window (Activity Bar, side bars, editor area, Panel) that extensions place their content in, with toggles, sizes, focus moves, and accessibility. See [[Workbench]].
+Every window has a title bar, an Activity Bar, a left and a right side bar, the body, and a status bar. Each shows only when something is contributed to it. Side bars take views that extensions register. The layout tree lives in the body, under the application's root. See [[Window regions|Window-Regions]].

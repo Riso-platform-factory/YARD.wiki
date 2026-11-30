@@ -27,17 +27,15 @@ This reference lists every built-in GPUI action, default keybinding, key context
 | `command_palette::SelectNext` | `down` | `down` | `CommandPalette` | Moves selection down in the palette |
 | `command_palette::SelectPrevious` | `up` | `up` | `CommandPalette` | Moves selection up in the palette |
 
-## Workbench actions
-
-Only in an application that turns on the [[Workbench]] (being replaced by #54 `window-bars`):
+## Window regions
 
 | Action | macOS | Windows and Linux |
 |---|---|---|
-| `yard::TogglePrimarySideBar` | `cmd-b` | `ctrl-b` |
-| `yard::ToggleSecondarySideBar` | `cmd-alt-b` | `ctrl-alt-b` |
-| `yard::TogglePanel` | `cmd-j` | `ctrl-j` |
-| `yard::FocusNextPart` / `FocusPreviousPart` | `f6` / `shift-f6` | `f6` / `shift-f6` |
-| `yard::ToggleActivityBar`, `FocusActivityBar`, `FocusPrimarySideBar`, `FocusEditorArea`, `FocusPanel`, `FocusSecondarySideBar` | command palette | command palette |
+| `yard::ToggleLeftSideBar` | `cmd-b` | `ctrl-b` |
+| `yard::ToggleRightSideBar` | `cmd-alt-b` | `ctrl-alt-b` |
+| `yard::FocusNextRegion` / `FocusPreviousRegion` | `f6` / `shift-f6` | `f6` / `shift-f6` |
+
+See [[Window regions|Window-Regions]].
 
 ## Keyboard navigation
 
