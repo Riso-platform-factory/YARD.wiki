@@ -78,6 +78,8 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `on_open_files(cx, &["labnote"], \|paths: &[PathBuf], &mut App\| ...)` | Claims file extensions; receives the files opened from the system or the command line, after the first window opens ([[Open files|Open-Files]]) |
 | | `register_theme(cx, ThemeAsset::vscode(name, bytes) / ThemeAsset::zed(bytes))` | Adds a theme compiled into the extension (`include_bytes!`), with `.include(name, bytes)` for VS Code includes and an optional `.appearance(..)`; it can be the configured theme |
 | | `register_colors(cx, &[ColorDefinition])` | Registers `<extension>.<name>` colors with light, dark, and optional high-contrast defaults, each a color or a reference to another color; read them with `yard_ui::color("<extension>.<name>", cx) -> Option<Hsla>` ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) |
+| | `register_icon(cx, name, include_bytes!(..)) -> Result<IconId, IconError>` | During `init`: registers an embedded one-color SVG as `<extension>.<name>`; refused with a `WARN` when the name is bad, the file is empty, over 16 KiB, does not parse, has an `<image>`, `<feImage>`, or an `href` outside the file, or the id is taken ([[UI kit|UI-Kit]]) |
+| | `register_product_icon_theme(cx, ProductIconTheme::new(name).icon(id, bytes)..)` | During `init`: a set of shapes replacing icons by id (`yard.close`, `<extension>.<name>`), chosen with `theme.product_icon_theme` |
 
 ## Free functions in `yard_shell`
 

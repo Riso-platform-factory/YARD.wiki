@@ -12,7 +12,7 @@ Engines and extensions declare typed sections implementing `yard_settings::Setti
 
 ## Theme (`theme` section and `config/themes/`)
 
-`yard_ui` registers the `theme` section (`mode`, `dark`, `light`, `ui_font_family`, `ui_font_size`, `ui_density`). By default, `mode` is `"system"`, following macOS light/dark appearance changes across Zed's bundled **One Dark** and **One Light** themes with **IBM Plex Sans** at `16` px (`clamped` to `6..100`). Theme files in `config/themes/*.json` load at startup and reload live (within about a second) when they are added, edited, or removed. Both Zed theme families and VS Code color themes work:
+`yard_ui` registers the `theme` section (`mode`, `dark`, `light`, `ui_font_family`, `ui_font_size`, `ui_density`, `product_icon_theme`). By default, `mode` is `"system"`, following macOS light/dark appearance changes across Zed's bundled **One Dark** and **One Light** themes with **IBM Plex Sans** at `16` px (`clamped` to `6..100`). Theme files in `config/themes/*.json` load at startup and reload live (within about a second) when they are added, edited, or removed. Both Zed theme families and VS Code color themes work:
 
 - **VS Code themes:** JSON with comments, `type` (`dark`, `light`, `hc-black`, `hc-light`), and `include` chains inside the themes folder. About 34 workbench colors map onto YARD's built-in colors (`editor.background`, `foreground`, `focusBorder`, `titleBar.activeBackground`, …); others are ignored, as are `tokenColors`.
 - **Bundled:** Dark+, Light+, Dark Modern, Light Modern, Dark High Contrast, and Light High Contrast come with YARD (MIT, notice in the app's resources). One Dark and One Light stay the defaults.

@@ -19,16 +19,21 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 
 | Item | Builders / Variants |
 |---|---|
-| `Icon::new(IconName)` | `.size(IconSize)`, `.color(TextColor)` |
-| `IconName` | `Check`, `ChevronDown`, `ChevronRight`, `Close`, `Info`, `Plus`, `Warning`, `XCircle` |
+| `Icon::new(icon)` | `.size(IconSize)`, `.color(TextColor)`; `icon` is an `IconName` or an `IconId` |
+| `IconName` | `Check`, `ChevronDown`, `ChevronRight`, `Close`, `GenericClose`, `GenericMaximize`, `GenericMinimize`, `GenericRestore`, `Info`, `Plus`, `Warning`, `XCircle` |
+| `IconId` | Names any icon: built-in `yard.<name>` (`yard.close`), registered `<extension>.<name>`; `yard_ui::icon_id(cx, "<id>")`, `.as_str()` |
 | `IconSize` | `Indicator`, `XSmall`, `Small`, `Medium` (default), `XLarge` |
-| `Button::new(id, label)` | `.style(ButtonStyle)`, `.size(ButtonSize)`, `.layer(ElevationIndex)`, `.disabled(bool)`, `.toggle_state(bool)`, `.selected_style(ButtonStyle)`, `.start_icon(IconName)`, `.end_icon(IconName)`, `.tooltip(...)`, `.on_click(...)` |
-| `IconButton::new(id, IconName)` | Same as `Button`, plus `.icon_size(IconSize)`, `.icon_color(TextColor)`, `.shape(IconButtonShape)` |
+| `Button::new(id, label)` | `.style(ButtonStyle)`, `.size(ButtonSize)`, `.layer(ElevationIndex)`, `.disabled(bool)`, `.toggle_state(bool)`, `.selected_style(ButtonStyle)`, `.start_icon(icon)`, `.end_icon(icon)`, `.tooltip(...)`, `.on_click(...)` |
+| `IconButton::new(id, icon)` | Same as `Button`, plus `.icon_size(IconSize)`, `.icon_color(TextColor)`, `.shape(IconButtonShape)` |
 | `ButtonStyle` | `Filled`, `Tinted(TintColor)`, `Outlined`, `Subtle` (default), `Transparent` |
 | `TintColor` | `Accent` (default), `Error`, `Warning`, `Success` |
 | `ButtonSize` | `Large`, `Medium`, `Default` (default), `Compact`, `None` |
 | `IconButtonShape` | `Square`, `Wide` (default) |
 | `ElevationIndex` | `Background`, `Surface`, `ElevatedSurface`, `ModalSurface` |
+
+**Your own icons.** An extension registers SVGs compiled into it during `init` with `ext.register_icon(cx, "files", include_bytes!("../icons/files.svg"))`, which returns the `IconId` to draw. Icons are drawn in one color, their `TextColor` from the theme; draw them as self-contained shapes on a 16 × 16 `viewBox`, with no scripts, images, or text. Zed's icons are GPL-3.0 and stay inside `yard_ui`.
+
+**Product icon themes.** `ext.register_product_icon_theme(cx, ProductIconTheme::new("Outline").icon("yard.close", bytes))` replaces icons by id; the user picks one with `"theme": {"product_icon_theme": "Outline"}` (default `"Default"`), and it applies at once to every icon `yard_ui` draws, the tab close button, dropdown chevron, modal and toast buttons, and YARD-drawn window buttons included. An icon a theme does not replace keeps its shape.
 
 ![UI gallery button tab showing styles, sizes, icons, and states](images/gallery-button.png)
 
