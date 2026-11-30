@@ -62,4 +62,4 @@ Applications made with `cargo xtask new-app` turn it on. Without it, the body is
 - **Focus:** `f6` and `shift-f6` move between the anchors with content; `tab` stays inside one anchor and wraps around. Focusing an anchor from the command palette shows it and returns to the node that last had the focus. Hiding the focused anchor moves the focus to the editor area.
 - **Accessibility:** each anchor with content is a named region (groups for the side bars and the panel, the main region "Editor").
 
-Next, the developer chooses which bars span the window (`workbench-arrangement`, [[Roadmap]]).
+Which bars span the window is the developer's choice: see [[Arrange the layout|Arrange-the-Layout]].

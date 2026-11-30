@@ -16,6 +16,7 @@
 - [[Product config|Product-Config]]
 
 **Develop**
+- [[Arrange the layout (optional)|Arrange-the-Layout]]
 - [[Write an extension|Write-an-Extension]]
 - [[Run and debug|Run-and-Debug]]
 - [[Test]]
