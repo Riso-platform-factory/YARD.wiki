@@ -76,7 +76,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 50 | `quick-pick` | A Quick Pick and Input Box overlay for extensions | Planned |
 | 51 | `keymap-editor-tab` | A Keyboard Shortcuts editor as a tab | Planned |
 | 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors | Planned |
-| 53 | `workbench-arrangement` | The developer arranges the bars in the application's code: whether the title bar, status bar, and panel span the window or sit between the side bars, on each side | Planned |
+| 53 | `workbench-arrangement` | The developer arranges the bars in the application's code: whether the title bar, status bar, and panel span the window or sit between the side bars, on each side | Part A done (status bar and panel); part B (title bar) in progress |
 
 Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-test-kit`, `secrets`, `tray`, `autostart`, `accessibility`, `settings-ui`, `i18n`, and `universal-binary` are done; `mac-app-store` is skipped for now; `file-associations`, `data-migrations`, `keyboard-navigation`, `app-lifecycle`, `theme-color-registry`, `vscode-themes`, `a11y-preferences`, `icon-registry`, and `workbench-frame` are done; `workbench-arrangement` is next; then the rest in table order (skipping `telemetry-consent` and `crash-reports` for now).
 
