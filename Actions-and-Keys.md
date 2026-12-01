@@ -63,6 +63,15 @@ See `docs/src/development/keyboard-navigation.md`.
 | `TextInput` | Focused `yard_ui::TextInput` |
 | `<extension>` | Set via `.key_context("<name>")` on a view element tracking `yard_shell::focus_handle(cx, &node)` |
 
+## Keyboard layouts
+
+Default shortcuts are written for the US layout and built with key equivalents, as Zed's are, so they follow the current layout:
+- **macOS:** shortcuts follow Apple's key-equivalent table, and the menus show them as the layout labels them.
+- **Windows:** digits and punctuation fire from their US position, and letters follow the layout.
+- **Linux:** GPUI has no layout mapper yet, so shortcuts match the typed character.
+
+When the layout changes, every binding is rebuilt in this order: shell, UI kit, extensions, bindings installed directly through GPUI, then the user's. The menus are set again if their shortcuts changed. In `keymap.json`, a section with `"use_key_equivalents": true` is mapped like the defaults; otherwise user bindings are taken as written.
+
 ## User keymap (`config/keymap.json`)
 
 `yard_keymap` loads `config/keymap.json` (a JSON array in Zed's format) after defaults and reloads it every second when changed:

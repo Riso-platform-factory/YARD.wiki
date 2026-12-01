@@ -58,7 +58,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 32 | `cache-dir` | `Paths::cache_dir()` in the OS cache folder | Done (a2d18cb): `Paths::cache_dir()` and `ext.cache_dir(cx)`; checked on macOS |
 | 33 | `keyboard-navigation` | Tab and Shift+Tab through controls, focus rings, Space and Enter, focus kept in modals, arrows in tab bars, lists, and toolbars ([[Actions and keys|Actions-and-Keys]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 34 | `a11y-preferences` | High contrast, reduced motion, and text scaling from the OS ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
-| 35 | `keyboard-layouts` | Key bindings that work on non-US keyboard layouts | Planned |
+| 35 | `keyboard-layouts` | Key bindings that work on non-US keyboard layouts | Done (7746d82): default shortcuts follow the keyboard layout; rebuilt on a layout change. Checked on macOS (US) |
 | 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | Planned |
 | 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | Planned |
 | 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | Planned |
