@@ -34,7 +34,7 @@ With no contribution, a window is a title bar over the body, and the body holds 
 |---|---|---|
 | Left or right side bar | a **view**: an icon, a title, and the extension's own view | `ext.register_view(cx, View::new("explorer").at(SideBar::Right).icon(..).title("Explorer"), factory)` |
 | Title bar, status bar, Activity Bar | an **item**: an icon, a short text, a tooltip, and a click | `ext.register_item(cx, Item::new("sync").at(Bar::Status(Side::Right)).text("Synced"))`. Nodes cannot go in the bars. |
-| Body | the application's root | `ext.place_root(..)`. Pages come with #54 part C. |
+| Body | a **page**: the application's root first, then pages extensions open over it | `ext.place_root(..)`; `ext.register_page(..)` and `ext.open_page(window, cx, id)` |
 
 ```rust
 pub fn init(cx: &mut App, ext: &Extension) {
@@ -104,6 +104,45 @@ ext.set_item_hidden(cx, "sync", true);
 - `ext.place` into `title_bar` or `status_bar` is refused. An extension cannot put a tree in the title bar.
 - Old saved layouts that put nodes there skip those operations.
 
+## Pages
+
+```rust
+ext.register_page(cx, Page::new("workspace").title("Workspace"),
+    |window, cx| cx.new(|cx| Workspace::new(window, cx)).into());
+
+ext.open_page(window, cx, "workspace");
+ext.set_page_bars(window, cx, "workspace", PageBars::new()
+    .title_bar(Tabs::new([Tab::new("a.rs", "a.rs"), Tab::new("b.rs", "b.rs").closable()])
+        .selected("a.rs")
+        .on_select(|id, window, cx| ..)
+        .on_close(|id, window, cx| ..))
+    .status_bar([Item::new("branch").text("main")]));
+ext.close_page(window, cx, "workspace");
+```
+
+![The Workspace page claims the middle of both bars (examples/window_bars_tour)](images/window-pages.png)
+
+**One page at a time per window:**
+- The root is the first page and cannot be closed.
+- `open_page` puts a page on top, and `close_page` shows the one below.
+- A page's view is kept while the window lives.
+- The root's tree stays alive under a page but counts as hidden; zoom and layout actions are refused there.
+- Open pages are remembered in the session.
+
+**The middle of the bars:**
+- The open page can claim the middle of the title bar and of the status bar, with `Tabs` or items, as Orca puts its tabs in the title bar.
+- While claimed:
+  - the middle takes all the room between the two groups;
+  - center items move to the end of the left group, before the left toggle;
+  - the window title hides.
+- The claim ends when the page closes, and comes back when the page shows again.
+- Tabs are controls. Blank middle space still drags the window.
+
+**Focus:**
+- Opening a page from the root moves the focus into the page.
+- Closing the last page returns it to the exact control that had it.
+- Focus in a bar, a side bar, or a modal is left alone.
+
 ## What the shell derives
 
 The extension draws none of this:
@@ -168,5 +207,8 @@ The workbench's anchors are gone: `yard-workbench`, `yard-workbench-center`, `ya
 | `item-update{extension, id}` | updating or hiding an item |
 | `item-click{extension, id}` | an item's action dispatched |
 | `item-popup{extension, id, open}` | a popup opening or closing |
+| `page-register{extension, id}` | registering a page |
+| `page-open{page}`, `page-close{page}` | opening or closing a page |
+| `page-bars{page, title_bar, status_bar}` | a page claiming or releasing the middle of a bar (`tabs`, `items`, `none`) |
 
 See also: [[Layout]], [[Window]], [[Extension API|Extension-API]], [[Actions and keys|Actions-and-Keys]], [[Workbench]] (removed).
