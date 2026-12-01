@@ -80,6 +80,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `register_editable_settings::<T>(cx)` | The same, plus the settings editor and the schema; `T` also derives `Serialize` and `JsonSchema` ([[Settings]]) |
 | | `stored(cx, key) -> Option<serde_json::Value>` | Reads a value from `store/<extension>.json` |
 | | `store(cx, key, value)` | Saves a value to `store/<extension>.json` |
+| | `cache_dir(cx) -> Result<PathBuf, CacheDirError>` | The extension's own cache folder, `<cache>/<extension>/`, created on each call; `Create` when it cannot be made, `NotSet` without `yard_app` |
 | | `unstore(cx, key)` | Deletes a key from `store/<extension>.json` |
 | | `on_open_url(cx, \|url: &str, &mut App\| ...)` | Registers the single deep-link handler for `<scheme>://<extension>/...` |
 | | `on_open_files(cx, &["labnote"], \|paths: &[PathBuf], &mut App\| ...)` | Claims file extensions; receives the files opened from the system or the command line, after the first window opens ([[Open files|Open-Files]]) |

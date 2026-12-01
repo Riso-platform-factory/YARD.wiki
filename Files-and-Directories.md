@@ -9,9 +9,11 @@ This reference lists every directory and file resolved by `yard_paths`, along wi
 | Config | `$<NAME>_HOME/config` | `$XDG_CONFIG_HOME/<Name>` or `~/.config/<Name>` | `$XDG_CONFIG_HOME/<name>` or `~/.config/<name>` | `%APPDATA%\<Name>` |
 | Data | `$<NAME>_HOME/data` | `~/Library/Application Support/<Name>` | `$XDG_DATA_HOME/<name>` or `~/.local/share/<name>` | `%LOCALAPPDATA%\<Name>` |
 | Logs | `$<NAME>_HOME/logs` | `~/Library/Logs/<Name>` | `<data>/logs` | `<data>\logs` |
+| Cache | `$<NAME>_HOME/cache` | `~/Library/Caches/<Name>` | `$XDG_CACHE_HOME/<name>` or `~/.cache/<name>` | `%LOCALAPPDATA%\<Name>\Cache` |
 
 - Relative `<NAME>_HOME` values resolve against the current working directory.
-- Relative `XDG_CONFIG_HOME` values are ignored per the XDG specification. On Windows, `XDG_*` variables are ignored.
+- The cache folder holds files that can be rebuilt; backups skip it and the OS may clear it. It is created only when an extension asks for its subfolder (`ext.cache_dir(cx)`).
+- Relative `XDG_CONFIG_HOME` and `XDG_CACHE_HOME` values are ignored per the XDG specification. On Windows, `XDG_*` variables are ignored.
 - `<Name>` is the product name as written (`Lab Notes Pro`). `<name>` is the Linux file name: lower case, each run of other characters turned into one `-` (`lab-notes-pro`), as Zed's folders are named `zed`. Two names that give the same `<name>`, such as `Lab Notes` and `Lab-Notes`, share their Linux folders.
 - `<NAME>` is the uppercase environment prefix derived from `product.toml` (`YARD_HOME` for `name = "yard"`).
 
