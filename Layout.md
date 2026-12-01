@@ -14,12 +14,12 @@ An extension registers **components** (an ID like `hello.card`, slot names, and 
 
 ```text
 window (yard.window)
-├── title_bar (yard.title_bar)   [slots: left, center, right]
+├── title_bar (yard.title_bar)   [items only, no nodes]
 ├── body (yard.body)             [slot: children]
 │   └── root (yard.row)
 │       ├── side (hello.panel)   [slot: body] ──► info (hello.card)
 │       └── main (yard.tabs)     [slot: children] ──► doc_a, doc_b
-└── status_bar (yard.status_bar) [slots: left, center, right]
+└── status_bar (yard.status_bar) [items only, no nodes]
 ```
 
 ![Controls beside two tab groups in layout_tour](images/layout.png)

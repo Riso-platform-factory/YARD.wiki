@@ -33,7 +33,7 @@ With no contribution, a window is a title bar over the body, and the body holds 
 | Region | What goes in | How |
 |---|---|---|
 | Left or right side bar | a **view**: an icon, a title, and the extension's own view | `ext.register_view(cx, View::new("explorer").at(SideBar::Right).icon(..).title("Explorer"), factory)` |
-| Title bar, status bar | a node in the `left`, `center`, or `right` slot | `ext.place(cx, node, component, "status_bar", "left")`. Typed items come with #54 part B. |
+| Title bar, status bar, Activity Bar | an **item**: an icon, a short text, a tooltip, and a click | `ext.register_item(cx, Item::new("sync").at(Bar::Status(Side::Right)).text("Synced"))`. Nodes cannot go in the bars. |
 | Body | the application's root | `ext.place_root(..)`. Pages come with #54 part C. |
 
 ```rust
@@ -53,6 +53,56 @@ pub fn init(cx: &mut App, ext: &Extension) {
 
 - **A view's id is unique in the window.** A second extension registering the same id is refused with an `ERROR`.
 - **A badge** shows a number on the view's icon, up to `99+`. Screen readers get the exact number.
+
+## Items
+
+```rust
+ext.register_item(cx, Item::new("sync")
+    .at(Bar::Status(Side::Right))
+    .icon(IconId::parse("sync.cloud").unwrap())
+    .text("Synced")
+    .tooltip("All changes are saved")
+    .on_click(Click::popup(|window, cx| cx.new(|cx| SyncDetails::new(window, cx)).into())));
+
+ext.register_item(cx, Item::new("new-file")
+    .at(Bar::Activity(End::Top))
+    .icon(IconId::parse("files.new").unwrap())
+    .tooltip("New File")
+    .on_click(Click::action(NewFile)));
+
+ext.update_item(cx, "sync", |item| item.text("Syncing…"));
+ext.set_item_hidden(cx, "sync", true);
+```
+
+**Placement:**
+- `Bar::Title(Side)` and `Bar::Status(Side)` take `Left`, `Center`, or `Right`. `Bar::Activity(End)` takes `Top` or `Bottom`. A wrong pairing does not compile.
+- A lower `order` comes first.
+
+**What an item needs:**
+- An icon or a non-empty text. An Activity Bar item needs an icon.
+- An item without it, or with an id another extension has taken, is refused with an `ERROR`.
+
+**Drawing:** the shell draws every item the same way. Each item is a button named by its text, else its tooltip, else its id. `enter` and `space` activate it.
+
+**Clicks:**
+- `Click::action` dispatches an action from the item.
+- `Click::popup` opens the item's popup.
+
+**Popups:**
+- **Placement:** a popup opens toward the inside of the window, and stays at least `0.5rem` from its edges. Content that does not fit scrolls.
+- **One per window.**
+- **Closing:**
+  - `escape`;
+  - a click outside or on its item;
+  - the focus leaving it;
+  - the view's `DismissEvent`;
+  - a change to its item;
+  - a modal opening.
+- **The view:** a `Focusable` entity that emits `DismissEvent`, given with `.into()`.
+
+**Nodes:**
+- `ext.place` into `title_bar` or `status_bar` is refused. An extension cannot put a tree in the title bar.
+- Old saved layouts that put nodes there skip those operations.
 
 ## What the shell derives
 
@@ -114,5 +164,9 @@ The workbench's anchors are gone: `yard-workbench`, `yard-workbench-center`, `ya
 | `view-register{extension, id, side_bar}` | registering a view; a refused one is an `ERROR` |
 | `side-bar-show{side_bar, view, open}` | opening, switching, or closing a side bar; not for a resize |
 | `window-focus-region{region}` | `f6` moving the focus |
+| `item-register{extension, id, bar, side}` | registering an item; a refused one is an `ERROR` |
+| `item-update{extension, id}` | updating or hiding an item |
+| `item-click{extension, id}` | an item's action dispatched |
+| `item-popup{extension, id, open}` | a popup opening or closing |
 
 See also: [[Layout]], [[Window]], [[Extension API|Extension-API]], [[Actions and keys|Actions-and-Keys]], [[Workbench]] (removed).
