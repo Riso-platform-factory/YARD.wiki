@@ -80,6 +80,38 @@ Rows 41–44, 53, and 54 are the window's regions. On 2026-11-30 YARD dropped th
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
+## Phase 2, added 2026-12-01: what an application cannot build yet (rows 55–79)
+
+From an independent functional review: the platform services are good on macOS, but the UI kit cannot yet build a note app, a database client, or a chat client, and Linux and Windows are partial. Rows in priority order, after #32 `cache-dir` and #35 `keyboard-layouts`.
+
+| # | Slug | What it adds | Size | Status |
+|---|---|---|---|---|
+| 55 | `text-area` | A multi-line text input in `yard_ui`: wrapping, vertical scroll, selection, clipboard, undo, IME, an AccessKit value, and the same events as `TextInput` | L | Planned |
+| 56 | `form-controls` | `Checkbox`, `RadioGroup`, a bordered `TextField` (label, help, error, disabled, read-only, password mask, length limit) around `TextInput`, `NumberField`, and `Slider`, each with roles, focus, and Space/Enter | M | Planned |
+| 57 | `context-menu` | Right-click menus and popover menus built from actions (`Extension`-level and per element), a general `Popover` anchored to any element, and a default cut/copy/paste menu on text inputs | M | Planned |
+| 58 | `app-menu-bar` | On Linux and Windows, draws the application's menus (the same `set_menus` value) in the title bar, with Alt access keys and keyboard traversal | M | Planned |
+| 59 | `data-table` | A virtualized table: typed columns, resize, sort indicator, single and multiple row selection, keyboard movement, cell renderers, copy | L | Planned |
+| 60 | `rich-text` | Styled text in `yard_ui`: weight, italic, code spans, links that open through `open_url`, truncation, and selectable text with copy; then Markdown rendered with it, and the code font | L | Planned |
+| 61 | `virtual-list` | A virtualized list of variable-height rows (GPUI `list`), with scroll-to-end, keep-at-bottom, and a two-axis `ScrollArea` | S–M | Planned |
+| 62 | `tree-view` | A tree in `yard_ui`: disclosure, indent guides, lazy children, selection, arrow keys, type-to-find | M | Planned |
+| 63 | `images` | `yard_ui::Image` and `Avatar` over GPUI's `img` (bytes, file, URL through `yard_http`, cached in the cache folder), an asset source the application adds to beside `yard_ui::Assets`, and images in tests | M | Planned |
+| 64 | `icon-set` | Bundles a permissively licensed icon set (for example Lucide, ISC) as built-in `yard.*` icons, in place of 12 | S | Planned |
+| 65 | `feedback` | `ProgressBar` (determinate and indeterminate), `Spinner`, `Callout`, `Badge`, an empty-state block, and a toast queue so a second toast does not erase the first | S–M | Planned |
+| 66 | `clipboard-dnd` | A clipboard API on the handle (text, image, files), a drop target for files dragged from the OS into a component, and drag between components; logged, with no content in the logs | M | Planned |
+| 67 | `background-jobs` | Named jobs on the handle: run off the UI thread inside a lifecycle group, report progress, cancel, show in the status bar, and hold quit until they finish or are cancelled | M | Planned |
+| 68 | `window-options` | Application and per-window options: minimum and initial size, a fullscreen action with its menu item, always on top, and the window title per window | S | Planned |
+| 69 | `websocket` | A WebSocket and server-sent-events client that uses the shared TLS and proxy settings, logged as `yard_http` is, with a fake for tests | M | Planned |
+| 70 | `documents` | Recent documents (the system list, an Open Recent menu, the Dock menu and jump list), a per-document dirty state tied to the close guard, file watching, file type filters in dialogs when GPUI has them, and a data folder per extension | M | Planned |
+| 71 | `system-events` | Sleep and wake, power mode, keep-awake, display changes, and online or offline, through the handle with logging | S | Planned |
+| 72 | `dock-taskbar` | Unread badge on the Dock and taskbar, taskbar progress, and an attention request | S–M | Planned |
+| 73 | `undo-stack` | An undo and redo stack per window or document, wired to the Edit menu and its enabled state | S–M | Planned |
+| 74 | `locale-formats` | Numbers, dates, times, relative times, and lists formatted for the locale with ICU4X, and a language list in the settings editor | M | Planned |
+| 75 | `date-pickers` | Date, time, and range pickers in `yard_ui` | M | Planned |
+| 76 | `builder-guides` | A guide page under "Building an Application" for each handle API that has only a contract today (data, secrets, tray, notifications, autostart, i18n, close guard, lifecycle, colors, themes, cache, the test kit), UI kit pages for `Switch`, `Dropdown`, and `Toolbar`, and one worked example application in `examples/` | M | Planned |
+| 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | Planned |
+| 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | Planned |
+| 79 | `printing` | Print and export to PDF for a view | L | Planned |
+
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
 
 From an independent architecture review on 2026-12-01: the engines are well made, but YARD is not yet a safe base for someone else's application. It has no stable API or versions, its centre is one large module with an implicit current window, and its checks are narrower than they look. The rows run after the current platform features.
