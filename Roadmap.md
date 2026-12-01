@@ -86,7 +86,7 @@ From an independent functional review: the platform services are good on macOS, 
 
 | # | Slug | What it adds | Size | Status |
 |---|---|---|---|---|
-| 55 | `text-area` | A multi-line text input in `yard_ui`: wrapping, vertical scroll, selection, clipboard, undo, IME, an AccessKit value, and the same events as `TextInput` | L | Planned |
+| 55 | `text-area` | A multi-line text input in `yard_ui`: wrapping, vertical scroll, selection, clipboard, undo, IME, an AccessKit value, and the same events as `TextInput` | L | In progress: part A approved (`14ff784`); next part B, AccessKit text runs and selection |
 | 56 | `form-controls` | `Checkbox`, `RadioGroup`, a bordered `TextField` (label, help, error, disabled, read-only, password mask, length limit) around `TextInput`, `NumberField`, and `Slider`, each with roles, focus, and Space/Enter | M | Planned |
 | 57 | `context-menu` | Right-click menus and popover menus built from actions (`Extension`-level and per element), a general `Popover` anchored to any element, and a default cut/copy/paste menu on text inputs | M | Planned |
 | 58 | `app-menu-bar` | On Linux and Windows, draws the application's menus (the same `set_menus` value) in the title bar, with Alt access keys and keyboard traversal | M | Planned |

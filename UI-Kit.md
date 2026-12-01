@@ -47,6 +47,7 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | `ListHeader::new(label)` | `.start_slot(el)`, `.end_slot(el)`, `.inset(bool)` |
 | `ListSeparator` | Visual divider between list sections |
 | `TextInput::new(window, cx)` | Entity with `.placeholder(text)`, `.text()`, `.set_text(text, cx)`; emits `TextInputEvent::Changed` and `Confirmed` |
+| `TextArea::new(window, cx)` | In dev (#55, under review). Multi-line input that wraps and scrolls vertically: `.label(..)`, `.placeholder(..)`, `.rows(n)` (default 3), `.read_only(bool)`, `.text()`, `.set_text(text, cx)` (caret at the end, view at the top); same `TextInputEvent`s, `Confirmed` from `cmd-enter`/`ctrl-enter`. Keys: `yard_ui::bind_text_area_keys(cx)`. See `docs/src/development/text-area.md` |
 | `ScrollArea::new(id, &ScrollHandle)` | Scrollable vertical container with Zed scrollbar |
 | `ScrollList::new(id, count, &UniformListScrollHandle, rows)` | Virtualized uniform-height list rendering visible ranges |
 
