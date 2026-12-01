@@ -79,3 +79,29 @@ Order: `data-store`, `close-guard`, `http-client`, `external-open`, `extension-t
 Rows 41–44, 53, and 54 are the window's regions. On 2026-11-30 YARD dropped the VS Code-style workbench layer of #44 and #53: the regions belong to the window, show only when an extension contributes, and take only YARD's components, so the predefined bars help a developer go faster without limiting what an application can be. Rows 46 (`editor-tabs`), 47 (`settings-tab`), 49 (`title-bar-workbench`), 50 (`quick-pick`), and 51 (`keymap-editor-tab`) were removed with it.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
+
+## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
+
+From an independent architecture review on 2026-12-01: the engines are well made, but YARD is not yet a safe base for someone else's application. It has no stable API or versions, its centre is one large module with an implicit current window, and its checks are narrower than they look. The rows run after the current platform features.
+
+| # | Slug | What it does | Status |
+|---|---|---|---|
+| S1 | `gpl-notice` | Say that applications built on YARD are GPL-3.0-or-later while `yard_ui` links Zed's GPL crates | Decision |
+| S2 | `shell-split` | Split `yard_shell/shell` (about 13,000 lines) along its seams | Planned |
+| S3 | `explicit-window` | Every per-window call takes the window | Planned |
+| S4 | `api-results` | `Result` from layout and registration calls, typed ids, one reserved-name list | Planned |
+| S5 | `extension-crate` | The extension handle in its own crate, OS services in `yard_os` | Planned |
+| S6 | `per-window-contributions` | Per-window item state; texts that follow a language switch | Planned |
+| S7 | `window-kinds` | Whether windows of different kinds are in scope | Decision |
+| S8 | `layout-compaction` | Compact the saved layout log, write it off the UI thread | Planned |
+| S9 | `save-queue` | One save queue; writes joined after the run, not in GPUI's 200 ms | Planned |
+| S10 | `data-folder-lock` | A lock on the data folder on every system | Planned |
+| S11 | `settings-lenient` | JSON with comments, a toast on an unreadable file, file watching | Planned |
+| S12 | `ledger-coverage` | The stage ledger covers manifests, assets, locales, templates | Planned |
+| S13 | `tooling-stage` | Whether `tooling/` has a stage | Decision |
+| S14 | `zed-pin-procedure` | Write and run once the GPUI/Zed pin upgrade | Planned |
+| S15 | `release-tags` | Tagged releases, `update` by tag, a changelog, stable or unstable API | Planned |
+| S16 | `standalone-app` | An application in its own repository, depending on YARD by tag | Planned |
+| S17 | `three-system-checks` | Runner checks on macOS, Linux, and Windows again | Decision (Actions quota) |
+| S18 | `logging-tests-merge` | Logging tests in one binary per crate, asserting groups not wording | Planned |
+| S19 | `docs-drift` | Docs back in line with the code | Planned |
