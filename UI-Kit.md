@@ -48,6 +48,9 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | `ListSeparator` | Visual divider between list sections |
 | `TextInput::new(window, cx)` | Entity with `.placeholder(text)`, `.text()`, `.set_text(text, cx)`; emits `TextInputEvent::Changed` and `Confirmed` |
 | `TextArea::new(window, cx)` | Multi-line input that wraps and scrolls vertically: `.label(..)`, `.placeholder(..)`, `.rows(n)` (default 3), `.read_only(bool)`, `.text()`, `.set_text(text, cx)` (caret at the end, view at the top); same `TextInputEvent`s, `Confirmed` from `cmd-enter`/`ctrl-enter`. Keys are bound at startup (`yard_ui::bind_text_area_keys`). Screen readers get its value, its lines as text runs, and its selection, both ways. See `docs/src/development/text-area.md` |
+| `Checkbox::new(id, label, CheckState)` | In dev (#56, under review). `CheckState::{Unchecked, Checked, Indeterminate}`; `.description(..)`, `.disabled(bool)`, `.on_change(..)`; the label is drawn and clickable; `Indeterminate` goes to `Checked`. See `docs/src/development/form-controls.md` |
+| `RadioGroup::new(id, label)` | In dev (#56, under review). `.option(id, label)`, `.option_disabled(..)`, `.selected(Option<usize>)`, `.horizontal()`, `.show_label(bool)`, `.disabled(bool)`, `.on_change(..)`; one tab stop, arrows move, check, and wrap |
+| `Switch::new(id, label, on)` | `.on_toggle(..)`, `.disabled(bool)`, `.description(..)`, `.show_label(bool)` (draws the label beside the track; off by default) |
 | `ScrollArea::new(id, &ScrollHandle)` | Scrollable vertical container with Zed scrollbar |
 | `ScrollList::new(id, count, &UniformListScrollHandle, rows)` | Virtualized uniform-height list rendering visible ranges |
 
