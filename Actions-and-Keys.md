@@ -62,6 +62,7 @@ See `docs/src/development/keyboard-navigation.md`.
 | `CommandPalette` | Open command palette modal |
 | `TextInput` | Focused `yard_ui::TextInput` |
 | `TextArea` | Focused `yard_ui::TextArea` |
+| `NumberField` | Focused `yard_ui::NumberField`: `up`/`down` step, `pageup`/`pagedown` take a large step (bound at startup) |
 | `<extension>` | Set via `.key_context("<name>")` on a view element tracking `yard_shell::focus_handle(cx, &node)` |
 
 ## Keyboard layouts
