@@ -49,7 +49,7 @@ See [[Window regions|Window-Regions]].
 
 See `docs/src/development/keyboard-navigation.md`.
 
-`yard_ui::bind_text_input_keys` binds standard single-line editing, selection, clipboard, and undo/redo shortcuts in the `TextInput` context. `yard_ui::bind_text_area_keys` (in dev, #55) binds the multi-line keys in the `TextArea` context: `enter` for a new line, `cmd-enter`/`ctrl-enter` to confirm, row, page, and text movement, word deletion, clipboard, and undo/redo (table in `docs/src/development/text-area.md`).
+`yard_ui::bind_text_input_keys` binds standard single-line editing, selection, clipboard, and undo/redo shortcuts in the `TextInput` context. `yard_ui::bind_text_area_keys`, called by `yard_app` at startup, binds the multi-line keys in the `TextArea` context: `enter` for a new line, `cmd-enter`/`ctrl-enter` to confirm, row, page, and text movement, word deletion, clipboard, and undo/redo (table in `docs/src/development/text-area.md`).
 
 ![The command palette listing shell actions and key hints](images/palette.png)
 
@@ -61,7 +61,7 @@ See `docs/src/development/keyboard-navigation.md`.
 | `ModalLayer` | Active modal overlay |
 | `CommandPalette` | Open command palette modal |
 | `TextInput` | Focused `yard_ui::TextInput` |
-| `TextArea` | Focused `yard_ui::TextArea` (in dev, #55) |
+| `TextArea` | Focused `yard_ui::TextArea` |
 | `<extension>` | Set via `.key_context("<name>")` on a view element tracking `yard_shell::focus_handle(cx, &node)` |
 
 ## Keyboard layouts
