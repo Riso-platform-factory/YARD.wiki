@@ -74,6 +74,20 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | `ModalView` (trait) | Implement on views opened via `ext.toggle_modal`; `dims_background(&self) -> bool` defaults to `false` |
 | `Toast::new(ToastKind, text)` | `.action(label, on_click)`; `ToastKind`: `Info`, `Warning`, `Error` |
 
+## Menus and popovers
+
+| Item | Builders / Methods |
+|---|---|
+| `Menu::new(id)` | `.action(label, Box<dyn Action>, Option<FocusHandle>)`, `.action_disabled(..)`, `.entry(label, \|window, cx\| ..)`, `.check(label, checked, ..)`, `.header(label)`, `.separator()`, `.submenu(label, \|menu\| ..)` (one level); `.open(window, cx, position)`. Keys: arrows wrap and skip headers, separators, and disabled rows; `home`/`end`; type-ahead; `right`/`left` for the submenu; `enter`/`space` run; `escape`, `tab`, `shift-tab` close. A menu, a menu row with its checked and disabled state, and the selected row as the active descendant for screen readers |
+| `.context_menu(\|menu, window, cx\| ..)` | On any element with an id and a role (`ContextMenuExt`): right-click, Control-click on macOS, `shift-f10`, and the Menu key on Windows and Linux open it at the pointer, or at the caret in a text input |
+| `MenuButton::new(id, label)` | `.menu(\|window, cx\| Menu)`; opens on click, `enter`, `space`, `down`; a second click closes it |
+| `Popover::new(id, trigger, \|window, cx\| view)` | Anchors any `ManagedView` to its trigger; focus moves in and back; closes on `escape`, a click outside, focus leaving it, or the view's `DismissEvent`; at least 200 px wide |
+| Text inputs | `TextInput`, `TextArea`, `TextField`, and `NumberField` have Undo, Redo, Cut, Copy, Paste, and Select All on right-click, enabled per mode (read-only, masked, disabled, composing); `.context_menu(false)` turns it off, `.extend_context_menu(\|menu, window, cx\| ..)` adds items after the defaults |
+
+One overlay per window: opening a menu, a popover, or a bar-item popup closes the others, and a modal closes them. A context menu opened inside a popover stays above it. Placement keeps an 8 px margin, flips at the window's edges, and never covers the pointer. See `docs/src/development/context-menu.md`.
+
+AccessKit at YARD's pin does not pass the `ShowContextMenu` action to the system, so VoiceOver's VO-Shift-M does nothing: screen reader users open menus with `shift-f10`.
+
 ## Frame, container primitives, and theme helpers
 
 | Item | Purpose |

@@ -53,6 +53,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `hide_toast(window, cx)` | Dismisses the active toast on `window` |
 | | `toggle_modal::<V: yard_ui::ModalView>(window, cx, build)` | Opens or closes modal `V` on `window` |
 | | `hide_modal(window, cx)` | Closes any open modal on `window` |
+| | `show_context_menu(window, cx, position, menu: yard_ui::Menu)` | Opens a menu at `position` in the window's overlay, for a view that draws its own targets; closes any other menu, popover, or bar-item popup |
 | | `prompt(Prompt, window, cx, on_answer)` | Shows a native OS prompt and passes `Option<usize>` to `on_answer` |
 | File dialogs | `choose_paths(gpui::PathPromptOptions, cx, on_paths)` | Shows the system's open dialog and passes `Option<Vec<PathBuf>>` to `on_paths` |
 | | `choose_new_path(&directory, suggested_name, cx, on_path)` | Shows the system's save dialog in `directory` and passes `Option<PathBuf>` to `on_path`; nothing is written |
