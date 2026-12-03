@@ -89,7 +89,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 55 | `text-area` | A multi-line text input in `yard_ui`: wrapping, vertical scroll, selection, clipboard, undo, IME, an AccessKit value, and the same events as `TextInput` | L | Done (`8781c7c`) |
 | 56 | `form-controls` | `Checkbox`, `RadioGroup`, a bordered `TextField` (label, help, error, disabled, read-only, password mask, length limit) around `TextInput`, `NumberField`, and `Slider`, each with roles, focus, and Space/Enter | M | Done (`539e017`) |
 | 57 | `context-menu` | Right-click menus and popover menus built from actions (`Extension`-level and per element), a general `Popover` anchored to any element, and a default cut/copy/paste menu on text inputs | M | Done (`4f88e02`) |
-| 58 | `app-menu-bar` | On Linux and Windows, draws the application's menus (the same `set_menus` value) in the title bar, with Alt access keys and keyboard traversal | M | Planned |
+| 58 | `app-menu-bar` | On Linux and Windows, draws the application's menus (the same `set_menus` value) in the title bar, with Alt access keys and keyboard traversal | M | In progress: part A (the drawn bar) committed (`19994bf`); part B (the keyboard) next |
 | 59 | `data-table` | A virtualized table: typed columns, resize, sort indicator, single and multiple row selection, keyboard movement, cell renderers, copy | L | Planned |
 | 60 | `rich-text` | Styled text in `yard_ui`: weight, italic, code spans, links that open through `open_url`, truncation, and selectable text with copy; then Markdown rendered with it, and the code font | L | Planned |
 | 61 | `virtual-list` | A virtualized list of variable-height rows (GPUI `list`), with scroll-to-end, keep-at-bottom, and a two-axis `ScrollArea` | S–M | Planned |
@@ -111,6 +111,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | Planned |
 | 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | Planned |
 | 79 | `printing` | Print and export to PDF for a view | L | Planned |
+| 80 | `ui-design-rules` | Zed's visual rules for YARD: named spacing and type roles, one raised frame, one menu row specification, controls drawn from the scale, Zed's icons only, a tour card template, and a source check | M | In progress: part A (the kit and Zed's icons) done (`2f97e9c`); part B (the tours) next |
 
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
 

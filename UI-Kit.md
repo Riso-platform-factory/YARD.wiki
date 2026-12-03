@@ -1,5 +1,7 @@
 # UI Kit
 
+Every screen follows the [UI design rules](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/ui-design-rules.md): spacing from `yard_ui::Space` (Zed's `DynamicSpacing`), text from the type scale, colors from theme tokens, one raised frame for menus and popovers, and Zed's icons through `yard_ui::Icon`, never text glyphs such as `›`, `✓`, or `☰`.
+
 This reference lists the public components, variants, builders, and theme helpers exported by `yard_ui`, which wraps Zed's GPL `ui` and `theme` crates behind YARD types.
 
 Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded colors, font families, or pixel font sizes. Run `UI_GALLERY=all cargo run -p yard dev` (after wiring `examples/ui_gallery`) to preview every widget.
@@ -20,7 +22,7 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | Item | Builders / Variants |
 |---|---|
 | `Icon::new(icon)` | `.size(IconSize)`, `.color(TextColor)`; `icon` is an `IconName` or an `IconId` |
-| `IconName` | `Check`, `ChevronDown`, `ChevronRight`, `Close`, `GenericClose`, `GenericMaximize`, `GenericMinimize`, `GenericRestore`, `Info`, `Plus`, `Warning`, `XCircle` |
+| `IconName` | `Check`, `ChevronDown`, `ChevronRight`, `Close`, `GenericClose`, `GenericMaximize`, `GenericMinimize`, `GenericRestore`, `Dash`, `Info`, `Menu`, `Plus`, `ThreadsSidebarLeftOpen`, `ThreadsSidebarLeftClosed`, `ThreadsSidebarRightOpen`, `ThreadsSidebarRightClosed`, `Warning`, `XCircle`; every SVG is Zed's file of the same name, byte for byte |
 | `IconId` | Names any icon: built-in `yard.<name>` (`yard.close`), registered `<extension>.<name>`; `yard_ui::icon_id(cx, "<id>")`, `.as_str()` |
 | `IconSize` | `Indicator`, `XSmall`, `Small`, `Medium` (default), `XLarge` |
 | `Button::new(id, label)` | `.style(ButtonStyle)`, `.size(ButtonSize)`, `.layer(ElevationIndex)`, `.disabled(bool)`, `.toggle_state(bool)`, `.selected_style(ButtonStyle)`, `.start_icon(icon)`, `.end_icon(icon)`, `.tooltip(...)`, `.on_click(...)` |
