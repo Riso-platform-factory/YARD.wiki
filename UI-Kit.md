@@ -1,6 +1,6 @@
 # UI Kit
 
-Every screen follows the [UI design rules](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/ui-design-rules.md): spacing from `yard_ui::Space` (Zed's `DynamicSpacing`), text from the type scale, colors from theme tokens, one raised frame for menus and popovers, and Zed's icons through `yard_ui::Icon`, never text glyphs such as `›`, `✓`, or `☰`.
+Every screen follows the [UI design rules](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/ui-design-rules.md): spacing from `yard_ui::Space` (Zed's `DynamicSpacing`), text from the type scale, colors from theme tokens, one raised frame for menus and popovers, and Zed's icons through `yard_ui::Icon`, never text glyphs such as `›`, `✓`, or `☰`. A section heading is a small muted label with a quiet divider under it, as in Zed's settings; the page or card title is a small `Headline`.
 
 This reference lists the public components, variants, builders, and theme helpers exported by `yard_ui`, which wraps Zed's GPL `ui` and `theme` crates behind YARD types.
 
