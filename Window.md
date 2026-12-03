@@ -62,3 +62,15 @@ Linux and Windows draw no menu bar; the actions work from their keys and the com
 ## Saved windows
 
 The main window saves its bounds and display to `data/window.json`, and all open windows save their bounds, named layout, and user layers to `data/session.json` for restoration on launch. See [[Extension API|Extension-API]].
+
+
+## The application menu bar
+
+On Linux and Windows, YARD draws your application's menus (the same value you pass to `set_menus`) at the start of the title bar; on macOS they stay in the system menu bar. Nothing to call: the shell does it.
+
+- **Access keys.** Mark one with `&` in a label (`&File`, `E&xit`; `&&` is a literal `&`). Unmarked labels get the first free letter. The marks are removed on macOS.
+- **Keys.** `f10` or a lone `alt` tap enters the bar; `alt-<letter>` opens a menu; arrows move; `escape` leaves in two steps; running an item returns focus to where it was. Your own bindings for `f10` or `alt-<letter>` win.
+- **Narrow windows.** The bar collapses into one "Application menu" button that still reaches every command.
+- **Availability.** An action that is not available in the focused context is drawn disabled (Edit → Copy without a focused text input).
+
+The contract is `docs/src/development/app-menu-bar.md`.
