@@ -111,3 +111,16 @@ AccessKit at YARD's pin does not pass the `ShowContextMenu` action to the system
 
 ![Split pane beside a yard.tabs container](images/tabs.png)
 
+
+
+## Data table
+
+`DataTable::new(id, name, rows, |row| row.id, columns, SelectionMode::Multiple, cx)` shows a snapshot of your records. Each `Column::new(id, title, |row| &row.value)` is typed by its value and can add `.comparator(..)` (sortable), `.formatter(..)` (the text used for copy and screen readers), `.renderer(..)` (display only), `.width(step, initial, minimum)`, and `.resizable(bool)`; `.erase()` lets columns of different types share a table.
+
+- Only the visible rows are built, so 100,000 rows are fine; wide tables scroll sideways with the header.
+- One tab stop; arrows, pages, row ends, and corner keys move the active cell; click, `shift`-click, and `cmd`/`ctrl`-click select rows; a header click sorts (stable, ascending → descending → original).
+- `cmd-c`/`ctrl-c` and the context menu copy the selected rows as tab-separated values from the formatters.
+- Observe `TableSelectionChanged` and `TableSortChanged`; read `selected_rows()`, `active_cell()`, `sort()`, and `column_width(id)`; replace rows with `set_rows(..)` (selection kept by id).
+- Screen readers get a grid with headers, rows, cells, and the sorted direction; some properties are dropped by the platform adapters at YARD's pin (see the contract).
+
+The contract is `docs/src/development/data-table.md`; `examples/data_table_tour` shows every case.
