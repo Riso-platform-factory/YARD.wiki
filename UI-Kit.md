@@ -2,6 +2,11 @@
 
 Every screen follows the [UI design rules](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/ui-design-rules.md): spacing from `yard_ui::Space` (Zed's `DynamicSpacing`), text from the type scale, colors from theme tokens, one raised frame for menus and popovers, and Zed's icons through `yard_ui::Icon`, never text glyphs such as `›`, `✓`, or `☰`. A section heading is a small muted label with a quiet divider under it, as in Zed's settings; the page or card title is a small `Headline`.
 
+**Checks and the baseline.** `cargo test -p yard --test ui_rules` refuses raw pixels, literal colors, and ad hoc text sizes in drawing code; an allowed case is marked `// ui-rules: <reason>`. `examples/ui_gallery` shows every component with its states, and `cargo xtask gallery-baseline` captures the pages in One Light and One Dark into `examples/ui_gallery/baseline/`. A kit change is reviewed against those images and captures them again.
+
+**Tour cards.** `Card`, `CardScroll`, `SectionHeader`, `FormRow`, `ActionRow`, and `StatusLine` build a screen that follows the rules: a small `Headline` title, a section heading per group, the group's status line inside it, framed text entry, and a long card that scrolls and reveals the focused control's group.
+
+
 This reference lists the public components, variants, builders, and theme helpers exported by `yard_ui`, which wraps Zed's GPL `ui` and `theme` crates behind YARD types.
 
 Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded colors, font families, or pixel font sizes. Run `UI_GALLERY=all cargo run -p yard dev` (after wiring `examples/ui_gallery`) to preview every widget.

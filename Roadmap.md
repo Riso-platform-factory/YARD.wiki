@@ -111,7 +111,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | Planned |
 | 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | Planned |
 | 79 | `printing` | Print and export to PDF for a view | L | Planned |
-| 80 | `ui-design-rules` | Zed's visual rules for YARD: named spacing and type roles, one raised frame, one menu row specification, controls drawn from the scale, Zed's icons only, a tour card template, and a source check | M | In progress: part A (the kit and Zed's icons) done (`2f97e9c`); part B (every tour on the card template) done (`5cca6dc`, `3460eed`); C (the source check and the gallery baseline) next |
+| 80 | `ui-design-rules` | Zed's visual rules for YARD: named spacing and type roles, one raised frame, one menu row specification, controls drawn from the scale, Zed's icons only, a tour card template, and a source check | M | Done (`2f97e9c`, `5cca6dc`, `3460eed`, `d7f8cb6`) |
 
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
 
