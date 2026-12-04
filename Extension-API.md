@@ -49,8 +49,8 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `item_tabs::<M: ItemTabs>(cx, node)` | Binds a `yard.tabs` node to `M` with close and `+` tab actions |
 | Keys & actions | `bind_keys(cx, &[(keys, Box<dyn Action>, context)])` | Registers default keybindings; invalid entries log `ERROR` and skip |
 | | `on_action::<A>(cx, \|&A, &mut Window, &mut App\| ...)` | Registers a window-wide handler for an action in `<extension>::*` |
-| Window frame | `show_toast(toast: yard_ui::Toast, window, cx)` | Shows a toast on `window` |
-| | `hide_toast(window, cx)` | Dismisses the active toast on `window` |
+| Window frame | `show_toast(toast: yard_ui::Toast, window, cx)` | Queues a toast on `window`: one shows at a time, the others wait in order (at most 20) |
+| | `hide_toast(window, cx)` | Dismisses the visible toast on `window`; the next one waiting appears |
 | | `toggle_modal::<V: yard_ui::ModalView>(window, cx, build)` | Opens or closes modal `V` on `window` |
 | | `hide_modal(window, cx)` | Closes any open modal on `window` |
 | | `show_context_menu(window, cx, position, menu: yard_ui::Menu)` | Opens a menu at `position` in the window's overlay, for a view that draws its own targets; closes any other menu, popover, or bar-item popup |
@@ -105,7 +105,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | `selected_tab(cx, tabs) -> Option<NodeId>` | Selected child ID in a `yard.tabs` node |
 | `shown_layout(cx, window) -> SharedString` | Active layout name (`yard.default` or `<extension>.<name>`) |
 | `user_layer_len(cx)`, `window_user_layer_len(window, cx)` | Number of recorded user-layer operations |
-| `has_toast(window, cx)`, `has_modal(window, cx)` | Whether `window` displays a toast or modal |
+| `has_toast(window, cx)`, `has_modal(window, cx)` | Whether `window` displays a toast or modal; `toast_waiting_count(window, cx)` counts the toasts waiting |
 | `inspect(cx) -> Vec<NodeInfo>`, `observe_layout(cx, f)` | Inspects the body layout tree and subscribes to layout changes |
 | `is_window_edited(window, cx) -> bool` | Whether any extension marked `window` as edited |
 | `set_data_file(cx, path)`, `set_http_client(cx, client)`, `set_secret_store(cx, store)` | Called once by the startup (`yard_app`); tests use `yard_test::TestApp` instead |

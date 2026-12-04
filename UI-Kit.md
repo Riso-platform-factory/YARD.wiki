@@ -79,7 +79,7 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | `ModalFooter::new()` | `.start_slot(el)`, `.end_slot(el)` |
 | `ModalSurface::new()` | Padding-free elevated modal surface |
 | `ModalView` (trait) | Implement on views opened via `ext.toggle_modal`; `dims_background(&self) -> bool` defaults to `false` |
-| `Toast::new(ToastKind, text)` | `.action(label, on_click)`; `ToastKind`: `Info`, `Warning`, `Error` |
+| `Toast::new(ToastKind, text)` | `.action(label, on_click)`; `ToastKind`: `Info`, `Warning`, `Error`. Toasts queue per window: each gets ten seconds from when it appears, paused while hovered or focused or while the window is inactive; the Focus Toast palette command reaches its buttons. To keep only the latest status, call `hide_toast` before `show_toast` |
 
 ## Menus and popovers
 
@@ -181,3 +181,12 @@ The contract is `docs/src/development/tree-view.md`; `examples/tree_view_tour` s
 - Your own images: start with `yard_app::run_with_assets(app, extensions, menus, catalogs, ApplicationAssets::new("myapp/", Arc::new(MyAssets)))`; names under `myapp/` come from your source, `icons/` stays YARD's.
 
 The contract is `docs/src/development/images.md`; `examples/images_tour` shows every case.
+
+## Progress, spinners, callouts, badges, and empty states
+
+- `ProgressBar::new(id, "Uploading", Progress::Determinate { value, max })` (or `Progress::Indeterminate`) and `Spinner::new(id, "Loading")`: still when reduced motion is on, with their label carrying the meaning; screen readers get a progress indicator with its value.
+- `Callout::new(id, Severity::Warning, "Storage is nearly full")` with an optional body, one action, and dismiss; it stays until you remove it; `.announce_politely()` or `.announce_urgently()` to have it read out.
+- `Badge::count(id, 120, "unread messages")` shows `99+` and is read as the full count.
+- `EmptyState::new(id, "No results")` with an optional icon, body, and one button.
+
+The contract is `docs/src/development/feedback.md`; `examples/feedback_tour` shows every case.
