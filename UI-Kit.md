@@ -61,7 +61,7 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | `Switch::new(id, label, on)` | `.on_toggle(..)`, `.disabled(bool)`, `.description(..)`, `.show_label(bool)` (draws the label beside the track; off by default) |
 | `NumberField::new(window, cx)` | `.label`, `.help`, `.range(min, max)` (ends rounded inward to the precision), `.step`, `.large_step`, `.precision(u8)`, `.value(f64)`; free typing, commit on enter or blur (invalid text reverts), `up`/`down`/`pageup`/`pagedown`, mouse-only −/+ buttons, the wheel ignored; emits `NumberFieldEvent::{Changed, Confirmed}`; a spin button to screen readers. See `docs/src/development/form-controls.md` |
 | `Slider::new(id, label, value)` | `.range` (default 0–100), `.step` (1), `.large_step`, `.disabled`, `.on_change(..)`, `.on_change_end(..)`; arrows, Page Up/Down, Home/End; every path snaps to the grid |
-| `ScrollArea::new(id, &ScrollHandle)` | Scrollable vertical container with Zed scrollbar |
+| `ScrollArea::new(id, &ScrollHandle).axes(ScrollAxes::Both)` | Scroll container with Zed scrollbars: `Vertical` (the default), `Horizontal`, or `Both`; one axis per wheel event, and a nested area hands the wheel to its parent at its edge |
 | `ScrollList::new(id, count, &UniformListScrollHandle, rows)` | Virtualized uniform-height list rendering visible ranges |
 
 ![UI gallery list tab showing headers, items, and separators](images/gallery-list.png)
@@ -145,3 +145,15 @@ RichText::new()
 - Screen readers get a label (or a group with a `Link` per visible link), and for selectable text a read-only document with its text, selection, and links.
 
 The contract is `docs/src/development/rich-text.md`; `examples/rich_text_tour` shows every case.
+
+## Virtual list
+
+`cx.new(|cx| VirtualList::new(id, name, count, |index, cx| item_id(index), |index, item, window, cx| VirtualListRow::new(row(index)).aria_label(label(index)), cx))` shows a list of rows of any height (a chat, a log, search results) without copying them: you give a count, a unique stable id per index, and a builder.
+
+- Only the visible rows are built, so 100,000 rows are fine. Rows are at least one spacing step tall and hold no focusable controls; keep lasting row state in your model.
+- Change it with `push(n)`, `splice(range, n)`, `prepend_keeping_position(n)` (older messages above, without moving the view), and `reset(count)`; tell it a row's height changed with `remeasure_item(i)`. `set_estimated_item_height(Some((Space::S24, 1.0)))` makes the scrollbar proportional before rows are measured.
+- `set_keep_at_bottom(true)` follows the end as rows arrive; scrolling up stops it, and scrolling back to the end, `end`, or `scroll_to_end()` resumes it. Observe `VirtualListEvent::FollowChanged` to show a "Jump to bottom" button.
+- One tab stop with an active row: arrows, page keys, `home`/`end`; `enter`, `space`, or a click emit `VirtualListEvent::Activated { index }`. Read `active_index()`; `scroll_to_item(i)` shows a row even when it was never measured.
+- Screen readers get a list with its count, items with their position and your `aria_label` (or "Item N of M"), and the active item.
+
+The contract is `docs/src/development/virtual-list.md`; `examples/virtual_list_tour` shows every case.
