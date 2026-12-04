@@ -124,3 +124,24 @@ AccessKit at YARD's pin does not pass the `ShowContextMenu` action to the system
 - Screen readers get a grid with headers, rows, cells, and the sorted direction; some properties are dropped by the platform adapters at YARD's pin (see the contract).
 
 The contract is `docs/src/development/data-table.md`; `examples/data_table_tour` shows every case.
+
+## Rich text
+
+`RichText` is built from spans, never parsed from markup or HTML:
+
+```rust
+RichText::new()
+    .text("Run ")
+    .code("cargo xtask update")
+    .text(" and read the ")
+    .span(Span::new("upgrade guide").bold().link("https://example.com/guide"))
+    .text(".")
+```
+
+- Span styles: `.bold()`, `.italic()`, `.bold_italic()`, `.strikethrough()`, `.code()` (the bundled Lilex code font on a quiet chip), `.color(TextColor::..)`, and `.link(url)`; they combine. `plain_text()` gives the text without styles.
+- `.truncate()` keeps one line with an ellipsis; `.max_lines(n)` wraps and ends line `n` with one. A link cut away is no longer clickable, a tab stop, or in the accessibility tree.
+- Links open through YARD's checked `open_url` (allowed schemes only; refusals are logged, never the URL), by click, `tab` then `enter`, or assistive technology; `.on_link(..)` handles them yourself. Hovering shows the hand cursor and the URL. Give a rich text built in a loop an `.id(..)`.
+- `SelectableRichText` is an entity (`cx.new(|cx| SelectableRichText::new(text, window, cx).label("Release notes"))`) the user can select and copy but not edit: drag, double and triple click, `shift`-click, `cmd-a`/`ctrl-a`, `cmd-c`/`ctrl-c`, `escape`, and the keyboard selection keys of `TextArea`. Its context menu has Copy, Copy Link, and Select All; turn it off with `.context_menu(false)` or add items with `.extend_context_menu(..)`; `.on_copy(..)` sees what was copied.
+- Screen readers get a label (or a group with a `Link` per visible link), and for selectable text a read-only document with its text, selection, and links.
+
+The contract is `docs/src/development/rich-text.md`; `examples/rich_text_tour` shows every case.
