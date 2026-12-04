@@ -157,3 +157,15 @@ The contract is `docs/src/development/rich-text.md`; `examples/rich_text_tour` s
 - Screen readers get a list with its count, items with their position and your `aria_label` (or "Item N of M"), and the active item.
 
 The contract is `docs/src/development/virtual-list.md`; `examples/virtual_list_tour` shows every case.
+
+## Tree view
+
+`cx.new(|cx| TreeView::new(id, roots, cx).expect("unique ids").with_aria_label(name).with_selection_mode(TreeSelectionMode::Multiple).with_loader(loader))` (`new` refuses duplicate ids with a `TreeViewError`) shows a tree of `TreeNode { id, label, data, children }`, where `children` is `TreeChildren::Leaf`, `Loaded(nodes)`, or `Lazy` (loaded by your loader on first open). Ids are unique and stable; the label is plain text for screen readers and type-to-find.
+
+- Open branches are flattened into rows of one height; only visible rows are built, so 100,000 nodes are fine. Chevrons and indent guides follow Zed's panels; deep rows in a narrow sidebar keep their chevron.
+- Lazy children: a muted "Loading…" row, an error row that retries, closing or `reload_children(id)` cancels; a few loads run at a time.
+- Selection by id in `None`, `Single`, or `Multiple`, as a table's rows; closing a branch drops its hidden selected nodes. Read `selected_ids()` and `active_id()`; observe `TreeViewEvent` (`ActiveChanged`, `SelectionChanged`, `ExpandedChanged`, `Activated`, `ChildrenLoaded`, `LoadFailed`).
+- Keys: arrows, `left`/`right` close/parent and open/first child, `home`/`end`, page keys, `enter`, `space`, `*` (open siblings), and typing the start of a label to jump. Change it with `set_roots`, `set_children`, `expand`, `collapse`, `expand_all`, `collapse_all`.
+- Screen readers get a tree of items with level, position, open or closed, and selected; the active item's description fills what the platform adapters drop.
+
+The contract is `docs/src/development/tree-view.md`; `examples/tree_view_tour` shows every case.

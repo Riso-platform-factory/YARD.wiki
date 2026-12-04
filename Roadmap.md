@@ -93,7 +93,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 59 | `data-table` | A virtualized table: typed columns, resize, sort indicator, single and multiple row selection, keyboard movement, cell renderers, copy | L | Done (`5f3858c`, `98b90f6`, `174c335`, promoted `9a20c13`) |
 | 60 | `rich-text` | Styled text in `yard_ui`: weight, italic, code spans, links that open through `open_url`, truncation, and selectable text with copy; then Markdown rendered with it, and the code font | L | Done (`ea9bbe7`, `aff9b74`, `4c5f5dd`, promoted `9dbd13b`); Markdown blocks are left for later |
 | 61 | `virtual-list` | A virtualized list of variable-height rows (GPUI `list`), with scroll-to-end, keep-at-bottom, and a two-axis `ScrollArea` | S–M | Done (`cf52c89`, `f53fe41`, `583f71f`, promoted `6f729c0`) |
-| 62 | `tree-view` | A tree in `yard_ui`: disclosure, indent guides, lazy children, selection, arrow keys, type-to-find | M | Planned |
+| 62 | `tree-view` | A tree in `yard_ui`: disclosure, indent guides, lazy children, selection, arrow keys, type-to-find | M | Done (`5b21257`, `ed47a2b`, `a8010b2`, promoted `34fedff`) |
 | 63 | `images` | `yard_ui::Image` and `Avatar` over GPUI's `img` (bytes, file, URL through `yard_http`, cached in the cache folder), an asset source the application adds to beside `yard_ui::Assets`, and images in tests | M | Planned |
 | 64 | `icon-set` | Bundles a permissively licensed icon set (for example Lucide, ISC) as built-in `yard.*` icons, in place of 12 | S | Planned |
 | 65 | `feedback` | `ProgressBar` (determinate and indeterminate), `Spinner`, `Callout`, `Badge`, an empty-state block, and a toast queue so a second toast does not erase the first | S–M | Planned |
