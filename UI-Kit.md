@@ -169,3 +169,15 @@ The contract is `docs/src/development/virtual-list.md`; `examples/virtual_list_t
 - Screen readers get a tree of items with level, position, open or closed, and selected; the active item's description fills what the platform adapters drop.
 
 The contract is `docs/src/development/tree-view.md`; `examples/tree_view_tour` shows every case.
+
+## Images and avatars
+
+`Image::new(ImageSource::Asset("myapp/logo.png".into())).alt("Company logo").size(Space::S48, Space::S48)` draws an image; `ImageSource` is `Bytes`, `File`, `Asset` (a name in your application's assets), or `Url` (HTTPS only). You must call `.alt(text)` or `.decorative()` before it can be drawn.
+
+- `.fit(ObjectFit::Cover)` (default `Contain`); a quiet placeholder while it loads and a fallback icon if it fails, at the same size (`.with_loading(..)` and `.with_fallback(..)` to supply your own).
+- Formats: PNG, JPEG, GIF and WebP (first frame); SVG only from your own assets. Limits: 32 MiB of input, 4096 px a side, 32 MiB of pixels.
+- URLs are loaded by YARD through the shared HTTP client (redirects checked, 8 MiB at most, content type checked) and cached in the cache folder (`images/v1`, 24 h, stale copies used offline, 128 MiB); no URL appears in the image logs.
+- `Avatar::new("Ada Lovelace").image(source).size(AvatarSize::Medium)` shows a round photo, or up to two initials, or a person icon.
+- Your own images: start with `yard_app::run_with_assets(app, extensions, menus, catalogs, ApplicationAssets::new("myapp/", Arc::new(MyAssets)))`; names under `myapp/` come from your source, `icons/` stays YARD's.
+
+The contract is `docs/src/development/images.md`; `examples/images_tour` shows every case.
