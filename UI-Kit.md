@@ -190,3 +190,11 @@ The contract is `docs/src/development/images.md`; `examples/images_tour` shows e
 - `EmptyState::new(id, "No results")` with an optional icon, body, and one button.
 
 The contract is `docs/src/development/feedback.md`; `examples/feedback_tour` shows every case.
+
+## Dropped files and drags between components
+
+- `FileDropTarget::new(id, "Attachments").with_suffixes(["png", "jpg"]).with_folders(true)` accepts files dragged in from the system's file manager, and has a "Choose files" button (and "Choose folder" when it takes folders) that goes through the same checks. While dragging, only the innermost target lights up (`drop_target_background`, `drop_target_border`) and says whether it will accept, from the suffixes alone. A drop of at most 256 paths is checked off the UI thread with a time limit; an accepted batch arrives once as `FilesDropped { paths }`, a batch with anything refused is refused whole. Paths are kept as the system gives them.
+- Drags inside a window: `ComponentDragSource::new(DragPayload::new(id, kind), preview).with_move_targets(targets)` and `ComponentDropTarget::new(id, label).accepts::<T>()` (with optional hover and drop checks). The payload carries an id, never the content. The innermost target that takes the type gets both the hover and the drop; `escape`, a release outside, or an unmount cancels. Every source has a "Move to…" button that runs the same move from the keyboard.
+- Results are announced politely every time; logs carry counts and results, never paths, names, or payloads.
+
+The contract is `docs/src/development/clipboard-dnd.md`; `examples/clipboard_dnd_tour` shows every case.

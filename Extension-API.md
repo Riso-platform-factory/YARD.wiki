@@ -63,6 +63,8 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Data store | `migrate_data(cx, &'static [&'static str])` | Runs this extension's schema steps on the application's SQLite file, once each, in order |
 | | `read_data(cx, \|&Db\| -> rusqlite::Result<T>) -> Task<Result<T, DataError>>` | Reads on the database thread; only this extension's tables (`<extension>__*`) |
 | | `write_data(cx, \|&Db\| -> rusqlite::Result<T>) -> Task<Result<T, DataError>>` | Writes in one transaction on the database thread |
+| Clipboard | `read_clipboard(cx, ClipboardKind::Text / Image / Files) -> Result<Option<ClipboardValue>, ClipboardRefusal>` | Reads the clipboard, only in answer to a Paste the user asked for; `None` when it holds nothing of that kind |
+| | `write_clipboard(cx, ClipboardValue::Text(..) / Image(png) / Files(paths)) -> Result<(), ClipboardRefusal>` | Copies after checking limits (text 4 MiB, PNG 16 MiB and 8192 px a side, 256 paths); a refused write leaves the clipboard unchanged. File lists, and images on Linux, are `Unavailable` with the pinned GPUI |
 | Close guard | `on_close_request(cx, \|CloseIntent, &mut Window, &mut App\| -> CloseDecision)` | One guard per extension, asked before a window closes or the application quits: `Allow`, `Cancel`, `Wait(Task<bool>)`, or a `Prompt` |
 | | `set_window_edited(window, edited, cx)` | Marks a window as having this extension's unsaved work (the macOS close-button dot) |
 | HTTP | `http_client(cx) -> yard_http::HttpClient` | The shared client: system certificates, the `network.proxy` setting, logged per request with this extension as the caller |
