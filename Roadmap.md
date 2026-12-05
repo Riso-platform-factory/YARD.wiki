@@ -59,11 +59,11 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 33 | `keyboard-navigation` | Tab and Shift+Tab through controls, focus rings, Space and Enter, focus kept in modals, arrows in tab bars, lists, and toolbars ([[Actions and keys|Actions-and-Keys]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 34 | `a11y-preferences` | High contrast, reduced motion, and text scaling from the OS ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 35 | `keyboard-layouts` | Key bindings that work on non-US keyboard layouts | Done (7746d82): default shortcuts follow the keyboard layout; rebuilt on a layout change. Checked on macOS (US) |
-| 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | Planned |
-| 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | Planned |
-| 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | Planned |
-| 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | Planned |
-| 40 | `bidi-rtl` | Bidirectional text editing and right-to-left layout | Planned |
+| 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | In progress |
+| 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | In progress |
+| 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | In progress |
+| 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | In progress |
+| 40 | `bidi-rtl` | Bidirectional text editing and right-to-left layout | Blocked (waits for GPUI BiDi geometry) |
 | 41 | `theme-color-registry` | Extensions register their own colors with light, dark, and high-contrast defaults; users override single colors in settings ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 42 | `vscode-themes` | VS Code color themes load beside Zed's; extensions ship themes; VS Code's MIT default themes are bundled; themes reload live ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 43 | `icon-registry` | Extensions register their own SVG icons; product icon themes replace icons by id, chosen with `theme.product_icon_theme` ([[UI kit|UI-Kit]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
@@ -99,18 +99,18 @@ From an independent functional review: the platform services are good on macOS, 
 | 65 | `feedback` | `ProgressBar` (determinate and indeterminate), `Spinner`, `Callout`, `Badge`, an empty-state block, and a toast queue so a second toast does not erase the first | S–M | Done (`3004d8e`, `0aa5623`, `c88fcae`, promoted `3c5638c`) |
 | 66 | `clipboard-dnd` | A clipboard API on the handle (text, image, files), a drop target for files dragged from the OS into a component, and drag between components; logged, with no content in the logs | M | Done (`e69324e`, `e9e9513`, `c6f836b`, `d701fcb`, promoted `ed92bdb`) |
 | 67 | `background-jobs` | Named jobs on the handle: run off the UI thread inside a lifecycle group, report progress, cancel, show in the status bar, and hold quit until they finish or are cancelled | M | In progress |
-| 68 | `window-options` | Application and per-window options: minimum and initial size, a fullscreen action with its menu item, always on top, and the window title per window | S | Planned |
-| 69 | `websocket` | A WebSocket and server-sent-events client that uses the shared TLS and proxy settings, logged as `yard_http` is, with a fake for tests | M | Planned |
-| 70 | `documents` | Recent documents (the system list, an Open Recent menu, the Dock menu and jump list), a per-document dirty state tied to the close guard, file watching, file type filters in dialogs when GPUI has them, and a data folder per extension | M | Planned |
-| 71 | `system-events` | Sleep and wake, power mode, keep-awake, display changes, and online or offline, through the handle with logging | S | Planned |
-| 72 | `dock-taskbar` | Unread badge on the Dock and taskbar, taskbar progress, and an attention request | S–M | Planned |
-| 73 | `undo-stack` | An undo and redo stack per window or document, wired to the Edit menu and its enabled state | S–M | Planned |
-| 74 | `locale-formats` | Numbers, dates, times, relative times, and lists formatted for the locale with ICU4X, and a language list in the settings editor | M | Planned |
-| 75 | `date-pickers` | Date, time, and range pickers in `yard_ui` | M | Planned |
+| 68 | `window-options` | Application and per-window options: minimum and initial size, a fullscreen action with its menu item, always on top, and the window title per window | S | In progress |
+| 69 | `websocket` | A WebSocket and server-sent-events client that uses the shared TLS and proxy settings, logged as `yard_http` is, with a fake for tests | M | In progress |
+| 70 | `documents` | Recent documents (the system list, an Open Recent menu, the Dock menu and jump list), a per-document dirty state tied to the close guard, file watching, file type filters in dialogs when GPUI has them, and a data folder per extension | M | In progress |
+| 71 | `system-events` | Sleep and wake, power mode, keep-awake, display changes, and online or offline, through the handle with logging | S | In progress |
+| 72 | `dock-taskbar` | Unread badge on the Dock and taskbar, taskbar progress, and an attention request | S–M | In progress |
+| 73 | `undo-stack` | An undo and redo stack per window or document, wired to the Edit menu and its enabled state | S–M | In progress |
+| 74 | `locale-formats` | Numbers, dates, times, relative times, and lists formatted for the locale with ICU4X, and a language list in the settings editor | M | In progress |
+| 75 | `date-pickers` | Date, time, and range pickers in `yard_ui` | M | In progress |
 | 76 | `builder-guides` | A guide page under "Building an Application" for each handle API that has only a contract today (data, secrets, tray, notifications, autostart, i18n, close guard, lifecycle, colors, themes, cache, the test kit), UI kit pages for `Switch`, `Dropdown`, and `Toolbar`, and one worked example application in `examples/` | M | Planned |
-| 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | Planned |
-| 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | Planned |
-| 79 | `printing` | Print and export to PDF for a view | L | Planned |
+| 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | In progress |
+| 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | In progress |
+| 79 | `printing` | Print and export to PDF for a view | L | In progress |
 | 80 | `ui-design-rules` | Zed's visual rules for YARD: named spacing and type roles, one raised frame, one menu row specification, controls drawn from the scale, Zed's icons only, a tour card template, and a source check | M | Done (`2f97e9c`, `5cca6dc`, `3460eed`, `d7f8cb6`) |
 
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
