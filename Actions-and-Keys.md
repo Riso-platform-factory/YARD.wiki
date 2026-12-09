@@ -51,6 +51,8 @@ See `docs/src/development/keyboard-navigation.md`.
 
 `yard_ui::bind_text_input_keys` binds standard single-line editing, selection, clipboard, and undo/redo shortcuts in the `TextInput` context. `yard_ui::bind_text_area_keys`, called by `yard_app` at startup, binds the multi-line keys in the `TextArea` context: `enter` for a new line, `cmd-enter`/`ctrl-enter` to confirm, row, page, and text movement, word deletion, clipboard, and undo/redo (table in `docs/src/development/text-area.md`).
 
+Undo and Redo are one pair of commands for the whole application, `yard::Undo` and `yard::Redo` (`cmd-z` and `cmd-shift-z` on macOS; `ctrl-z`, `ctrl-y`, and `ctrl-shift-z` elsewhere), used by the Edit menu, the keys, and the text controls' context menu. A focused text input or text area handles them with its own history. The old names `text_input::Undo`, `text_area::Undo`, and their Redo still work in a user's keymap.
+
 ![The command palette listing shell actions and key hints](images/palette.png)
 
 ## Key contexts
