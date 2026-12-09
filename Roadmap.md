@@ -103,7 +103,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 69 | `websocket` | A WebSocket and server-sent-events client that uses the shared TLS and proxy settings, logged as `yard_http` is, with a fake for tests | M | Done (`799ba93`, `9ffe076`, `5c2de4b`, `dc53f49`, promoted `37f2b54`) |
 | 70 | `documents` | Recent documents (the system list, an Open Recent menu, the Dock menu and jump list), a per-document dirty state tied to the close guard, file watching, file type filters in dialogs when GPUI has them, and a data folder per extension | M | Done (`8c8d337`, `160dfa4`, `4f81532`, `06e4674`, `468cd2b`, promoted `00a7623`); the system recent lists and dialog filters wait for GPUI |
 | 71 | `system-events` | Sleep and wake, power mode, keep-awake, display changes, and online or offline, through the handle with logging | S | Done (`9343d28`, `c84e8df`, `102ee3f`, promoted `1ca6a1d`) |
-| 72 | `dock-taskbar` | Unread badge on the Dock and taskbar, taskbar progress, and an attention request | S–M | In progress |
+| 72 | `dock-taskbar` | Unread badge on the Dock and taskbar, taskbar progress, and an attention request | S–M | Done (`efeb038`, `3f1cd9d`, `113564d`, promoted `8d6f590`) |
 | 73 | `undo-stack` | An undo and redo stack per window or document, wired to the Edit menu and its enabled state | S–M | In progress |
 | 74 | `locale-formats` | Numbers, dates, times, relative times, and lists formatted for the locale with ICU4X, and a language list in the settings editor | M | In progress |
 | 75 | `date-pickers` | Date, time, and range pickers in `yard_ui` | M | In progress |
