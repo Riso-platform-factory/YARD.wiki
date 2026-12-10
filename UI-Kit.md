@@ -1,6 +1,6 @@
 # UI Kit
 
-Every screen follows the [UI design rules](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/ui-design-rules.md): spacing from `yard_ui::Space` (Zed's `DynamicSpacing`), text from the type scale, colors from theme tokens, one raised frame for menus and popovers, and Zed's icons through `yard_ui::Icon`, never text glyphs such as `›`, `✓`, or `☰`. A section heading is a small muted label with a quiet divider under it, as in Zed's settings; the page or card title is a small `Headline`.
+Every screen follows the [UI design rules](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/ui-design-rules.md): spacing from `yard_ui::Space` (Zed's `DynamicSpacing`), text from the type scale, colors from theme tokens, one raised frame for menus and popovers, and the built-in icons (Zed's and Lucide's) through `yard_ui::Icon`, never text glyphs such as `›`, `✓`, or `☰`. A section heading is a small muted label with a quiet divider under it, as in Zed's settings; the page or card title is a small `Headline`.
 
 **Checks and the baseline.** `cargo test -p yard --test ui_rules` refuses raw pixels, literal colors, and ad hoc text sizes in drawing code; an allowed case is marked `// ui-rules: <reason>`. `examples/ui_gallery` shows every component with its states, and `cargo xtask gallery-baseline` captures the pages in One Light and One Dark into `examples/ui_gallery/baseline/`. A kit change is reviewed against those images and captures them again.
 
@@ -27,7 +27,7 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | Item | Builders / Variants |
 |---|---|
 | `Icon::new(icon)` | `.size(IconSize)`, `.color(TextColor)`; `icon` is an `IconName` or an `IconId` |
-| `IconName` | `Check`, `ChevronDown`, `ChevronRight`, `Close`, `GenericClose`, `GenericMaximize`, `GenericMinimize`, `GenericRestore`, `Dash`, `Info`, `Menu`, `Plus`, `ThreadsSidebarLeftOpen`, `ThreadsSidebarLeftClosed`, `ThreadsSidebarRightOpen`, `ThreadsSidebarRightClosed`, `Warning`, `XCircle`; every SVG is Zed's file of the same name, byte for byte |
+| `IconName` | 2,159 built-in icons: Zed's chrome icons (`Check`, `ChevronDown`, `Close`, `Plus`, `Warning`, `Ellipsis`, the window and side bar icons, …), each Zed's file byte for byte, and Lucide 1.89.0 (ISC) for everything else (`Calendar`, `Search`, `Folder`, `Settings`, `Database`, `Bell`, `Clock4`, …), converted to Zed's 16 px grid. Ids are `yard.<snake_case>` (`yard.clock_4`); where both sets have a meaning, Zed's icon is the one. Bundles ship `Lucide-NOTICE` |
 | `IconId` | Names any icon: built-in `yard.<name>` (`yard.close`), registered `<extension>.<name>`; `yard_ui::icon_id(cx, "<id>")`, `.as_str()` |
 | `IconSize` | `Indicator`, `XSmall`, `Small`, `Medium` (default), `XLarge` |
 | `Button::new(id, label)` | `.style(ButtonStyle)`, `.size(ButtonSize)`, `.layer(ElevationIndex)`, `.disabled(bool)`, `.toggle_state(bool)`, `.selected_style(ButtonStyle)`, `.start_icon(icon)`, `.end_icon(icon)`, `.tooltip(...)`, `.on_click(...)` |
