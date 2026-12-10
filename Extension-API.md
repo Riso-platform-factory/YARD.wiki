@@ -154,7 +154,9 @@ YARD shows its own text in the user's language, from the `language` setting (`"l
   - `t_with(cx, "notes.welcome", &[("name", name)])` for `{name}`;
   - `t_count(cx, "notes.items", n)` for a plural: `{"one": "{count} note", "other": "{count} notes"}`, chosen with CLDR rules.
 - **A missing key** shows the English string, then the key itself, and logs a warning.
-- **Not yet:** right-to-left layout, number and date formatting, and translating doc comments in the settings schema.
+- **Your language's name:** a catalog may give its language's own name under the reserved key `"@language"` (`"@language": "Tiếng Việt"`); Settings → Language lists Follow system and every language with a catalog by that name. The application's catalog wins over YARD's and extensions'.
+- **Numbers, dates, times, and lists** in the user's language (ICU4X): `yard_i18n::format_number(cx, value)`, `format_date(cx, date, DateLength::Short|Medium|Long)`, `format_time(cx, time, TimeLength::Short|Medium)` (12 or 24 hour by language), `format_date_time`, `format_relative(cx, target, reference)` ("3 minutes ago", "in 2 hours", "now"), `format_relative_amount(cx, amount, RelativeUnit::Month|Year)`, and `format_list(cx, items)` ("A, B, and C"). Values are civil `chrono` types; convert an instant at the edge with `to_local_date_time`. Each also has a `_for(locale, …)` form. Formatters are cached per kind and length and rebuilt when the language changes.
+- **Not yet:** right-to-left layout, currency, percent, units, parsing, and translating doc comments in the settings schema.
 
 ## Traits and helper types
 

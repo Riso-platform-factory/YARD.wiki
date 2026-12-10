@@ -105,7 +105,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 71 | `system-events` | Sleep and wake, power mode, keep-awake, display changes, and online or offline, through the handle with logging | S | Done (`9343d28`, `c84e8df`, `102ee3f`, promoted `1ca6a1d`) |
 | 72 | `dock-taskbar` | Unread badge on the Dock and taskbar, taskbar progress, and an attention request | S–M | Done (`efeb038`, `3f1cd9d`, `113564d`, promoted `8d6f590`) |
 | 73 | `undo-stack` | An undo and redo stack per window or document, wired to the Edit menu and its enabled state | S–M | Done (`5828fa0`, `783b797`, `ebb7af5`, `a7750e3`, promoted `6330d20`) |
-| 74 | `locale-formats` | Numbers, dates, times, relative times, and lists formatted for the locale with ICU4X, and a language list in the settings editor | M | In progress |
+| 74 | `locale-formats` | Numbers, dates, times, relative times, and lists formatted for the locale with ICU4X, and a language list in the settings editor | M | Done (`041c617`, `8618201`, `d205e03`, promoted `ac923d8`) |
 | 75 | `date-pickers` | Date, time, and range pickers in `yard_ui` | M | In progress |
 | 76 | `builder-guides` | A guide page under "Building an Application" for each handle API that has only a contract today (data, secrets, tray, notifications, autostart, i18n, close guard, lifecycle, colors, themes, cache, the test kit), UI kit pages for `Switch`, `Dropdown`, and `Toolbar`, and one worked example application in `examples/` | M | In progress (guides `f108ee6`; worked example next) |
 | 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | In progress |
