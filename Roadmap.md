@@ -108,7 +108,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 74 | `locale-formats` | Numbers, dates, times, relative times, and lists formatted for the locale with ICU4X, and a language list in the settings editor | M | Done (`041c617`, `8618201`, `d205e03`, promoted `ac923d8`) |
 | 75 | `date-pickers` | Date, time, and range pickers in `yard_ui` | M | Done (`0d4af73`, `e392807`, `602096a`, `7fc41a5`, fixes `941bf74`, `978a501`, promoted `5efdfd9`) |
 | 76 | `builder-guides` | A guide page under "Building an Application" for each handle API that has only a contract today (data, secrets, tray, notifications, autostart, i18n, close guard, lifecycle, colors, themes, cache, the test kit), UI kit pages for `Switch`, `Dropdown`, and `Toolbar`, and one worked example application in `examples/` | M | In progress (guides `f108ee6`; worked example next) |
-| 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | In progress |
+| 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | Done (`a85fe0e`, `fb6b1fc`, `11ca088`, promoted `dc2e862`) |
 | 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | In progress |
 | 79 | `printing` | Print and export to PDF for a view | L | In progress |
 | 80 | `ui-design-rules` | Zed's visual rules for YARD: named spacing and type roles, one raised frame, one menu row specification, controls drawn from the scale, Zed's icons only, a tour card template, and a source check | M | Done (`2f97e9c`, `5cca6dc`, `3460eed`, `d7f8cb6`) |
