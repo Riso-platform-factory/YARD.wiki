@@ -106,7 +106,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 72 | `dock-taskbar` | Unread badge on the Dock and taskbar, taskbar progress, and an attention request | S–M | Done (`efeb038`, `3f1cd9d`, `113564d`, promoted `8d6f590`) |
 | 73 | `undo-stack` | An undo and redo stack per window or document, wired to the Edit menu and its enabled state | S–M | Done (`5828fa0`, `783b797`, `ebb7af5`, `a7750e3`, promoted `6330d20`) |
 | 74 | `locale-formats` | Numbers, dates, times, relative times, and lists formatted for the locale with ICU4X, and a language list in the settings editor | M | Done (`041c617`, `8618201`, `d205e03`, promoted `ac923d8`) |
-| 75 | `date-pickers` | Date, time, and range pickers in `yard_ui` | M | In progress |
+| 75 | `date-pickers` | Date, time, and range pickers in `yard_ui` | M | Done (`0d4af73`, `e392807`, `602096a`, `7fc41a5`, fixes `941bf74`, `978a501`, promoted `5efdfd9`) |
 | 76 | `builder-guides` | A guide page under "Building an Application" for each handle API that has only a contract today (data, secrets, tray, notifications, autostart, i18n, close guard, lifecycle, colors, themes, cache, the test kit), UI kit pages for `Switch`, `Dropdown`, and `Toolbar`, and one worked example application in `examples/` | M | In progress (guides `f108ee6`; worked example next) |
 | 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | In progress |
 | 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | In progress |

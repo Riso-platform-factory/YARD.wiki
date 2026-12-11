@@ -65,6 +65,7 @@ Undo and Redo are one pair of commands for the whole application, `yard::Undo` a
 | `TextInput` | Focused `yard_ui::TextInput` |
 | `TextArea` | Focused `yard_ui::TextArea` |
 | `NumberField` | Focused `yard_ui::NumberField`: `up`/`down` step, `pageup`/`pagedown` take a large step (bound at startup) |
+| `YardDateSegments`, `YardTimeSegments`, `YardDateTrigger`, `YardDateCalendar` | The date, time, and range pickers: segment `left`/`right`/`up`/`down`/`enter`/`escape`; the trigger opens on `enter`, `space`, `down`; the calendar moves with arrows, `home`/`end`, `pageup`/`pagedown` (with `shift`, by year), chooses with `enter`/`space`, closes with `escape`, and `tab` reaches Apply in a range (bound at startup) |
 | `<extension>` | Set via `.key_context("<name>")` on a view element tracking `yard_shell::focus_handle(cx, &node)` |
 
 ## Keyboard layouts
