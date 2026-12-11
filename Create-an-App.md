@@ -91,5 +91,6 @@ Complete the setup in [[Prerequisites]].
 
 - Inspect the workspace layout in [[Project structure|Project-Structure]].
 - Build a feature in [[Write an extension|Write-an-Extension]].
+- Read a whole application: `examples/pocket_tasks` (Pocket Tasks, a small to-do app shaped like what `new-app` creates) stores tasks in the data store, reads a settings section, ships English and Vietnamese, asks before discarding a draft, and has a tray menu; its `README.md` maps each feature to its guide. Run it with `cargo run -p pocket_tasks`. Your own app still lives in `app/<name>/`, never under `examples/`.
 - Package it with `cargo xtask bundle` ([[Bundle for macOS|Bundle-for-macOS]], [[Linux|Bundle-for-Linux]], [[Windows|Bundle-for-Windows]]).
 - Take later YARD fixes with [[Update from YARD|Update-from-YARD]].
