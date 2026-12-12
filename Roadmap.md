@@ -60,9 +60,9 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 34 | `a11y-preferences` | High contrast, reduced motion, and text scaling from the OS ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 35 | `keyboard-layouts` | Key bindings that work on non-US keyboard layouts | Done (7746d82): default shortcuts follow the keyboard layout; rebuilt on a layout change. Checked on macOS (US) |
 | 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | In progress: part A, the policy layer and refusals (`70cb485`); readers, startup, and the editor to come |
-| 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | In progress |
-| 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | In progress |
-| 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | In progress |
+| 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | Planned, contract ready |
+| 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | Planned, contract ready |
+| 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | Planned, contract ready |
 | 40 | `bidi-rtl` | Bidirectional text editing and right-to-left layout | Blocked (waits for GPUI BiDi geometry) |
 | 41 | `theme-color-registry` | Extensions register their own colors with light, dark, and high-contrast defaults; users override single colors in settings ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 42 | `vscode-themes` | VS Code color themes load beside Zed's; extensions ship themes; VS Code's MIT default themes are bundled; themes reload live ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
@@ -70,7 +70,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 44 | `workbench-frame` | Opt-in anchors in the window body that extensions contribute to: Activity Bar, side bars, editor area, and bottom panel; an empty anchor draws nothing ([[Layout]]) | Removed by #54 part A (e503105) |
 | 45 | `sidebar-views` | Merged into #54 `window-bars` | Merged |
 | 48 | `status-bar-items` | Merged into #54 `window-bars` | Merged |
-| 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors | In progress |
+| 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors | Planned, contract ready |
 | 53 | `workbench-arrangement` | The developer arranges the bars in the application's code: whether the title bar, status bar, and panel span the window or sit between the side bars, on each side | Removed by #54 part A (e503105); [[Arrange the layout|Arrange-the-Layout]] now uses `Plain`/`Joined` |
 | 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. The open page may take the middle of the title bar and status bar with tabs and items | Done: part A (e503105) regions and side bar views, part B (3426a12) typed items and popups, part C (bbc2e7c) pages; review closed (67c57df). Checked on macOS; Linux and Windows not run (YARD-testing paused) |
 
