@@ -110,7 +110,7 @@ From an independent functional review: the platform services are good on macOS, 
 | 76 | `builder-guides` | A guide page under "Building an Application" for each handle API that has only a contract today (data, secrets, tray, notifications, autostart, i18n, close guard, lifecycle, colors, themes, cache, the test kit), UI kit pages for `Switch`, `Dropdown`, and `Toolbar`, and one worked example application in `examples/` | M | Done (guides `f108ee6`, Pocket Tasks `8580255`) |
 | 77 | `global-shortcuts` | System-wide shortcuts registered through the handle | M | Done (`a85fe0e`, `fb6b1fc`, `11ca088`, promoted `dc2e862`) |
 | 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | Done on macOS and Windows (`ab6bb92`, `84d6840`, `36546a8`, `ebccfe5`, promoted `a26aee7`); Linux waits for a licence decision |
-| 79 | `printing` | Print and export to PDF for a view | L | In progress |
+| 79 | `printing` | Print and export to PDF for a view | L | Done (`35b628e`, `bf00180`, `6a0b079`, `0d82308`, `dba3fad`, promoted `16b1202`); printing on Windows is unavailable for now |
 | 80 | `ui-design-rules` | Zed's visual rules for YARD: named spacing and type roles, one raised frame, one menu row specification, controls drawn from the scale, Zed's icons only, a tour card template, and a source check | M | Done (`2f97e9c`, `5cca6dc`, `3460eed`, `d7f8cb6`) |
 
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
