@@ -46,7 +46,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 20 | `settings-ui` | A settings editor (cmd-,) with switches, choices, numbers, and text, and a JSON schema of `settings.json` for completion in an editor; a section opts in with `ext.register_editable_settings` ([[Settings]]) | In production; run on macOS; Linux and Windows wait for YARD-testing (paused) |
 | 21 | `i18n` | The platform's text in the user's language (English and Vietnamese), from a setting or the system, switching live; extensions add their own strings ([[Extension API|Extension-API]]) | In production; run on macOS; Linux and Windows wait for YARD-testing (paused) |
 | 22 | `universal-binary` | `[release.macos] universal = true` (or `cargo xtask bundle macos --universal`) builds one app for Apple silicon and Intel, joined with `lipo` before signing | Done |
-| 23 | `mac-app-store` | Sandboxed `.pkg` build with entitlements (without self-updater) | Planned |
+| 23 | `mac-app-store` | Sandboxed `.pkg` build with entitlements (without self-updater) | Deferred (no Apple Developer account yet) |
 | 24 | `data-store` | An SQLite database per application through `Extension`: each extension's own tables and migrations, off the UI thread, the user's data never discarded ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
 | 25 | `close-guard` | `ext.on_close_request` and `set_window_edited`: ask before a window closes or the application quits ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
 | 26 | `http-client` | `ext.http_client`: one shared, logged HTTP client with the system certificates and the proxy settings ([[Extension API|Extension-API]]) | In production; passes on the Linux and Windows runners |
@@ -59,7 +59,7 @@ Status is done, planned, or deferred (its turn is skipped until taken up again).
 | 33 | `keyboard-navigation` | Tab and Shift+Tab through controls, focus rings, Space and Enter, focus kept in modals, arrows in tab bars, lists, and toolbars ([[Actions and keys|Actions-and-Keys]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 34 | `a11y-preferences` | High contrast, reduced motion, and text scaling from the OS ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In production; checked on macOS. Linux and Windows not run: YARD-testing paused |
 | 35 | `keyboard-layouts` | Key bindings that work on non-US keyboard layouts | Done (7746d82): default shortcuts follow the keyboard layout; rebuilt on a layout change. Checked on macOS (US) |
-| 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | In progress |
+| 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | In progress: part A, the policy layer and refusals (`70cb485`); readers, startup, and the editor to come |
 | 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | In progress |
 | 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | In progress |
 | 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | In progress |
