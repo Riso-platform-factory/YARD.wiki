@@ -70,7 +70,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors | Planned, contract ready |
 | 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. The open page may take the middle of the title bar and status bar with tabs and items | Done |
 
-**Next:** #81 `prompt-and-close-guard`, #78 `spellcheck` on Linux (Spellbook), #37 `os-permissions`, #38 `windows-msix`, #39 `linux-flatpak`, then #52 `windows-forced-colors`. #40 `bidi-rtl` waits for GPUI.
+**Next:** #78 `spellcheck` on Linux (Spellbook), #37 `os-permissions`, #38 `windows-msix`, #39 `linux-flatpak`, then #52 `windows-forced-colors`. #40 `bidi-rtl` waits for GPUI.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
@@ -104,7 +104,7 @@ Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 | 78 | `spellcheck` | The system's spell checker in text inputs, with suggestions in the context menu | M–L | Done on macOS and Windows; Linux (Spellbook) to come |
 | 79 | `printing` | Print and export to PDF for a view | L | Done: printing on Windows unavailable |
 | 80 | `ui-design-rules` | Zed's visual rules for YARD: named spacing and type roles, one raised frame, one menu row specification, controls drawn from the scale, Zed's icons only, a tour card template, and a source check | M | Done |
-| 81 | `prompt-and-close-guard` | The native prompt chooses which button has focus first, and the close guard asks again a window whose draft changed while quitting | S | Planned |
+| 81 | `prompt-and-close-guard` | The prompt's default answer (`return` keeps a draft on every system), close guards that ask again a window whose work changed while quitting, and PDF exports that quitting waits for or cancels ([[Extension API|Extension-API]]) | M | Done: a cancel-role default answer on macOS waits for GPUI |
 
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
 
