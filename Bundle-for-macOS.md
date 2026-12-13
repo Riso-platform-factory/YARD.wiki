@@ -80,6 +80,7 @@ This guide shows how to package a YARD application into a macOS `.app`, a releas
 - **`--out` is all or nothing.** The app, zip, and disk image are built in a staging folder and moved into `--out` together. After a failure or an interrupt, `--out` is exactly as it was.
 - **Ctrl-C.** SIGINT, SIGTERM, and SIGHUP stop xtask before its next step. It cleans up and exits with code 130.
 - **Secrets.** They are removed from the environment of the `cargo` commands xtask runs. `cargo xtask` itself compiles xtask with your environment, so in CI build xtask in an earlier step (`cargo build -p xtask`) and give the secrets only to the bundling step.
+- **Privacy permissions.** With `[permissions.macos]` ([[Product Config|Product-Config]]), `Info.plist` gets the usage descriptions, each translation gets `Contents/Resources/<language>.lproj/InfoPlist.strings`, and the resource entitlements are generated outside the bundle and used by ad hoc and Developer ID signing. Each file passes `plutil -lint` before signing; descriptions never appear in the logs.
 - **Logs.** Warnings and errors go to `xtask.log` in `CARGO_TARGET_DIR` (or `target/`), never in `--out`. `XTASK_LIFECYCLE=debug` shows every step in the trace.
 
 ## Current limitations
