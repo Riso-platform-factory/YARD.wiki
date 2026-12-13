@@ -59,7 +59,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 33 | `keyboard-navigation` | Tab and Shift+Tab through controls, focus rings, Space and Enter, focus kept in modals, arrows in tab bars, lists, and toolbars ([[Actions and keys|Actions-and-Keys]]) | Done: a toolbar is not yet one tab stop (waits on GPUI) |
 | 34 | `a11y-preferences` | High contrast, reduced motion, and text scaling from the OS ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done: Windows forced colors are #52 |
 | 35 | `keyboard-layouts` | Key bindings that work on non-US keyboard layouts | Done |
-| 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | In progress: the policy layer and the readers for macOS, Windows, and Linux; the settings editor's locked rows and the tour to come |
+| 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | Done: the policy layer, the readers for macOS, Windows, and Linux, and the settings editor's locked rows ([[Settings]]) |
 | 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | Planned, contract ready |
 | 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | Planned, contract ready |
 | 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | Planned, contract ready |
@@ -70,7 +70,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors | Planned, contract ready |
 | 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. The open page may take the middle of the title bar and status bar with tabs and items | Done |
 
-**Next:** #36 `managed-config`, #81 `prompt-and-close-guard`, #78 `spellcheck` on Linux (Spellbook), #37 `os-permissions`, #38 `windows-msix`, #39 `linux-flatpak`, then #52 `windows-forced-colors`. #40 `bidi-rtl` waits for GPUI.
+**Next:** #81 `prompt-and-close-guard`, #78 `spellcheck` on Linux (Spellbook), #37 `os-permissions`, #38 `windows-msix`, #39 `linux-flatpak`, then #52 `windows-forced-colors`. #40 `bidi-rtl` waits for GPUI.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 

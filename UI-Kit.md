@@ -4,7 +4,7 @@ Every screen follows the [UI design rules](https://github.com/Riso-platform-fact
 
 **Checks and the baseline.** `cargo test -p yard --test ui_rules` refuses raw pixels, literal colors, and ad hoc text sizes in drawing code; an allowed case is marked `// ui-rules: <reason>`. `examples/ui_gallery` shows every component with its states, and `cargo xtask gallery-baseline` captures the pages in One Light and One Dark into `examples/ui_gallery/baseline/`. A kit change is reviewed against those images and captures them again.
 
-**Tour cards.** `Card`, `CardScroll`, `SectionHeader`, `FormRow`, `ActionRow`, and `StatusLine` build a screen that follows the rules: a small `Headline` title, a section heading per group, the group's status line inside it, framed text entry, and a long card that scrolls and reveals the focused control's group.
+**Tour cards.** `Card`, `CardScroll`, `SectionHeader`, `FormRow`, `ActionRow`, and `StatusLine` build a screen that follows the rules: a small `Headline` title, a section heading per group, the group's status line inside it, framed text entry, and a long card that scrolls and reveals the focused control's group. A screen reader reads the card as it is seen: the title is a heading, a status line announces its changes politely, and the window's main landmark takes the card's title (register it with `register_title`). Headlines and status lines built in a loop take `.id(...)` from their data, since two accessibility nodes cannot share an id.
 
 
 This reference lists the public components, variants, builders, and theme helpers exported by `yard_ui`, which wraps Zed's GPL `ui` and `theme` crates behind YARD types.

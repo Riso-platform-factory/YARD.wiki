@@ -47,6 +47,16 @@ Turns off an extension the application was built with, without a rebuild:
 - **`settings.schema.json`** is written beside `settings.json` at startup. Add `"$schema": "./settings.schema.json"` at the top of `settings.json` for completion and checks in VS Code or Zed. YARD keeps that line and never adds it itself.
 - **`settings.json` stays plain JSON** (no comments). A file that is not valid JSON is never overwritten by the editor; a change made on disk while YARD writes is kept.
 
+## Settings your organization manages
+
+An organization can lock settings for everyone. YARD reads its policies once at start, before any extension runs: macOS managed preferences (MDM), Windows `HKLM\SOFTWARE\Policies\<vendor>\<product>`, and Linux `/etc/<name>/policies.json` (owned by root). The policies YARD knows are `ThemeMode`, `ProxyUrl`, and `AutomaticUpdates`.
+
+- A locked setting keeps the organization's value whatever `settings.json` says; the user's saved choice stays in the file.
+- The settings editor shows a locked row with its value in the editor's own words (On/Off, Dark) and "Managed by your organization", with no control and no Reset. A screen reader reads it the same way.
+- A write or reset of a locked field is refused with `WriteRefusal::Managed`; check `yard_settings::is_managed(cx, section, field)` before offering one.
+- An invalid value or an unknown policy name is refused and logged once as a `WARN` with counts only; policy values never reach the logs.
+- In a `dev` build, `<NAME>_POLICY_FILE` points the start at a JSON file of the Linux shape instead, for trying a policy without touching the system. A production build ignores it.
+
 ## `yard_settings` API
 
 | Item | Purpose |
