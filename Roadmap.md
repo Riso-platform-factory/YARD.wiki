@@ -61,7 +61,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 35 | `keyboard-layouts` | Key bindings that work on non-US keyboard layouts | Done |
 | 36 | `managed-config` | A read-only policy layer set by IT (MDM, Group Policy, `/etc`) | Done: the policy layer, the readers for macOS, Windows, and Linux, and the settings editor's locked rows ([[Settings]]) |
 | 37 | `os-permissions` | Privacy usage descriptions and capabilities declared in `product.toml` | Done: macOS bundles carry the usage descriptions, their translations, and the resource entitlements ([[Product Config|Product-Config]]) |
-| 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | Planned, contract ready |
+| 38 | `windows-msix` | MSIX packaging for the Microsoft Store and enterprise installs | Done: an x64 MSIX for the Store (unsigned) or sideloading (signed); a packaged app runs without the updater ([[Bundle for Windows|Bundle-for-Windows]]) |
 | 39 | `linux-flatpak` | Flatpak for Flathub, AppStream metadata, `.deb` and `.rpm` | Planned, contract ready |
 | 40 | `bidi-rtl` | Bidirectional text editing and right-to-left layout | Blocked: waits for GPUI's BiDi caret and selection geometry, then a pin upgrade |
 | 41 | `theme-color-registry` | Extensions register their own colors with light, dark, and high-contrast defaults; users override single colors in settings ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done |
@@ -70,7 +70,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors | Planned, contract ready |
 | 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. The open page may take the middle of the title bar and status bar with tabs and items | Done |
 
-**Next:** #38 `windows-msix`, #39 `linux-flatpak`, then #52 `windows-forced-colors`. #40 `bidi-rtl` waits for GPUI.
+**Next:** #39 `linux-flatpak`, then #52 `windows-forced-colors`. #40 `bidi-rtl` waits for GPUI.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 

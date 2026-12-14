@@ -103,6 +103,21 @@ Get-AuthenticodeSignature '<file>' | Format-List Status, SignatureType, SignerCe
 
 You should see `Status` `Valid`, `SignatureType` `Authenticode`, your certificate as signer, and a timestamper. A file changed after signing shows `HashMismatch`.
 
+## MSIX
+
+For the Microsoft Store or sideloading, add the package identity to `product.toml` ([[Product Config|Product-Config]]) and build an MSIX on Windows with the Windows SDK installed:
+
+```powershell
+cargo xtask bundle windows --format msix --msix-profile store --arch x64      # unsigned, for Partner Center
+cargo xtask bundle windows --format msix --msix-profile sideload --arch x64   # signed with WINDOWS_CERTIFICATE
+```
+
+You get `dist\<Name>-<version>-x64.msix` and its `sha256`. For `sideload`, the certificate's subject must equal `publisher`. `--manifest-only` writes only `AppxManifest.xml` and the logos, on any system, so you can check them without building.
+
+Installed from the package, the app runs without YARD's updater: the Store or your organisation updates it. It takes its AppUserModelID from the package, and launch at login reports not supported. Its settings and data go where Windows redirects packaged apps. `Remove-AppxPackage` removes it with its URL scheme and file types.
+
+Not covered: Store submission, production certificates, enterprise provisioning, `.appinstaller` files, and ARM64. `examples/windows_msix_fixture/` in the repository walks through install and removal.
+
 ## Review bundles
 
 `--dev` builds a review bundle with a product other than production (its own name, identifier and scheme). Its shortcut and URL command run `"<Name>.exe" dev`. `--env` is refused on Windows, because a shortcut and a URL command cannot set environment values.

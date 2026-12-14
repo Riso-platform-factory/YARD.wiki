@@ -35,8 +35,14 @@ entitlements = "entitlements.plist" # relative to product.toml
 identity = "Developer ID Application: Acme Co (AB12CD34EF)"
 notarize = true                     # default
 
-[release.windows.signing]           # read today; used when Windows packaging lands
+[release.windows.signing]           # Authenticode signing; its timestamp server also serves a sideload MSIX
 timestamp_url = "http://timestamp.digicert.com"
+
+[release.windows.msix]               # needed only for --format msix
+identity_name = "Acme.MyApp"        # from Partner Center for the Store
+publisher = "CN=Acme Co"            # exactly the signing certificate's subject
+publisher_display_name = "Acme Co"
+version = "1.2.3.0"                 # optional; default <version>.0
 ```
 
 Secrets never go here; see [[Bundle for macOS|Bundle-for-macOS]].
