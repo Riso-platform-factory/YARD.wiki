@@ -45,6 +45,18 @@ publisher_display_name = "Acme Co"
 version = "1.2.3.0"                 # optional; default <version>.0
 ```
 
+```toml
+[release.linux]                      # all optional
+comment = "Notes for the lab"        # the menu entry's Comment
+categories = ["Utility", "Office"]   # registered categories, one of them a main category
+metainfo = "metainfo.xml"            # AppStream template, relative to product.toml
+network = false                      # Flatpak network access; default false
+license = "GPL-3.0-or-later"         # .deb and .rpm
+license_file = "LICENSE"             # .deb and .rpm, relative to product.toml
+description = "One line for package managers"   # .deb and .rpm; else comment
+maintainer = "Name <address>"        # .deb
+```
+
 Secrets never go here; see [[Bundle for macOS|Bundle-for-macOS]].
 
 ### macOS privacy permissions
