@@ -51,6 +51,8 @@ YARD follows the system's accessibility preferences, and each can be overridden:
 | `reduce_motion` | `system` (default), `on`, `off` | Stops animations: toasts appear in place, the text caret does not blink. Extensions ask `yard_ui::reduced_motion(cx)`. |
 | `text_scale` | `system` (default), `off` | On Windows, multiplies `ui_font_size` by the system's text size (100–225%); macOS and Linux have no such setting. |
 
+**Windows contrast themes:** when a Windows contrast theme (Aquatic, Desert, Dusk, Night sky, or a custom one) is on and `high_contrast` is `system` or `on`, YARD draws with that theme's eight system colors instead of its bundled palette, and follows a switch live. Text sits on Window, buttons use ButtonFace and ButtonText, selection uses Highlight and HighlightText, disabled text uses GrayText, and links use Hotlight. Focus is drawn as two strokes, and states are shown with outlines rather than fills. The system colors win over color customizations while the theme is on; customizations come back when it ends. With `off`, YARD ignores the contrast theme. Logs carry `forced_colors` but no color value or theme name.
+
 System preferences come from macOS's Accessibility › Display settings, Windows' high contrast, animation, and text size settings, and the XDG appearance portal on Linux. On macOS, an explicit theme `mode` also sets the native title bar's appearance.
 
 ## Keymap (`config/keymap.json`)
