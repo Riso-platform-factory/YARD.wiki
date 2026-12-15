@@ -67,10 +67,10 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 41 | `theme-color-registry` | Extensions register their own colors with light, dark, and high-contrast defaults; users override single colors in settings ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done |
 | 42 | `vscode-themes` | VS Code color themes load beside Zed's; extensions ship themes; VS Code's MIT default themes are bundled; themes reload live ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done |
 | 43 | `icon-registry` | Extensions register their own SVG icons; product icon themes replace icons by id, chosen with `theme.product_icon_theme` ([[UI kit|UI-Kit]]) | Done |
-| 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | In progress: three color defects found on the Windows runner |
+| 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done: a custom contrast theme and Narrator are hand tests |
 | 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. The open page may take the middle of the title bar and status bar with tabs and items | Done |
 
-**Next:** #52 `windows-forced-colors` (three color defects). #40 `bidi-rtl` waits for GPUI.
+**Next:** nothing is queued; every planned feature waits for a decision. #40 `bidi-rtl` waits for GPUI.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
