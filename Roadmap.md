@@ -35,18 +35,18 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 9 | `upstream-updates` | `cargo xtask update` brings a later YARD into a review branch, by ownership, also for repositories made from the template ([[Update from YARD|Update-from-YARD]]) | Done |
 | 10 | `file-dialogs` | `ext.choose_paths` and `ext.choose_new_path` show the system's open and save dialogs ([[Window]]) | Done |
 | 11 | `os-notifications` | `ext.show_notification`, `dismiss_notification`, and `on_notification_response` post to the system's notification centre ([[Window]]) | Done |
-| 12 | `crash-reports` | Native crash dumps and opt-in crash reporting | Planned |
-| 13 | `api-docs` | Published `cargo doc` pages for engine APIs | Planned; waits for `ci` |
+| 12 | `crash-reports` | Native crash dumps and opt-in crash reporting | Deferred: nothing is released |
+| 13 | `api-docs` | Published `cargo doc` pages for engine APIs | Deferred: nothing is released |
 | 14 | `extension-toggle` | `"extensions": {"<name>": false}` in [[Settings]] turns a compiled-in extension off at the next start, keeping the user's layout around it | Done |
 | 15 | `secrets` | `ext.set_secret`, `get_secret`, `delete_secret` keep a password or token in the system's credential store ([[Extension API|Extension-API]]) | Done |
-| 16 | `telemetry-consent` | Opt-in telemetry consent setting and prompt | Planned |
+| 16 | `telemetry-consent` | Opt-in telemetry consent setting and prompt | Deferred: nothing is released |
 | 17 | `tray` | `ext.set_tray`, `remove_tray`, `on_tray_activate`: one icon in the menu bar or notification area, with a menu of actions; a menu action reaches the active or most recently active window ([[Extension API|Extension-API]]) | Done |
 | 18 | `autostart` | `ext.launch_at_login`, `set_launch_at_login`: start the application at login, through Login Items on macOS, the `Run` key on Windows, and XDG autostart on Linux ([[Extension API|Extension-API]]) | Done |
 | 19 | `accessibility` | Roles and names for screen readers on the UI kit, the shell, and the command palette, through GPUI's AccessKit; extensions label their own elements ([[Extension API|Extension-API]]) | Done |
 | 20 | `settings-ui` | A settings editor (cmd-,) with switches, choices, numbers, and text, and a JSON schema of `settings.json` for completion in an editor; a section opts in with `ext.register_editable_settings` ([[Settings]]) | Done |
 | 21 | `i18n` | The platform's text in the user's language (English and Vietnamese), from a setting or the system, switching live; extensions add their own strings ([[Extension API|Extension-API]]) | Done |
 | 22 | `universal-binary` | `[release.macos] universal = true` (or `cargo xtask bundle macos --universal`) builds one app for Apple silicon and Intel, joined with `lipo` before signing | Done |
-| 23 | `mac-app-store` | Sandboxed `.pkg` build with entitlements (without self-updater) | Deferred: needs an Apple Developer account |
+| 23 | `mac-app-store` | Sandboxed `.pkg` build with entitlements (without self-updater) | Deferred: no Apple Developer account will be bought |
 | 24 | `data-store` | An SQLite database per application through `Extension`: each extension's own tables and migrations, off the UI thread, the user's data never discarded ([[Extension API|Extension-API]]) | Done |
 | 25 | `close-guard` | `ext.on_close_request` and `set_window_edited`: ask before a window closes or the application quits ([[Extension API|Extension-API]]) | Done |
 | 26 | `http-client` | `ext.http_client`: one shared, logged HTTP client with the system certificates and the proxy settings ([[Extension API|Extension-API]]) | Done |
@@ -108,27 +108,21 @@ Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
 
-What makes YARD a safe base for someone else's application: a stable surface, a shell split into parts, and checks on three systems.
+What makes YARD a safe base for an application: the user's work survives quitting and a second launch, Settings work inside the app, private data stays out of files and logs, then a stable surface and a shell split into parts.
 
-| # | Slug | What it does | Status |
-|---|---|---|---|
-| S1 | `gpl-notice` | Say that applications built on YARD are GPL-3.0-or-later while `yard_ui` links Zed's GPL crates | Done |
-| S2 | `shell-split` | Split `yard_shell/shell` (about 13,000 lines) along its seams | Planned |
-| S3 | `explicit-window` | Every per-window call takes the window | Planned |
-| S4 | `api-results` | `Result` from layout and registration calls, typed ids, one reserved-name list | Planned |
-| S5 | `extension-crate` | The extension handle in its own crate, OS services in `yard_os` | Planned |
-| S6 | `per-window-contributions` | Per-window item state; texts that follow a language switch | Planned |
-| S8 | `layout-compaction` | Compact the saved layout log, write it off the UI thread | Planned |
-| S9 | `save-queue` | One save queue; writes joined after the run, not in GPUI's 200 ms | Planned |
-| S10 | `data-folder-lock` | A lock on the data folder on every system | Planned |
-| S11 | `settings-lenient` | JSON with comments, a toast on an unreadable file, file watching | Planned |
-| S12 | `ledger-coverage` | The stage ledger covers manifests, assets, locales, templates | Planned |
-| S13 | `tooling-stage` | `tooling/` has no stage: the stage check skips it and `xtask` leaves `dev/` | Planned |
-| S14 | `zed-pin-procedure` | Write and run once the GPUI/Zed pin upgrade | Planned |
-| S15 | `release-tags` | Tagged releases, `update` by tag, a changelog, stable or unstable API | Planned |
-| S16 | `standalone-app` | An application in its own repository, depending on YARD by tag | Planned |
-| S17 | `three-system-checks` | Linux and Windows runner checks in YARD-testing, macOS on the lead's machine | In progress |
-| S18 | `logging-tests-merge` | Logging tests in one binary per crate, asserting groups not wording | Planned |
-| S19 | `docs-drift` | Docs back in line with the code | Planned |
+Decided on 15 December 2026: nothing is released and no developer account is bought. The first application is built locally and used to find and fix YARD's bugs. YARD-testing runs Linux and Windows; macOS is checked on the lead's machine.
+
+Rows run in waves. The first local application starts when wave 0–1 is done.
+
+| Wave | Rows |
+|---|---|
+| 0–1 | The first batch of fixable YARD issues (done), S24 `starter-tests`, S25 `starter-settings`, S26 `proxy-credentials`, S27 `log-privacy`, S10 `data-folder-lock`, S19 `docs-drift` |
+| 2 | The other batches of fixable issues, S33 `settings-sources`, S34 `settings-screen-reader` |
+| 3 | S9 `save-queue`, S28 `window-identity`, S3 `explicit-window`, S4 `api-results`, S6 `per-window-contributions`, S29 `schema-handle`, S30 `save-failure-visible`, S31 `required-extensions`, S32 `name-preflight`, S11 `settings-lenient` |
+| 4 | S17 `three-system-checks` (in progress), S20 `runner-all-features`, S21 `runner-visual-checks`, S22 `hand-tests-to-runner`, S23 `wayland-runner`, S18 `logging-tests-merge` |
+| 5 | S2 `shell-split`, S5 `extension-crate`, S8 `layout-compaction`, S12 `ledger-coverage`, S13 `tooling-stage`, S14 `zed-pin-procedure`, S35 `app-locales`, S36 `extension-colors-forced`, S37 `profile-identity` |
+| Deferred | S15 `release-tags`, S16 `standalone-app`, S38 `update-publisher-check`, S39 `update-restart-guard`, S40 `update-setting-truth`, S41 `release-features`, S42 `required-policy`: nothing is released |
+
+S1 `gpl-notice` is done.
 
 Not in scope for now: a non-GPL UI kit, and window kinds other than the main window (Settings is a page in it).
