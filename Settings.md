@@ -43,8 +43,9 @@ Turns off an extension the application was built with, without a rebuild:
 
 ## The settings editor and the schema
 
-- **cmd-, (ctrl-, on Linux and Windows)** opens the settings editor: each described section, with a switch, a choice, a number, or a text field per setting, a Modified mark, and Reset. Anything else offers "Edit in settings.json".
-- **`settings.schema.json`** is written beside `settings.json` at startup. Add `"$schema": "./settings.schema.json"` at the top of `settings.json` for completion and checks in VS Code or Zed. YARD keeps that line and never adds it itself.
+- **Settings are changed in the app.** cmd-, (ctrl-, on Linux and Windows), or **Settings…**, the first item of the application menu, opens the settings editor: each described section, with a switch, a choice, a number, or a text field per setting, a Modified mark, and Reset. Labels and help come from each extension's catalog, so they follow the app's language. New apps made with `cargo xtask new-app` include it.
+- **A value is checked before it is written.** A section can refuse a value (for example a proxy URL with a username or password); the editor shows why and writes nothing.
+- **`settings.schema.json`** is written beside `settings.json` at startup, for developers and administrators. YARD never adds a `$schema` key to `settings.json`.
 - **`settings.json` stays plain JSON** (no comments). A file that is not valid JSON is never overwritten by the editor; a change made on disk while YARD writes is kept.
 
 ## Settings your organization manages
