@@ -112,11 +112,11 @@ What makes YARD a safe base for an application: the user's work survives quittin
 
 Decided on 15 December 2026: nothing is released and no developer account is bought. The first application is built locally and used to find and fix YARD's bugs. YARD-testing runs Linux and Windows; macOS is checked on the lead's machine.
 
-Rows run in waves. The first local application starts when wave 0–1 is done.
+Rows run in waves. Wave 0–1 is done (16 December 2026), so the first local application can start; the later waves run beside it.
 
 | Wave | Rows |
 |---|---|
-| 0–1 | The first batch of fixable YARD issues (done), S24 `starter-tests`, S25 `starter-settings`, S26 `proxy-credentials`, S27 `log-privacy`, S10 `data-folder-lock`, S19 `docs-drift` |
+| 0–1 (done) | The first batch of fixable YARD issues, S24 `starter-tests`, S25 `starter-settings`, S26 `proxy-credentials`, S27 `log-privacy`, S10 `data-folder-lock`, S19 `docs-drift` |
 | 2 | The other batches of fixable issues, S33 `settings-sources`, S34 `settings-screen-reader` |
 | 3 | S9 `save-queue`, S28 `window-identity`, S3 `explicit-window`, S4 `api-results`, S6 `per-window-contributions`, S29 `schema-handle`, S30 `save-failure-visible`, S31 `required-extensions`, S32 `name-preflight`, S11 `settings-lenient` |
 | 4 | S17 `three-system-checks` (in progress), S20 `runner-all-features`, S21 `runner-visual-checks`, S22 `hand-tests-to-runner`, S23 `wayland-runner`, S18 `logging-tests-merge` |
