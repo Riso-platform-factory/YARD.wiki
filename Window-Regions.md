@@ -34,7 +34,7 @@ With no contribution, a window is a title bar over the body, and the body holds 
 |---|---|---|
 | Left or right side bar | a **view**: an icon, a title, and the extension's own view | `ext.register_view(cx, View::new("explorer").at(SideBar::Right).icon(..).title("Explorer"), factory)` |
 | Title bar, status bar, Activity Bar | an **item**: an icon, a short text, a tooltip, and a click | `ext.register_item(cx, Item::new("sync").at(Bar::Status(Side::Right)).text("Synced"))`. Nodes cannot go in the bars. |
-| Body | a **page**: the application's root first, then pages extensions open over it | `ext.place_root(..)`; `ext.register_page(..)` and `ext.open_page(window, cx, id)` |
+| Body | a **page**: the application's root first, then pages extensions open; every open page is a tab in the title bar | `ext.place_root(..)`; `ext.register_page(..)` and `ext.open_page(window, cx, id)` |
 
 ```rust
 pub fn init(cx: &mut App, ext: &Extension) {
@@ -112,35 +112,28 @@ ext.register_page(cx, Page::new("workspace").title("Workspace"),
 
 ext.open_page(window, cx, "workspace");
 ext.set_page_bars(window, cx, "workspace", PageBars::new()
-    .title_bar(Tabs::new([Tab::new("a.rs", "a.rs"), Tab::new("b.rs", "b.rs").closable()])
-        .selected("a.rs")
-        .on_select(|id, window, cx| ..)
-        .on_close(|id, window, cx| ..))
     .status_bar([Item::new("branch").text("main")]));
 ext.close_page(window, cx, "workspace");
 ```
 
-![The Workspace page claims the middle of both bars (examples/window_bars_tour)](images/window-pages.png)
-
-**One page at a time per window:**
-- The root is the first page and cannot be closed.
-- `open_page` puts a page on top, and `close_page` shows the one below.
+**Every open page is a tab in the middle of the title bar** ([page-tabs contract](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/page-tabs.md)):
+- The root is the first tab, labelled with the window's title. It cannot be closed.
+- `open_page` adds a tab after the selected one and selects it; opening an open page selects its tab.
+- `close_page`, the tab's close button, a middle click, or `cmd-w` / `ctrl-w` closes a page; the tab selected before it shows again.
+- `ctrl-tab` / `ctrl-shift-tab` switch tabs. The page keys do nothing while a modal is open. Escape does not close a page.
 - A page's view is kept while the window lives.
-- The root's tree stays alive under a page but counts as hidden; zoom and layout actions are refused there.
-- Open pages are remembered in the session.
+- The root's tree stays alive while another tab is selected but counts as hidden; zoom and layout actions are refused there.
+- The tabs, their order, and the selected one are remembered in the session.
+- The strip has no background of its own: the title bar's color shows through. Center items move to the end of the left group.
 
-**The middle of the bars:**
-- The open page can claim the middle of the title bar and of the status bar, with `Tabs` or items, as Orca puts its tabs in the title bar.
-- While claimed:
-  - the middle takes all the room between the two groups;
-  - center items move to the end of the left group, before the left toggle;
-  - the window title hides.
-- The claim ends when the page closes, and comes back when the page shows again.
-- Tabs are controls. Blank middle space still drags the window.
+**The middle of the status bar:**
+- The selected page can claim it with `Tabs` or items. It takes all the room between the two groups.
+- The claim ends when the page closes or another tab is selected, and comes back when the page is selected again.
+- Tabs are controls. Blank space still drags the window.
 
 **Focus:**
-- Opening a page from the root moves the focus into the page.
-- Closing the last page returns it to the exact control that had it.
+- Selecting a tab moves the focus to the control that last had it in that page, or its first focusable control.
+- Each page, the root included, remembers its last focused control.
 - Focus in a bar, a side bar, or a modal is left alone.
 
 ## What the shell derives
@@ -208,7 +201,8 @@ The workbench's anchors are gone: `yard-workbench`, `yard-workbench-center`, `ya
 | `item-click{extension, id}` | an item's action dispatched |
 | `item-popup{extension, id, open}` | a popup opening or closing |
 | `page-register{extension, id}` | registering a page |
-| `page-open{page}`, `page-close{page}` | opening or closing a page |
-| `page-bars{page, title_bar, status_bar}` | a page claiming or releasing the middle of a bar (`tabs`, `items`, `none`) |
+| `page-open{page}`, `page-close{page, via}` | opening or closing a page |
+| `page-select{page, via}` | selecting a page tab (`click`, `key`, `open`, `close`, `restore`) |
+| `page-bars{page, status_bar}` | a page claiming or releasing the middle of the status bar (`tabs`, `items`, `none`) |
 
 See also: [[Layout]], [[Window]], [[Extension API|Extension-API]], [[Actions and keys|Actions-and-Keys]], [[Workbench]] (removed).

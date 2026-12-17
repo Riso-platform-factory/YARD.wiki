@@ -25,8 +25,8 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Bar items | `register_item(cx, Item::new(id).at(Bar::Status(Side::Right)).icon(..).text(..).tooltip(..).on_click(..))` | Adds an item to the title bar, status bar, or Activity Bar; `Click::action(..)` or `Click::popup(..)` ([[Window regions\|Window-Regions]]) |
 | | `update_item(cx, id, f)`, `set_item_hidden(cx, id, bool)` | Changes or hides the extension's item in every window |
 | Pages | `register_page(cx, Page::new(id).title(..), factory)` | Registers a page for the body |
-| | `open_page(window, cx, id)`, `close_page(window, cx, id)` | Shows a page over the root, or closes it |
-| | `set_page_bars(window, cx, id, PageBars::new().title_bar(Tabs..).status_bar([Item..]))` | The page claims the middle of the bars ([[Window regions\|Window-Regions]]) |
+| | `open_page(window, cx, id)`, `close_page(window, cx, id)` | Opens a page as a tab in the title bar and selects it, or closes its tab |
+| | `set_page_bars(window, cx, id, PageBars::new().status_bar([Item..]))` | The selected page claims the middle of the status bar ([[Window regions\|Window-Regions]]) |
 | | `place_at(cx, node, component, parent, slot, at: Position)` | Places a node at `First`, `Last`, `Index(n)`, `Before(id)`, or `After(id)` |
 | | `place_with_props(cx, node, component, parent, slot, props)` | Places a node with props |
 | | `place_with(cx, node, component, parent, slot, Placement)` | Places a node with both `Placement { props, at }` |
