@@ -10,6 +10,8 @@ Engines and extensions declare typed sections implementing `yard_settings::Setti
 - Invalid JSON or a malformed section logs a `WARN` and keeps the last valid values.
 - `yard_settings::write::<T>` updates one field atomically while preserving unknown keys.
 
+**Changed in the app.** Users edit settings in Settings (Cmd+, / Ctrl+,), which opens as a tab in the title bar. Its side bar holds the search field and the pages in groups: Preferences (General, Appearance, Accessibility), System (Network, Extensions), then the application's own sections under its name, each its own page. A page shows a breadcrumb, a headline, a description, and sub-groups as framed cards of rows; rare settings fold under "Advanced". Search shows matches from every page. A saved value that breaks the published schema, at any depth, is shown as invalid with a repair control ([settings-groups contract](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/settings-groups.md)).
+
 ## Theme (`theme` section and `config/themes/`)
 
 `yard_ui` registers the `theme` section (`mode`, `dark`, `light`, `ui_font_family`, `ui_font_size`, `ui_density`, `product_icon_theme`). By default, `mode` is `"system"`, following macOS light/dark appearance changes across Zed's bundled **One Dark** and **One Light** themes with **IBM Plex Sans** at `16` px (`clamped` to `6..100`). Theme files in `config/themes/*.json` load at startup and reload live (within about a second) when they are added, edited, or removed. Both Zed theme families and VS Code color themes work:
