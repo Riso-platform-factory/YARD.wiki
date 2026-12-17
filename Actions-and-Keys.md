@@ -41,6 +41,7 @@ See [[Window regions|Window-Regions]].
 
 - **Tab and Shift+Tab** reach every enabled control on every system: buttons, icon buttons, switches, dropdowns, and text inputs. Disabled controls are skipped, and the order is the order on screen.
 - **A focus ring** in the theme's `border_focused` color shows after keyboard use only, and never changes a control's size.
+  A `TextInput` or `TextArea` inside `TextField::frame(focused, cx)` shows its focus once, by the frame's border: pass `focused` for the field's own editor, and an input in popup content under the frame keeps its own ring.
 - **Space and Enter** activate the focused control.
 - **Modals** keep the focus inside them, and give it back to what had it when they close.
 - **An open dropdown menu:** Space chooses, Home and End jump, and Tab, Shift+Tab, or Escape close it.
