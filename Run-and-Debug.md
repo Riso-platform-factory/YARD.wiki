@@ -24,7 +24,7 @@ A built workspace from [[Create an app|Create-an-App]].
    YARD_HOME=$(mktemp -d) cargo run -p yard dev
    ```
 
-   `cargo run -p yard dev` runs the sample's extensions plus those wired into `app/yard/src/dev/review.rs`, automatically setting `<NAME>_LIFECYCLE` to `info,<crate>=debug` for crates listed in `UNDER_REVIEW` unless you override it.
+   `cargo run -p yard dev` runs the sample's extensions plus those wired into `app/yard/src/dev/review.rs`, automatically setting `<NAME>_LIFECYCLE` to `info,<crate>=debug` for crates listed in `UNDER_REVIEW` unless you override it. It opens the **Tours** list: every tour in `examples/` opens as a tab from that list or from the command palette (**Tours: Open <title>**), and does nothing until its tab is first selected. A tour's variable, such as `CACHE_TOUR=1`, opens its tab on that case at start; tours about the window or the startup have a **Run in its own window** button.
 
 3. Filter the lifecycle trace or diagnostic log for specific crates:
 
