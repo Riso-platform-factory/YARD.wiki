@@ -2,7 +2,9 @@
 
 YARD (Yet Another Rust Desktop) is a Rust template platform for building native, GPU-rendered desktop applications with [GPUI](https://gpui.rs/), following [Zed](https://zed.dev/)'s architecture and visual design. An application combines platform **engines** (layout, settings, theme, keymap, window frame, state, logging, paths, updates) with compiled-in **extensions** that register UI components and arrange them in a layout tree.
 
-![The UI gallery showing headlines, label sizes, and label colors](images/gallery.png)
+<p><img src="https://raw.githubusercontent.com/Riso-platform-factory/YARD/main/docs/src/images/yard-tour.gif" alt="The YARD sample app: the command palette, the settings editor, a live switch to the dark theme, and a live switch to Vietnamese" width="960" /></p>
+
+The sample app (`cargo run -p yard`): the command palette, the settings editor, the dark theme and Vietnamese, each switched live. [Every tour, recorded](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/tours.md): one GIF for each tour of `cargo run -p yard dev`.
 
 ## Why YARD
 
