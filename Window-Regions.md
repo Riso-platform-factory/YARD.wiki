@@ -117,14 +117,14 @@ ext.close_page(window, cx, "workspace");
 ```
 
 **Every open page is a tab in the middle of the title bar** ([page-tabs contract](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/page-tabs.md)):
-- The root is the first tab, labelled with the window's title. It cannot be closed.
+- The root (`place_root`, the layout tree) is not a page and has no tab. While no page is open, the body shows it and the title bar's middle shows the window's title, then the center items ([tours-sidebar contract](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/tours-sidebar.md)).
 - `open_page` adds a tab after the selected one and selects it; opening an open page selects its tab.
-- `close_page`, the tab's close button, a middle click, or `cmd-w` / `ctrl-w` closes a page; the tab selected before it shows again.
-- `ctrl-tab` / `ctrl-shift-tab` switch tabs. The page keys do nothing while a modal is open. Escape does not close a page.
+- `close_page`, the tab's close button, a middle click, or `cmd-w` / `ctrl-w` closes a page; the page selected before it shows again, else a neighbour. Closing the last page shows the root and gives it back its focused control. With no page open, `cmd-w` / `ctrl-w` is refused.
+- `ctrl-tab` / `ctrl-shift-tab` switch between pages. The page keys do nothing while a modal is open. Escape does not close a page.
 - A page's view is kept while the window lives.
-- The root's tree stays alive while another tab is selected but counts as hidden; zoom and layout actions are refused there.
+- The root's tree stays alive while a page is shown but counts as hidden; zoom and layout actions are refused there.
 - The tabs, their order, and the selected one are remembered in the session.
-- The strip has no background of its own: the title bar's color shows through. Center items move to the end of the left group.
+- The strip has no background of its own: the title bar's color shows through. While a page is open, center items move to the end of the left group.
 
 **The middle of the status bar:**
 - The selected page can claim it with `Tabs` or items. It takes all the room between the two groups.

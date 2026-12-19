@@ -20,7 +20,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Startup placement | `place_root(cx, node, component)` | Places the single root inside `body.children` |
 | | `place_root_with_props(cx, node, component, props)` | Places the root with initial serialized props |
 | | `place(cx, node, component, parent, slot)` | Places a node at the end of `parent.slot` |
-| Side bars | `register_view(cx, View::new(id).at(SideBar::Left / Right).icon(..).title(..).order(..), factory)` | Adds a view to a side bar; the shell adds its toggle and icon ([[Window regions\|Window-Regions]]) |
+| Side bars | `register_view(cx, View::new(id).at(SideBar::Left / Right).icon(..).title(..).order(..), factory)` | Adds a view to a side bar; the shell adds its toggle and icon ([[Window regions\|Window-Regions]]). `.title_key(key)` instead of `.title(..)` makes its names follow a live language switch. `show_view_at_first(cx, id)` opens the side bar on the extension's own view in windows opened afterwards |
 | | `set_view_badge(cx, id, Option<u32>)` | Shows a number on the view's icon |
 | Bar items | `register_item(cx, Item::new(id).at(Bar::Status(Side::Right)).icon(..).text(..).tooltip(..).on_click(..))` | Adds an item to the title bar, status bar, or Activity Bar; `Click::action(..)` or `Click::popup(..)` ([[Window regions\|Window-Regions]]) |
 | | `update_item(cx, id, f)`, `set_item_hidden(cx, id, bool)` | Changes or hides the extension's item in every window |

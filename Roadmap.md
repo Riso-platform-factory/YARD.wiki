@@ -118,7 +118,7 @@ Rows run in waves. Waves 0–1 and 2 are done (16 and 17 December 2026), so the 
 |---|---|
 | 0–1 (done) | The first batch of fixable YARD issues, S24 `starter-tests`, S25 `starter-settings`, S26 `proxy-credentials`, S27 `log-privacy`, S10 `data-folder-lock`, S19 `docs-drift` |
 | 2 (done) | The other batches of fixable issues, S33 `settings-sources`, S34 `settings-screen-reader` |
-| 2b (done) | S43 `page-tabs` (done), S44 `settings-groups` (done), S45 `tour-tabs` (done), S46 `tour-gifs` (done) |
+| 2b (done) | S43 `page-tabs` (done), S44 `settings-groups` (done), S45 `tour-tabs` (done), S46 `tour-gifs` (done), S47 `tours-sidebar` (done) |
 | 3 | S9 `save-queue`, S28 `window-identity`, S3 `explicit-window`, S4 `api-results`, S6 `per-window-contributions`, S29 `schema-handle`, S30 `save-failure-visible`, S31 `required-extensions`, S32 `name-preflight`, S11 `settings-lenient` |
 | 4 | S17 `three-system-checks` (in progress), S20 `runner-all-features`, S21 `runner-visual-checks`, S22 `hand-tests-to-runner`, S23 `wayland-runner`, S18 `logging-tests-merge` |
 | 5 | S2 `shell-split`, S5 `extension-crate`, S8 `layout-compaction`, S12 `ledger-coverage`, S13 `tooling-stage`, S14 `zed-pin-procedure`, S35 `app-locales`, S36 `extension-colors-forced`, S37 `profile-identity` |
