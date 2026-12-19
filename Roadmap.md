@@ -11,11 +11,15 @@ This page summarizes what YARD ships today and what is planned next. The detaile
 | Paths and atomic writes | `yard_paths` | Built |
 | Startup | `yard_app` | Built; each application keeps only its composition (application value, extensions, menus) |
 | Layout | `yard_layout`, `yard_shell` | Built |
-| Settings | `yard_settings` | Built |
+| Settings | `yard_settings`, `settings_editor` | Built, with the in-app Settings editor |
+| Data | `yard_data`, `yard_migrate` | Built: the application's SQLite database and versioned migrations of the saved files |
+| Network | `yard_http` | Built: the shared HTTP client, WebSocket, and server-sent events |
+| Translations | `yard_i18n` | Built: catalogs per extension, live language switch, locale formats |
+| Testing | `yard_test` | Built: the headless test kit for extensions |
 | Theme and UI kit | `yard_ui` | Built (additional widgets added by need) |
 | Keymap and palette | `yard_keymap`, `yard_shell`, `command_palette` | Built |
 | Window frame and sessions | `yard_shell`, `yard_ui` | Built |
-| State and extension store | `yard_state`, `yard_shell` | Built |
+| State and extension store | `yard_state`, `yard_shell` | Built (`item-state` waits by need) |
 | Packaging, scaffolding, and updates | `tooling/xtask`, `yard_update`, `yard_shell` | `yard_update` and URLs built; `cargo xtask new-app`, `bundle` (macOS, Linux, Windows, signing), and `update` are dev tooling in `xtask`'s `dev/` |
 
 ## Platform features (`docs/src/development/platform-roadmap.md`)
@@ -51,7 +55,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 25 | `close-guard` | `ext.on_close_request` and `set_window_edited`: ask before a window closes or the application quits ([[Extension API|Extension-API]]) | Done |
 | 26 | `http-client` | `ext.http_client`: one shared, logged HTTP client with the system certificates and the proxy settings ([[Extension API|Extension-API]]) | Done |
 | 27 | `external-open` | `ext.open_url`, `reveal_path`, `open_path`, checked before the system sees them ([[Extension API|Extension-API]]) | Done |
-| 28 | `extension-test-kit` | `yard_test`: `TestApp`, `capture_trace`, `capture_logs`, and a starter test from `cargo xtask new-app` ([[Test]]) | Done: recording `reveal_path`/`open_path` and a fake HTTP client to come (YARD#20, YARD#21) |
+| 28 | `extension-test-kit` | `yard_test`: `TestApp`, `capture_trace`, `capture_logs`, and a starter test from `cargo xtask new-app` ([[Test]]) | Done |
 | 29 | `file-associations` | File types in `product.toml`; files opened from the OS or the command line reach the extensions ([[Open files|Open-Files]]) | Done |
 | 30 | `app-lifecycle` | Dock click reopens a window on macOS; an application may stay running with no window; standard Edit and Window menus ([[Window]]) | Done: Undo and Redo in native panels wait on GPUI |
 | 31 | `data-migrations` | Saved layout, session, window, state, and store files are upgraded with a backup, and a file from a newer version is never overwritten ([[Files and directories|Files-and-Directories]]) | Done |
@@ -68,9 +72,9 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 42 | `vscode-themes` | VS Code color themes load beside Zed's; extensions ship themes; VS Code's MIT default themes are bundled; themes reload live ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done |
 | 43 | `icon-registry` | Extensions register their own SVG icons; product icon themes replace icons by id, chosen with `theme.product_icon_theme` ([[UI kit|UI-Kit]]) | Done |
 | 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done: a custom contrast theme and Narrator are hand tests |
-| 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. The open page may take the middle of the title bar and status bar with tabs and items | Done |
+| 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. Open pages show as tabs in the middle of the title bar; the selected page may take the middle of the status bar with tabs and items | Done |
 
-**Next:** nothing is queued; every planned feature waits for a decision. #40 `bidi-rtl` waits for GPUI.
+**Next:** nothing is queued here; the work continues in Phase 3 below. #40 `bidi-rtl` waits for GPUI.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
@@ -89,7 +93,7 @@ Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 | 63 | `images` | `yard_ui::Image` and `Avatar` over GPUI's `img` (bytes, file, URL through `yard_http`, cached in the cache folder), an asset source the application adds to beside `yard_ui::Assets`, and images in tests | M | Done |
 | 64 | `icon-set` | Bundles Lucide (ISC) as built-in `yard.*` icons beside Zed's | S | Done: Lucide (ISC) |
 | 65 | `feedback` | `ProgressBar` (determinate and indeterminate), `Spinner`, `Callout`, `Badge`, an empty-state block, and a toast queue so a second toast does not erase the first | S–M | Done |
-| 66 | `clipboard-dnd` | A clipboard API on the handle (text, image, files), a drop target for files dragged from the OS into a component, and drag between components; logged, with no content in the logs | M | Done: what GPUI cannot do is reported as unavailable (YARD#33) |
+| 66 | `clipboard-dnd` | A clipboard API on the handle (text, image, files), a drop target for files dragged from the OS into a component, and drag between components; logged, with no content in the logs | M | Done: what GPUI cannot do is reported as unavailable (YARD#52, YARD#53, YARD#54) |
 | 67 | `background-jobs` | Named jobs on the handle: run off the UI thread inside a lifecycle group, report progress, cancel, show in the status bar, and hold quit until they finish or are cancelled | M | Done |
 | 68 | `window-options` | Application and per-window options: minimum and initial size, a fullscreen action with its menu item, always on top, and the window title per window | S | Done |
 | 69 | `websocket` | A WebSocket and server-sent-events client that uses the shared TLS and proxy settings, logged as `yard_http` is, with a fake for tests | M | Done |
@@ -110,16 +114,16 @@ Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
 What makes YARD a safe base for an application: the user's work survives quitting and a second launch, Settings work inside the app, private data stays out of files and logs, then a stable surface and a shell split into parts.
 
-Decided on 15 December 2026: nothing is released and no developer account is bought. The first application is built locally and used to find and fix YARD's bugs. YARD-testing runs Linux and Windows; macOS is checked on the lead's machine.
+Nothing is released and no developer account is bought. The first application is built locally and used to find and fix YARD's bugs. YARD-testing runs Linux and Windows; macOS is checked on the lead's machine.
 
-Rows run in waves. Waves 0–1 and 2 are done (16 and 17 December 2026), so the first local application can start; the later waves run beside it.
+Rows run in waves. Waves 0 to 2b are done, so the first local application can start; the later waves run beside it. Wave 3 is next.
 
 | Wave | Rows |
 |---|---|
 | 0–1 (done) | The first batch of fixable YARD issues, S24 `starter-tests`, S25 `starter-settings`, S26 `proxy-credentials`, S27 `log-privacy`, S10 `data-folder-lock`, S19 `docs-drift` |
 | 2 (done) | The other batches of fixable issues, S33 `settings-sources`, S34 `settings-screen-reader` |
-| 2b (done) | S43 `page-tabs` (done), S44 `settings-groups` (done), S45 `tour-tabs` (done), S46 `tour-gifs` (done), S47 `tours-sidebar` (done) |
-| 3 | S9 `save-queue`, S28 `window-identity`, S3 `explicit-window`, S4 `api-results`, S6 `per-window-contributions`, S29 `schema-handle`, S30 `save-failure-visible`, S31 `required-extensions`, S32 `name-preflight`, S11 `settings-lenient` |
+| 2b (done) | S43 `page-tabs`, S44 `settings-groups`, S45 `tour-tabs`, S46 `tour-gifs`, S47 `tours-sidebar` |
+| 3 (next) | S9 `save-queue`, S28 `window-identity`, S3 `explicit-window`, S4 `api-results`, S6 `per-window-contributions`, S29 `schema-handle`, S30 `save-failure-visible`, S31 `required-extensions`, S32 `name-preflight`, S11 `settings-lenient` |
 | 4 | S17 `three-system-checks` (in progress), S20 `runner-all-features`, S21 `runner-visual-checks`, S22 `hand-tests-to-runner`, S23 `wayland-runner`, S18 `logging-tests-merge` |
 | 5 | S2 `shell-split`, S5 `extension-crate`, S8 `layout-compaction`, S12 `ledger-coverage`, S13 `tooling-stage`, S14 `zed-pin-procedure`, S35 `app-locales`, S36 `extension-colors-forced`, S37 `profile-identity` |
 | Deferred | S15 `release-tags`, S16 `standalone-app`, S38 `update-publisher-check`, S39 `update-restart-guard`, S40 `update-setting-truth`, S41 `release-features`, S42 `required-policy`: nothing is released |

@@ -39,7 +39,7 @@ With no contribution, a window is a title bar over the body, and the body holds 
 |---|---|---|
 | Left or right side bar | a **view**: an icon, a title, and the extension's own view | `ext.register_view(cx, View::new("explorer").at(SideBar::Right).icon(..).title("Explorer"), factory)` |
 | Title bar, status bar, Activity Bar | an **item**: an icon, a short text, a tooltip, and a click | `ext.register_item(cx, Item::new("sync").at(Bar::Status(Side::Right)).text("Synced"))`. Nodes cannot go in the bars. |
-| Body | a **page**: the application's root first, then pages extensions open; every open page is a tab in the title bar | `ext.place_root(..)`; `ext.register_page(..)` and `ext.open_page(window, cx, id)` |
+| Body | the application's **root** (the layout), and over it the **pages** extensions open; each open page is a tab in the title bar, and the root has none | `ext.place_root(..)`; `ext.register_page(..)` and `ext.open_page(window, cx, id)` |
 
 ```rust
 pub fn init(cx: &mut App, ext: &Extension) {
@@ -210,4 +210,4 @@ The workbench's anchors are gone: `yard-workbench`, `yard-workbench-center`, `ya
 | `page-select{page, via}` | selecting a page tab (`click`, `key`, `open`, `close`, `restore`) |
 | `page-bars{page, status_bar}` | a page claiming or releasing the middle of the status bar (`tabs`, `items`, `none`) |
 
-See also: [[Layout]], [[Window]], [[Extension API|Extension-API]], [[Actions and keys|Actions-and-Keys]], [[Workbench]] (removed).
+See also: [[Layout]], [[Window]], [[Extension API|Extension-API]], [[Actions and keys|Actions-and-Keys]].
