@@ -4,7 +4,7 @@ YARD (Yet Another Rust Desktop) is a Rust template platform for building native,
 
 <p><img src="https://raw.githubusercontent.com/Riso-platform-factory/YARD/main/docs/src/images/yard-tour.gif" alt="The YARD sample app: the command palette, the settings editor, a live switch to the dark theme, and a live switch to Vietnamese" width="960" /></p>
 
-The sample app (`cargo run -p yard`): the command palette, the settings editor, the dark theme and Vietnamese, each switched live. [Every tour, recorded](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/tours.md): one GIF for each tour of `cargo run -p yard dev`.
+The sample app (`cargo run -p yard`): the command palette, the settings editor, the dark theme and Vietnamese, each switched live. [[Every tour, recorded|Tours]]: one GIF for each tour of `cargo run -p yard dev`.
 
 ## Why YARD
 

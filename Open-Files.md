@@ -1,5 +1,10 @@
 # Open Files
 
+<!-- tour-gif -->
+<p><img src="https://raw.githubusercontent.com/Riso-platform-factory/YARD/main/docs/src/images/tours/file_open_tour.gif" alt="The startup file handler reports the delivered note" width="960" /></p>
+<p><sub><code>FILE_OPEN_TOUR=on cargo run -p yard dev</code>: Deliver a sample note through the startup file event and read the Opened 1 file toast. Native runs receive these paths when the system opens an associated file.</sub></p>
+<!-- /tour-gif -->
+
 This guide shows how an application declares the file types it opens, how an extension receives those files, and how to check it on macOS. The full reference is `docs/src/building/opening-files.md` in the repository.
 
 ## Prerequisites

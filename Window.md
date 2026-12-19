@@ -1,5 +1,10 @@
 # Window
 
+<!-- tour-gif -->
+<p><img src="https://raw.githubusercontent.com/Riso-platform-factory/YARD/main/docs/src/images/tours/window_tour.gif" alt="Window tour: Open the modal layer, then dismiss it with Escape" width="960" /></p>
+<p><sub><code>cargo run -p yard dev</code>, tab <b>Window</b>: Open the modal layer, then dismiss it with Escape.</sub></p>
+<!-- /tour-gif -->
+
 The shell owns the window frame, overlays, OS prompts, menu bar, and multi-window lifecycle; extensions populate slots and trigger frame APIs through their handle.
 
 ## Window frame

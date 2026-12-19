@@ -1,5 +1,10 @@
 # Layout
 
+<!-- tour-gif -->
+<p><img src="https://raw.githubusercontent.com/Riso-platform-factory/YARD/main/docs/src/images/tours/layout_tour.gif" alt="Selecting the b, c and a cards in the layout's tabs" width="960" /></p>
+<p><sub><code>LAYOUT_TOUR=tabs cargo run -p yard dev</code>: Select b, then c, then a, and read the selected card's node name.</sub></p>
+<!-- /tour-gif -->
+
 YARD organizes every window's UI as a tree of component nodes placed into named slots, separating the extension-defined default layout from user edits.
 
 ## Components, nodes, and slots

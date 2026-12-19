@@ -1,5 +1,10 @@
 # Window regions
 
+<!-- tour-gif -->
+<p><img src="https://raw.githubusercontent.com/Riso-platform-factory/YARD/main/docs/src/images/tours/window_bars_tour.gif" alt="Window bars: Reveal the left and right sidebars, then open Recent Files from the status bar." width="960" /></p>
+<p><sub><code>WINDOW_BARS_TOUR=plain cargo run -p yard dev</code>: Reveal the left and right sidebars, then open Recent Files from the status bar.</sub></p>
+<!-- /tour-gif -->
+
 Every window has the same regions:
 - a title bar;
 - an Activity Bar;

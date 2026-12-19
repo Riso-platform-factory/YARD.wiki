@@ -1,5 +1,10 @@
 # Actions and Keys
 
+<!-- tour-gif -->
+<p><img src="https://raw.githubusercontent.com/Riso-platform-factory/YARD/main/docs/src/images/tours/keys_tour.gif" alt="Keys tour: Press the window shortcut twice and watch both cards receive the ping" width="960" /></p>
+<p><sub><code>KEYS_TOUR=all cargo run -p yard dev</code>: Press the window shortcut twice and watch both cards receive the ping.</sub></p>
+<!-- /tour-gif -->
+
 This reference lists every built-in GPUI action, default keybinding, key context, and user keymap rule defined in `yard_shell`, `yard_ui`, and `command_palette`.
 
 ## Built-in actions

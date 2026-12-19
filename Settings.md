@@ -1,5 +1,10 @@
 # Settings
 
+<!-- tour-gif -->
+<p><img src="https://raw.githubusercontent.com/Riso-platform-factory/YARD/main/docs/src/images/tours/settings_tour.gif" alt="Settings: Increase the registered size setting twice and watch the displayed value update." width="960" /></p>
+<p><sub><code>cargo run -p yard dev</code>, tab <b>Settings</b>: Increase the registered size setting twice and watch the displayed value update.</sub></p>
+<!-- /tour-gif -->
+
 This reference lists the built-in `theme` and `extensions` settings sections, JSON file location, and `yard_settings` API.
 
 ## File location

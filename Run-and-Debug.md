@@ -26,7 +26,7 @@ A built workspace from [[Create an app|Create-an-App]].
 
    `cargo run -p yard dev` runs the sample's extensions plus those wired into `app/yard/src/dev/review.rs`, automatically setting `<NAME>_LIFECYCLE` to `info,<crate>=debug` for crates listed in `UNDER_REVIEW` unless you override it. It shows the **Tours** view in the left side bar, with its icon in the Activity Bar: every tour in `examples/` opens as a tab from that view or from the command palette (**Tours: Open <title>**), and does nothing until its tab is first selected. A tour's variable, such as `CACHE_TOUR=1`, opens its tab on that case at start; tours about the window or the startup have a **Run in its own window** button.
 
-   Each tour also has a GIF recorded off screen from its `storyboard.toml`; they open the tour's feature page in the docs and are listed together in [Every tour, recorded](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/tours.md). After a tour's look changes, record them all again on macOS with `cargo run -p screenshot --features record -- record --all` ([Tour GIFs](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/tour-gifs.md)).
+   Each tour also has a GIF recorded off screen from its `storyboard.toml`; they open the tour's feature page in the docs and are listed together in [[Every tour, recorded|Tours]]. After a tour's look changes, record them all again on macOS with `cargo run -p screenshot --features record -- record --all` ([Tour GIFs](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/tour-gifs.md)).
 
 3. Filter the lifecycle trace or diagnostic log for specific crates:
 
