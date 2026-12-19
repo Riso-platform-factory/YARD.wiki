@@ -2,7 +2,7 @@
 
 This guide shows how to create a new extension crate under `extensions/`, register components, actions, settings, state, and title/status bar items, and wire it into `app/yard` through YARD's dev and production stages.
 
-> **Your own application's extensions** use the same API with no stages. Put the crate in `app/<name>/extensions/hello/`, add that path (or `"app/<name>/extensions/*"`) to `workspace.members` in the root `Cargo.toml`, depend on it from `app/<name>/Cargo.toml`, and list `("hello", hello::init)` in `EXTENSIONS` in `app/<name>/src/main.rs`. [[Update from YARD|Update-from-YARD]] keeps those files and members as yours.
+> **Your own application's extensions** use the same API with no stages. Put the crate in `app/<name>/extensions/hello/`, add that path (or `"app/<name>/extensions/*"`) to `workspace.members` in the root `Cargo.toml`, depend on it from `app/<name>/Cargo.toml`, and list `("hello", hello::init)` in `EXTENSIONS` in `app/<name>/src/startup.rs`. What it shows goes in the window's regions: views, items, and pages ([[Window regions|Window-Regions]]). [[Update from YARD|Update-from-YARD]] keeps those files and members as yours.
 
 ## Prerequisites
 

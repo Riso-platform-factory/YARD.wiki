@@ -85,7 +85,18 @@ Complete the setup in [[Prerequisites]].
    cargo test -p my-app
    ```
 
-   `new-app` writes `tests/startup.rs`. It boots your application headless with `yard_test::TestApp`: its real product, every extension in `src/startup.rs` (`EXTENSIONS`), and its menus. It checks that one window opens and that nothing logged an error, captured with `yard_test::capture_logs`. It is your starting point: see [[Test]]. Register your own extensions in `src/startup.rs`; `src/main.rs` only calls `yard_app::run`.
+   `new-app` writes `tests/startup.rs`. It boots your application headless with `yard_test::TestApp`: its real product, every extension in `src/startup.rs` (`EXTENSIONS`), and its menus. It checks that one window opens and that nothing logged an error, captured with `yard_test::capture_logs`. It is your starting point: see [[Test]]. Register your own extensions in `src/startup.rs`; `src/main.rs` only calls `yard_app::run_with_catalogs`.
+
+## How an application is shaped
+
+Every feature of your application is an extension that contributes YARD's components to the window's regions ([[Window regions|Window-Regions]]). The shell draws the regions and their controls:
+
+- **A view** in the left or right side bar (`ext.register_view`). The left side bar's views get their icons in the Activity Bar, and a side bar with a view gets its toggle in the title bar.
+- **An item** in the title bar, the status bar, or the Activity Bar (`ext.register_item`): an icon, a short text, a tooltip, and a click that runs an action or opens a popup.
+- **A page** in the body (`ext.register_page`, `ext.open_page`). Each open page is a tab with a close button in the middle of the title bar.
+- **The root** (`ext.place_root`): your layout tree, shown while no page is open. It has no tab.
+
+Your application never draws its own tab strip, side bar, Activity Bar, title bar, or status bar, and never opens another kind of window: Settings and every other screen is a page in the main window. Settings are edited on the Settings page (`ext.register_editable_settings`), every text comes from your catalogs (`title_key` for view and page titles), and the platform's services ([[Extension API|Extension-API]]) come before any code of your own. When YARD lacks something or has a bug, report it to YARD and take the fix with [[Update from YARD|Update-from-YARD]] instead of changing YARD's folders.
 
 ## Next steps
 
