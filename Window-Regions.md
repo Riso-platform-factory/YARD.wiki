@@ -81,6 +81,7 @@ ext.set_item_hidden(cx, "sync", true);
 
 **Placement:**
 - `Bar::Title(Side)` and `Bar::Status(Side)` take `Left`, `Center`, or `Right`. `Bar::Activity(End)` takes `Top` or `Bottom`. A wrong pairing does not compile.
+- `Bar::tabs("<node>")` puts the item at the end of the bar of the `yard.tabs` node with that id, in every window that shows it: after the item tabs' `+`, with its size, outside the scrolling tabs. Its popup opens under it, lined up with its right edge. Where the node is not shown, the item is not drawn and that is not an error; a blank node id is refused with an `ERROR`. A tab dropped on the items goes to the end of the bar.
 - A lower `order` comes first.
 
 **What an item needs:**

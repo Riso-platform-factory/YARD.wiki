@@ -74,7 +74,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done: a custom contrast theme and Narrator are hand tests |
 | 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. Open pages show as tabs in the middle of the title bar; the selected page may take the middle of the status bar with tabs and items | Done |
 
-**Next:** nothing is queued here; the work continues in Phase 3 below. #40 `bidi-rtl` waits for GPUI.
+**Next:** wave 2c gives the first application what it needs from YARD, in this order: #83 `list-row-controls`, #84 `text-area-grow`, #85 `text-completion`, #86 `markdown`, #87 `child-processes`, #88 `code-view`, #89 `canvas`. #40 `bidi-rtl` waits for GPUI.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
@@ -109,6 +109,7 @@ Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 | 79 | `printing` | Print and export to PDF for a view | L | Done: printing on Windows unavailable |
 | 80 | `ui-design-rules` | Zed's visual rules for YARD: named spacing and type roles, one raised frame, one menu row specification, controls drawn from the scale, Zed's icons only, a tour card template, and a source check | M | Done |
 | 81 | `prompt-and-close-guard` | The prompt's default answer (`return` keeps a draft on every system), close guards that ask again a window whose work changed while quitting, and PDF exports that quitting waits for or cancels ([[Extension API|Extension-API]]) | M | Done: a cancel-role default answer on macOS waits for GPUI |
+| 82 | `tabs-trailing-actions` | Items at the end of a tabs container's bar (`Bar::tabs(node)`), after the item tabs' `+` and with its size, with the bars' clicks, popups, keys, and logging; a tab dropped on them goes to the end ([[Window regions\|Window-Regions]]) | S | Done |
 
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
 
