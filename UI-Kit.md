@@ -154,11 +154,12 @@ The contract is `docs/src/development/rich-text.md`; `examples/rich_text_tour` s
 
 `cx.new(|cx| VirtualList::new(id, name, count, |index, cx| item_id(index), |index, item, window, cx| VirtualListRow::new(row(index)).aria_label(label(index)), cx))` shows a list of rows of any height (a chat, a log, search results) without copying them: you give a count, a unique stable id per index, and a builder.
 
-- Only the visible rows are built, so 100,000 rows are fine. Rows are at least one spacing step tall and hold no focusable controls; keep lasting row state in your model.
+- Only the visible rows are built, so 100,000 rows are fine. Rows are at least one spacing step tall; keep lasting row state in your model.
 - Change it with `push(n)`, `splice(range, n)`, `prepend_keeping_position(n)` (older messages above, without moving the view), and `reset(count)`; tell it a row's height changed with `remeasure_item(i)`. `set_estimated_item_height(Some((Space::S24, 1.0)))` makes the scrollbar proportional before rows are measured.
 - `set_keep_at_bottom(true)` follows the end as rows arrive; scrolling up stops it, and scrolling back to the end, `end`, or `scroll_to_end()` resumes it. Observe `VirtualListEvent::FollowChanged` to show a "Jump to bottom" button.
 - One tab stop with an active row: arrows, page keys, `home`/`end`; `enter`, `space`, or a click emit `VirtualListEvent::Activated { index }`. Read `active_index()`; `scroll_to_item(i)` shows a row even when it was never measured.
 - Screen readers get a list with its count, items with their position and your `aria_label` (or "Item N of M"), and the active item.
+- A row may hold `Button`, `IconButton`, `Checkbox`, `Switch`, and `RadioGroup` (no text inputs). Give each an id unique in the list, derived from the row's id (`(row_id, "approve")`). From the active row, `tab` goes into its controls and on through them; `escape`, `shift-tab` before the first, and `up`/`down` come back to the list. A control never activates its row. Screen readers read each control inside its row (`docs/src/development/list-row-controls.md`).
 
 The contract is `docs/src/development/virtual-list.md`; `examples/virtual_list_tour` shows every case.
 
