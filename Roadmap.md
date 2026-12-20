@@ -74,7 +74,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done: a custom contrast theme and Narrator are hand tests |
 | 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. Open pages show as tabs in the middle of the title bar; the selected page may take the middle of the status bar with tabs and items | Done |
 
-**Next:** wave 2c gives the first application what it needs from YARD, in this order: #85 `text-completion`, #86 `markdown`, #87 `child-processes`, #88 `code-view`, #89 `canvas`. #40 `bidi-rtl` waits for GPUI.
+**Next:** wave 2c gives the first application what it needs from YARD, in this order: #86 `markdown`, #87 `child-processes`, #88 `code-view`, #89 `canvas`. #40 `bidi-rtl` waits for GPUI.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
@@ -112,6 +112,7 @@ Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 | 82 | `tabs-trailing-actions` | Items at the end of a tabs container's bar (`Bar::tabs(node)`), after the item tabs' `+` and with its size, with the bars' clicks, popups, keys, and logging; a tab dropped on them goes to the end ([[Window regions\|Window-Regions]]) | S | Done |
 | 83 | `list-row-controls` | Buttons, checkboxes, switches, and radio groups inside virtual list rows: `tab` goes from the active row into its controls, `escape` and the arrows come back, and screen readers read each control in its row ([[UI Kit\|UI-Kit]]) | M | Done: no text inputs in rows |
 | 84 | `text-area-grow` | A `TextArea` whose height follows its wrapped text from `min_rows` up to `max_rows` (or without a limit), in the same frame as the edit, scrolling inside above the limit; an unlimited one lets its scrolling parent show the caret ([[UI Kit\|UI-Kit]]) | S | Done: no height in pixels or from the window |
+| 85 | `text-completion` | Suggestions while typing in a `TextInput` or `TextArea`: a list that opens after a trigger character (`@`, `#`, …) at the start of a word, filters as you type, takes keymap keys, inserts in one undo step, drops stale pending lookups, and is read by screen readers as the field's active option ([[UI Kit\|UI-Kit]]) | M | Done: no atomic mention tokens, no trigger-less shortcut, no queries with spaces |
 
 ## Phase 3: stability for applications built on YARD (`docs/src/development/stability-roadmap.md`)
 
