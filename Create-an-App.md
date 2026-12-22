@@ -59,6 +59,8 @@ Complete the setup in [[Prerequisites]].
    MY_APP_HOME=$(mktemp -d) cargo run
    ```
 
+   On Linux and macOS the app refuses to run as root (exit code 1) unless `MY_APP_ALLOW_ROOT=true`.
+
    `cargo run` runs your application, because it is now the default member. The first build fetches GPUI and Zed crates from git. A window opens with a custom title bar showing `My App`, an empty body, and a lifecycle trace in the terminal. `cargo run -p yard` still runs the sample.
 
 5. Try the built-in shell actions in the running window:

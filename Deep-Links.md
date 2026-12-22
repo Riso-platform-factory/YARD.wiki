@@ -6,7 +6,7 @@ This guide shows how an extension registers a URL handler for `<url_scheme>://<e
 
 - `url_scheme` set in your application's `app/<name>/product.toml` (for example `url_scheme = "myapp"`; `cargo xtask new-app --scheme` sets it).
 - macOS: URLs come through GPUI's `on_open_urls` and LaunchServices, from a `.app` bundle.
-- Linux and Windows: URLs come as command-line arguments. The app runs as one instance, so a second start hands its URLs to the running one and exits.
+- Linux and Windows: URLs come as command-line arguments. The app runs as one instance, so a second start hands its URLs to the running one and exits. A start that finds the data folder locked by an instance still starting retries for up to 2 seconds; only the start that holds the lock listens for later starts.
 
 ## Steps
 
