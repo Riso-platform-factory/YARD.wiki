@@ -151,6 +151,25 @@ RichText::new()
 
 The contract is `docs/src/development/rich-text.md`; `examples/rich_text_tour` shows every case.
 
+## Markdown
+
+`Markdown` is an entity that draws Markdown source read-only, for a chat reply, a report, or a review packet:
+
+```rust
+let reply = cx.new(|cx| yard_ui::Markdown::new("", window, cx).label("Reply"));
+reply.update(cx, |reply, cx| reply.append(chunk, cx)); // while a bot writes
+reply.update(cx, |reply, cx| reply.set_text(report, cx)); // all at once
+```
+
+- CommonMark with tables, strikethrough, and task lists (`pulldown-cmark`); bare `http`, `https`, and `mailto` URLs become links. Raw HTML is shown as literal text, never rendered; an image shows its alt text.
+- Headings, nested lists with •◦▪ markers, read-only task checkboxes, quotes, code blocks (code font, unwrapped, language label, a copy button on hover or focus, their own horizontal scroll), and tables (header row, aligned columns, their own horizontal scroll), all from YARD parts and the theme.
+- `text()` is the source and `plain_text()` what copy gives. Selection and the context menu work as in `SelectableRichText`, across blocks; copy is plain text with a blank line between blocks, tabs between cells, and no list markers. `.on_link(..)`, `.context_menu(bool)`, and `.extend_context_menu(..)` work as there too.
+- `append` adds the text at once and parses the whole source again in the background, one parse at a time; appends made meanwhile cause one more parse. Blocks the new text did not change keep their layout, selection, and accessibility ids. `set_text` and `new` parse at once.
+- It is as tall as its content and does not scroll vertically: put it in a `CardScroll`, a `ScrollArea`, or a `VirtualList` row.
+- Screen readers get a read-only document with headings and their levels, lists, the quote, code with a "Copy code" button, the table with rows, headers, and cells, task checkboxes, and links.
+
+The contract is `docs/src/development/markdown.md`; `examples/markdown_tour` shows every case.
+
 ## Virtual list
 
 `cx.new(|cx| VirtualList::new(id, name, count, |index, cx| item_id(index), |index, item, window, cx| VirtualListRow::new(row(index)).aria_label(label(index)), cx))` shows a list of rows of any height (a chat, a log, search results) without copying them: you give a count, a unique stable id per index, and a builder.
