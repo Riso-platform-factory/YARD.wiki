@@ -36,7 +36,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | | `move_node(cx, node, parent, slot, index)` | Moves a node and subtree to `index` |
 | | `move_to(cx, node, parent, slot, at: Position)` | Moves a node and subtree to `Position` |
 | | `set_hidden(cx, node, hidden)` | Hides or shows a non-root node while keeping its view |
-| | `set_props(cx, node, props)` | Merges or clears keys on a node's props and notifies `PropsView` |
+| | `set_props(cx, node, props)` | Merges or clears keys on a node's props; `PropsView` is told after the current update, with the latest props, so a component may call it on its own node from its own listener |
 | | `set_zoomed(cx, node)` | Zooms a shown non-root node to fill `body` |
 | | `zoom_out(cx)` | Restores the unzoomed layout |
 | | `reset_layout(window, cx)` | Drops the user layer and reverts to the default tree |
