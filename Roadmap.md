@@ -74,7 +74,7 @@ Status is done, in progress, planned (with a contract ready when one is written)
 | 52 | `windows-forced-colors` | In a Windows high-contrast theme, YARD draws with the user's own system colors ([[Settings, theme, and keymap|Settings-Theme-and-Keymap]]) | Done: a custom contrast theme and Narrator are hand tests |
 | 54 | `window-bars` | No workbench: the title bar, Activity Bar, left and right side bars, body, and status bar are always part of the window and show only when an extension contributes. Extensions contribute YARD's components: items (icon, short text, tooltip, a click that runs an action or opens a popup) in the bars, views in the side bars, pages in the body. A side bar with a view gets its toggle in the title bar. Open pages show as tabs in the middle of the title bar; the selected page may take the middle of the status bar with tabs and items | Done |
 
-**Next:** wave 2c gives the first application what it needs from YARD, in this order: #87 `child-processes`, #88 `code-view`, #89 `canvas`. #40 `bidi-rtl` waits for GPUI.
+**Next:** fixing YARD's core against Zed: the open issues from comparing YARD's core with Zed's, in waves, starting with data migrations. The rest of wave 2c (#87 `child-processes`, #88 `code-view`, #89 `canvas`) and the first application wait for it. #40 `bidi-rtl` waits for GPUI.
 
 Not planned: a webview renderer, or runtime WebAssembly plugin loading.
 
