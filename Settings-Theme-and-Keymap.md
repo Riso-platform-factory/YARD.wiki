@@ -21,6 +21,7 @@ Engines and extensions declare typed sections implementing `yard_settings::Setti
 - **Colors extensions register:** a theme sets them under `"yard.colors": { "<extension>.<name>": "#rrggbb" }`.
 - **A theme that disappears:** One Dark or One Light takes over, and `settings.json` keeps the name until the theme comes back.
 - **Same names:** a user file wins over an extension's theme, which wins over a bundled one.
+- **Missing colors:** a theme need not name every color. As in Zed, `pane_group_border` comes from `border`, the panel overlay colors from `panel_background` made opaque (its hover only when `element_hover` is named too), and every other missing color from the light or dark default. A Zed theme's `accents` array sets its accents; an invalid one is skipped with a warning.
 
 ### Changing single colors
 

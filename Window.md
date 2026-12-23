@@ -62,11 +62,12 @@ Linux and Windows draw no menu bar; the actions work from their keys and the com
 
 - **Keep-alive:** an extension can keep the app alive whatever the policy with `ext.set_keep_alive(true, cx)`, for example after `set_tray` succeeds.
 - **Reopening:** with no window open, a click on the Dock icon, or a second launch on Linux and Windows, reopens the last closed window with its layout, bounds, and state, or a fresh one.
+- **A window that cannot open:** a New Window or reopen the system refuses logs an error and shows a toast in the active window; the app keeps running. Only the first window of a start ends the app.
 - **No window open:** `yard::NewWindow`, `yard::Quit`, and menu and tray actions still work. An app dispatching its own action while it may have no window uses `yard_shell::dispatch_action`.
 
 ## Saved windows
 
-The main window saves its bounds and display to `data/window.json`, and all open windows save their bounds, named layout, and user layers to `data/session.json` for restoration on launch. See [[Extension API|Extension-API]].
+The main window saves its bounds and display to `data/window.json`, and all open windows save their bounds, named layout, and user layers to `data/session.json` for restoration on launch. A resize of an inactive window (another app moving it, a display change) does not change its saved size. See [[Extension API|Extension-API]].
 
 
 ## The application menu bar
