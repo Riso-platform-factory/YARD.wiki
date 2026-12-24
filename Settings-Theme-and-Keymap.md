@@ -69,4 +69,4 @@ Every command is a GPUI action. Default bindings come from `yard_shell` (`Shell`
 ]
 ```
 
-Invalid bindings log a `WARN` and skip without breaking valid entries. See [[Settings]] and [[Actions and keys|Actions-and-Keys]].
+Invalid bindings log a `WARN` and skip without breaking valid entries. A file that cannot be read, is not valid JSON, or is not an array keeps the last shortcuts loaded from it (at startup, only the defaults). One warning toast says what was wrong and closes when the file is right. See [[Settings]] and [[Actions and keys|Actions-and-Keys]].

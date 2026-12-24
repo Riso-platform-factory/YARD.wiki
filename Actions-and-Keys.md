@@ -100,3 +100,5 @@ When the layout changes, every binding is rebuilt in this order: shell, UI kit, 
 | `["action::Name", { ... }]` | Binds keys to an action with JSON input |
 | `null` | Disables keys in that context (`NoAction`) |
 | `["zed::Unbind", "action::Name"]` | Removes that action's binding for those keys |
+
+Invalid entries log a `WARN` and are skipped. A file that cannot be read, is not valid JSON, or is not an array keeps the last shortcuts loaded from it (at startup, only the defaults). One warning toast says what was wrong and closes when the file is right.

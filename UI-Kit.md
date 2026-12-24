@@ -82,7 +82,7 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | `ModalFooter::new()` | `.start_slot(el)`, `.end_slot(el)` |
 | `ModalSurface::new()` | Padding-free elevated modal surface |
 | `ModalView` (trait) | Implement on views opened via `ext.toggle_modal`; `dims_background(&self) -> bool` defaults to `false` |
-| `Toast::new(ToastKind, text)` | `.action(label, on_click)`; `ToastKind`: `Info`, `Warning`, `Error`. Toasts queue per window: each gets ten seconds from when it appears, paused while hovered or focused or while the window is inactive; the Focus Toast palette command reaches its buttons. To keep only the latest status, call `hide_toast` before `show_toast` |
+| `Toast::new(ToastKind, text)` | `.action(label, on_click)`; `ToastKind`: `Info`, `Warning`, `Error`. Toasts queue per window: each gets ten seconds from when it appears, paused while hovered or focused or while the window is inactive; the Focus Toast palette command reaches its buttons. `.key(id)` makes a toast replace a visible or waiting one with the same key, and `ToastLayer::hide_key(id)` removes only that one |
 
 ## Menus and popovers
 
