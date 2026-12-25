@@ -108,6 +108,7 @@ AccessKit at YARD's pin does not pass the `ShowContextMenu` action to the system
 | `Tab::new(id, label)`, `TabBar::new(id)`, `tab_bar_height(cx)` | Tab strip primitives used by `yard.tabs` |
 | `TitleBar::new(id)`, `titlebar_options(title)`, `StatusBar::new(id)` | Window frame bars used by `yard.title_bar` and `yard.status_bar` |
 | `Toolbar::new(id).label(..)` | A group of controls with the accessibility role `Toolbar`: each control is a tab stop, and Left and Right move between them; `StatusBar` is built on it ([[Actions and keys|Actions-and-Keys]]) |
+| `CustomControl::new(id, focus, label)` | `.disabled(bool)`, `.on_click(..)`, plus `child`/`children` and any style; a control the application draws itself that joins a `Toolbar` (its own tab stop, Left and Right reach it) and a list row's controls, with the focus ring after keyboard input, `Role::Button` named by the label, and `on_click` once per `enter`, `space`, click, or accessibility Click; disabled, it refuses all of them |
 | `WindowButtons::new(id, buttons)`, `parse_button_layout(..)`, `WindowControlAction` | Window buttons drawn on Linux, and the window actions they perform |
 | `client_decorations(element, window, cx)`, `window_background(cx)` | The drawn frame around a window's root on Linux: shadow, corners, resize edges |
 | `axis(...)`, `Axis`, `AxisChild`, `AxisSize`, `Resized` | Split pane axis layout used by `yard.row` and `yard.column` |
