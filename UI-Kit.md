@@ -16,7 +16,7 @@ Views use `yard_ui` widgets, `TextColor`, and `palette(cx)` instead of hardcoded
 | Item | Builders / Variants | Notes |
 |---|---|---|
 | `h_flex()`, `v_flex()` | Returns `gpui::Div` | `h_flex` centers children vertically in a row; `v_flex` stacks vertically |
-| `Label::new(text)` | `.size(LabelSize)`, `.color(TextColor)` | `LabelSize`: `Large`, `Default`, `Small`, `XSmall` |
+| `Label::new(text)` | `.size(LabelSize)`, `.color(TextColor)`, `.truncate()` (cut at its end), `.truncate_start()` (at its start, for a path: `…/src/main.rs`), `.truncate_middle()` (in its middle, for a file name: `report-fi…l.pdf`); the last one set wins, the cut keeps whole graphemes, and the full text stays the accessible name | `LabelSize`: `Large`, `Default`, `Small`, `XSmall` |
 | `Headline::new(text)` | `.size(HeadlineSize)` | `HeadlineSize`: `XSmall`, `Small`, `Medium` (default), `Large`, `XLarge` |
 | `TextColor` | `.hsla(cx)` | `Default`, `Muted`, `Accent`, `Disabled`, `Placeholder`, `Error`, `Warning`, `Success` |
 
