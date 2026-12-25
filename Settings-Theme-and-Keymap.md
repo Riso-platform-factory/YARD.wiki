@@ -10,7 +10,7 @@ Engines and extensions declare typed sections implementing `yard_settings::Setti
 - Invalid JSON or a malformed section logs a `WARN` and keeps the last valid values.
 - `yard_settings::write::<T>` updates one field atomically while preserving unknown keys.
 
-**Changed in the app.** Users edit settings in Settings (Cmd+, / Ctrl+,), which opens as a tab in the title bar. Its side bar holds the search field and the pages in groups: Preferences (General, Appearance, Accessibility), System (Network, Extensions), then the application's own sections under its name, each its own page. A page shows a breadcrumb, a headline, a description, and sub-groups as framed cards of rows; rare settings fold under "Advanced". Search shows matches from every page. A saved value that breaks the published schema, at any depth, is shown as invalid with a repair control ([settings-groups contract](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/settings-groups.md)).
+**Changed in the app.** Users edit settings in Settings (Cmd+, / Ctrl+,), which opens as a tab in the title bar. Its side bar holds the search field and the pages in groups: Preferences (General, Appearance, Accessibility, Shortcuts), System (Network, Extensions), then the application's own sections under its name, each its own page. A page shows a breadcrumb, a headline, a description, and sub-groups as framed cards of rows; rare settings fold under "Advanced". Search shows matches from every page. A saved value that breaks the published schema, at any depth, is shown as invalid with a repair control ([settings-groups contract](https://github.com/Riso-platform-factory/YARD/blob/main/docs/src/development/settings-groups.md)).
 
 ## Theme (`theme` section and `config/themes/`)
 
@@ -60,7 +60,7 @@ System preferences come from macOS's Accessibility › Display settings, Windows
 
 ## Keymap (`config/keymap.json`)
 
-Every command is a GPUI action. Default bindings come from `yard_shell` (`Shell`, `ModalLayer`, global `yard::Quit`) and extension `ext.bind_keys` calls. `yard_keymap` loads `config/keymap.json` (in Zed's JSON array format) afterward and reloads it every second when modified:
+Every command is a GPUI action. Default bindings come from `yard_shell` (`Shell`, `ModalLayer`, global `yard::Quit`) and extension `ext.bind_keys` calls. `yard_keymap` loads `config/keymap.json` (in Zed's JSON array format) afterward and reloads it every second when modified. Users change shortcuts on the **Shortcuts** page of Settings (search, **Change** then the new key or chord, `enter` to save, `escape` to cancel, **Remove**, **Restore**), which writes this file through `yard_keymap::change_shortcut` ([[Actions and Keys|Actions-and-Keys]]). The file format:
 
 ```json
 [
