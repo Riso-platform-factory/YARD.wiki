@@ -11,8 +11,8 @@ This reference lists every built-in GPUI action, default keybinding, key context
 
 | Action | macOS default | Other OS default (in code) | Context | Effect |
 |---|---|---|---|---|
-| `yard::ToggleZoom` | `shift-escape` | `shift-escape` | `Shell` | Zooms or unzooms the focused node |
-| `yard::Hide` | none | none | `Shell` | Hides the focused node |
+| `yard::ToggleZoom` | `shift-escape` | `shift-escape` | `Shell` | Zooms or unzooms the focused node; a zoomed node is a card with a **Zoom Out** button at the end of its tab bar, or in a strip with its title |
+| `yard::Hide` | none | none | `Shell` | Hides the focused node; the focus moves to the node beside it, so pressing it again hides that one too |
 | `yard::SelectNextTab` | `cmd-}`, `alt-cmd-right` | `ctrl-pagedown` | `Shell` | Selects next tab in the focused node's tab bar |
 | `yard::SelectPreviousTab` | `cmd-{`, `alt-cmd-left` | `ctrl-pageup` | `Shell` | Selects previous tab |
 | `yard::FocusLeft` | `cmd-k cmd-left` | `ctrl-k ctrl-left` | `Shell` | Focuses nearest shown node to the left |
