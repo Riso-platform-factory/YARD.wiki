@@ -32,6 +32,8 @@ This reference lists every built-in GPUI action, default keybinding, key context
 | `command_palette::SelectNext` | `down` | `down` | `CommandPalette` | Moves selection down in the palette |
 | `command_palette::SelectPrevious` | `up` | `up` | `CommandPalette` | Moves selection up in the palette |
 
+A two-key shortcut waits for its second key until another key is pressed or the focus moves; a visible status bar shows the keys pressed so far.
+
 ## Window regions
 
 | Action | macOS | Windows and Linux |
