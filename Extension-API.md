@@ -78,7 +78,7 @@ All `Extension` methods take `&self` and `cx: &mut gpui::App` (and `window: &mut
 | Server-sent events | `http.open_event_stream(EventStreamOptions::new("https://…"))` | A stream of events (`event`, `data`, `id`) and `close()`; optional last event id; 90 s idle (configurable); reconnect when asked, with the server's `retry` or 3 s, backoff to 60 s, resuming from the last id |
 | Streams per window | `http_client_for_window(window, cx)` | Streams opened through it end with the window; every stream ends on quit. Nothing in a stream (path, query, headers, ids, data, message text) is logged |
 | External open | `open_url(url, cx) -> Result<(), ExternalOpenError>` | Opens an `https`, `http`, or `mailto` URL in its system handler, after strict checks |
-| | `reveal_path(path, cx) -> Result<(), ExternalOpenError>` | Shows an existing file or folder in the file manager |
+| | `reveal_path(path, cx) -> Result<(), ExternalOpenError>` | Shows an existing file or folder in the file manager. Inside a Flatpak behind an older `xdg-dbus-proxy` it opens the folder instead ([YARD#219](https://github.com/Riso-platform-factory/YARD/issues/219)) |
 | | `open_path(path, cx) -> Result<(), ExternalOpenError>` | Opens a regular, non-executable file with its application |
 | Secrets | `set_secret(key, &[u8], cx) -> Task<Result<(), SecretError>>` | Keeps a value (≤ 2560 bytes) in the system's credential store: Keychain, Secret Service, Credential Manager |
 | | `get_secret(key, cx) -> Task<Result<Option<Secret>, SecretError>>` | Reads it back; `Secret` wipes its bytes when dropped |

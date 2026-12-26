@@ -43,6 +43,7 @@ Every data file above with a `version` loads through `yard_migrate`:
 | An older version | Upgrades it in memory, keeps the original as `<file>.v<n>.bak`, then writes the upgraded file |
 | A corrupt file (not JSON, or no valid `version`) | Moves it to `<file>.corrupt.bak` and saves fresh state |
 | A newer version (an older build was installed), or a file that cannot be read or upgraded | Never writes it during that run; logs one `save skipped` per file; shows one warning toast with **Show folder** |
+| `data.sqlite` that is not a database, is corrupt, or cannot be opened for writing | Never touches it; every request of that run returns `DataError::Unavailable`; the same warning toast, once a run, even if the failure comes after the window is shown |
 
 `settings.json` and `keymap.json` are written by the user and are not versioned.
 
